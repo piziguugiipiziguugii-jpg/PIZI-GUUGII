@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит</title>
+    <meta name="description" content="TikTok, Reels, YouTube болон тусгай VFX эффект бүхий мэргэжлийн видео, зураг эдит үйлчилгээ. Утас: 94429589">
+    <!-- Facebook / Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIZI guugii edit">
+    <meta property="og:title" content="PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит">
+    <meta property="og:description" content="TikTok, Reels, YouTube болон тусгай эффект бүхий мэргэжлийн эдит үйлчилгээ. Багцаа сонгоод шууд захиалаарай! Утас: 94429589">
+    <!-- Twitter / Social Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит">
+    <meta name="twitter:description" content="TikTok, Reels, YouTube болон тусгай эффект бүхий мэргэжлийн эдит үйлчилгээ. Утас: 94429589">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #09090b;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.75);
+        }
+
+        .neon-border {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neon-border:hover {
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+            border-color: rgba(168, 85, 247, 0.7);
+            transform: translateY(-4px);
+        }
+
+        .glass-card {
+            background: rgba(24, 24, 27, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+
+    <!-- Toast Notification (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-3 bg-zinc-900 border border-purple-500/60 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-purple-900/40 transition-all duration-300 max-w-[90vw]">
+        <i id="toast-icon" class="fas fa-check-circle text-purple-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-semibold">Мэдэгдэл</span>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 glass-card border-b border-zinc-800/80">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="#" class="text-lg sm:text-2xl font-black tracking-wider bg-gradient-to-r from-purple-400 via-pink-500 to-indigo-400 bg-clip-text text-transparent flex items-center gap-2">
+                <i class="fas fa-film text-purple-500 text-base sm:text-xl"></i>
+                <span>PIZI guugii edit</span>
+            </a>
+            
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="tel:94429589" class="hidden sm:flex items-center gap-2 text-sm font-bold text-zinc-300 hover:text-purple-400 transition px-3 py-2 rounded-xl hover:bg-zinc-800/50">
+                    <i class="fas fa-phone-alt text-purple-500"></i>
+                    <span>94429589</span>
+                </a>
+                
+                <button onclick="toggleCart(true)" class="relative bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 active:scale-95 text-white px-4 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-purple-600/30">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Сагс</span>
+                    <span id="cart-count" class="bg-white text-purple-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 text-center relative overflow-hidden">
+        <!-- Ambient Neon Glow -->
+        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[280px] bg-purple-600/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+        <div class="absolute top-40 right-1/4 w-[200px] h-[200px] bg-pink-600/15 blur-[100px] rounded-full -z-10 pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold tracking-widest uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                Creative Video & Photo Editing
+            </span>
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
+                Таны бичлэгийг <br class="sm:hidden" />
+                <span class="bg-gradient-to-r from-purple-400 via-pink-500 to-indigo-400 bg-clip-text text-transparent neon-text">Төгс Бүтээл</span> болгоно
+            </h1>
+            
+            <p class="text-zinc-400 text-sm sm:text-lg mb-9 max-w-2xl mx-auto leading-relaxed">
+                TikTok, Reels, YouTube болон тусгай эффект бүхий мэргэжлийн эдит үйлчилгээ. Өөрт тохирох багцаа сонгоод сагсандаа нэмээрэй.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#services" class="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 active:scale-95 text-white font-bold py-4 px-8 rounded-full transition shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-magic"></i>
+                    <span>Эдит захиалах</span>
+                </a>
+                <a href="tel:94429589" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white font-bold py-4 px-8 rounded-full transition flex items-center justify-center gap-2 border border-zinc-700/80">
+                    <i class="fas fa-phone-alt text-purple-400"></i>
+                    <span>94429589</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Pre-rendered in HTML for immediate visibility) -->
+    <section id="services" class="py-12 sm:py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-4xl font-black mb-3">Эдит хийлгэх сонголтууд</h2>
+            <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+                Хүссэн үйлчилгээгээ сонгож, нэмэлт тохиргоо хийн сагсанд нэмнэ үү
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid">
+            <!-- Card 1: TikTok / Reels / Shorts -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between neon-border">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600/25 to-pink-600/25 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2 text-white">TikTok / Reels / Shorts</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-5">Хэмнэлтэй, тренд шилжилт, текст болон дууны эффект бүхий богино бичлэг.</p>
+                    
+                    <div class="space-y-2.5 mb-6 border-t border-zinc-800/80 pt-4">
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="urgent-1" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Яаралтай (24ц дотор) <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="sub-1" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Тусгай хадмал / 4K <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-2xl font-black text-purple-400 mb-4">
+                        30,000₮ 
+                        <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span>
+                    </div>
+                    <button onclick="addToCart(1)" class="w-full bg-zinc-800 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700/70 hover:border-transparent">
+                        <i class="fas fa-plus"></i>
+                        <span>Сагсанд нэмэх</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: AMV / Gaming / Fan Edit -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between neon-border">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600/25 to-pink-600/25 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2 text-white">AMV / Gaming / Fan Edit</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-5">Тусгай VFX эффект, 3D камер, beat sync бүхий галзуу эдит.</p>
+                    
+                    <div class="space-y-2.5 mb-6 border-t border-zinc-800/80 pt-4">
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="urgent-2" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Яаралтай (24ц дотор) <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="sub-2" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Тусгай хадмал / 4K <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-2xl font-black text-purple-400 mb-4">
+                        50,000₮ 
+                        <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span>
+                    </div>
+                    <button onclick="addToCart(2)" class="w-full bg-zinc-800 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700/70 hover:border-transparent">
+                        <i class="fas fa-plus"></i>
+                        <span>Сагсанд нэмэх</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: YouTube Vlog / Видео -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between neon-border">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600/25 to-pink-600/25 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2 text-white">YouTube Vlog / Видео</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-5">Урт хэмжээний бичлэг эвлүүлэх, өнгө засах, хадмал орчуулга оруулах.</p>
+                    
+                    <div class="space-y-2.5 mb-6 border-t border-zinc-800/80 pt-4">
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="urgent-3" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Яаралтай (24ц дотор) <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="sub-3" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Тусгай хадмал / 4K <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-2xl font-black text-purple-400 mb-4">
+                        80,000₮ 
+                        <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span>
+                    </div>
+                    <button onclick="addToCart(3)" class="w-full bg-zinc-800 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700/70 hover:border-transparent">
+                        <i class="fas fa-plus"></i>
+                        <span>Сагсанд нэмэх</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4: Photo Edit / Thumbnail -->
+            <div class="glass-card rounded-3xl p-6 flex flex-col justify-between neon-border">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600/25 to-pink-600/25 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2 text-white">Photo Edit / Thumbnail</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-5">Анхаарал татахуйц YouTube thumbnail, постер болон зураг засвар.</p>
+                    
+                    <div class="space-y-2.5 mb-6 border-t border-zinc-800/80 pt-4">
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="urgent-4" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Яаралтай (24ц дотор) <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                        <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                            <input type="checkbox" id="sub-4" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                            <span>Тусгай хадмал / 4K <b class="text-purple-400">+10,000₮</b></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-2xl font-black text-purple-400 mb-4">
+                        20,000₮ 
+                        <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span>
+                    </div>
+                    <button onclick="addToCart(4)" class="w-full bg-zinc-800 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700/70 hover:border-transparent">
+                        <i class="fas fa-plus"></i>
+                        <span>Сагсанд нэмэх</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 bg-zinc-950 py-10 px-4 mt-16">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6 text-center sm:text-left">
+            <div>
+                <h3 class="text-xl font-black bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+                    PIZI guugii edit
+                </h3>
+                <p class="text-zinc-500 text-xs sm:text-sm mt-1">
+                    Хурдан шуурхай, чанартай мэргэжлийн видео & зураг эдит үйлчилгээ
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <a href="tel:94429589" class="flex items-center gap-2.5 bg-zinc-900 border border-zinc-800 hover:border-purple-500 px-5 py-3 rounded-full text-sm font-bold transition">
+                    <i class="fas fa-phone-alt text-purple-400"></i>
+                    <span>Утас: 94429589</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end transition-opacity">
+        <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-zinc-800 p-5 sm:p-6 overflow-y-auto shadow-2xl">
+            <!-- Drawer Header -->
+            <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
+                <h3 class="text-xl font-black flex items-center gap-2.5">
+                    <i class="fas fa-shopping-bag text-purple-500"></i>
+                    <span>Таны сагс</span>
+                </h3>
+                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto pr-1 min-h-[120px]">
+                <div class="text-zinc-500 text-center py-10 flex flex-col items-center gap-2">
+                    <i class="fas fa-shopping-basket text-3xl text-zinc-700"></i>
+                    <p class="text-sm">Сагс хоосон байна.</p>
+                </div>
+            </div>
+
+            <!-- Checkout Form & Total -->
+            <div class="border-t border-zinc-800 pt-4 mt-4 space-y-4">
+                <div class="flex justify-between items-center text-lg font-bold bg-zinc-950/70 px-4 py-3 rounded-xl border border-zinc-800/80">
+                    <span class="text-zinc-300 text-base">Нийт дүн:</span>
+                    <span id="cart-total" class="text-purple-400 text-xl font-black">0₮</span>
+                </div>
+
+                <div class="space-y-2.5 bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
+                    <p class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Захиалагчийн мэдээлэл</p>
+                    <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500 transition">
+                    <input type="tel" id="cust-phone" placeholder="Холбоо барих утас" class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500 transition">
+                    <input type="url" id="cust-link" placeholder="Бичлэг/Зургийн линк (Drive, г.м)" class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500 transition">
+                    <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-purple-500 transition"></textarea>
+                </div>
+
+                <button onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 active:scale-95 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Захиалга баталгаажуулах</span>
+                </button>
+                
+                <p class="text-center text-xs text-zinc-400">
+                    Шууд холбогдох: <a href="tel:94429589" class="text-purple-400 font-bold underline hover:text-purple-300">94429589</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-purple-500/40 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl shadow-purple-900/30">
+            <div class="w-16 h-16 bg-purple-600/20 text-purple-400 rounded-full flex items-center justify-center mx-auto text-3xl border border-purple-500/30">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Доорх захиалгын мэдээллийг хуулж аваад <b class="text-white">94429589</b> дугаар руу мессежээр эсвэл Facebook чатаар илгээгээрэй.
+            </p>
+            
+            <textarea id="order-summary-text" readonly rows="7" class="w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 text-xs text-zinc-200 font-mono leading-relaxed focus:outline-none"></textarea>
+            
+            <div class="flex gap-3 pt-1">
+                <button onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 active:scale-95 text-white font-bold py-3.5 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-purple-600/25">
+                    <i class="fas fa-copy"></i>
+                    <span>Хуулах</span>
+                </button>
+                <a href="tel:94429589" class="flex-1 bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-bold py-3.5 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700">
+                    <i class="fas fa-phone-alt text-purple-400"></i>
+                    <span>Залгах</span>
+                </a>
+            </div>
+            
+            <button onclick="closeSuccessModal()" class="text-xs font-semibold text-zinc-500 hover:text-white pt-2 transition">
+                Хаах
+            </button>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Editing Packages Data (Updated higher pricing: 20,000₮ to 80,000₮)
+        const services = [
+            {
+                id: 1,
+                title: "TikTok / Reels / Shorts",
+                desc: "Хэмнэлтэй, тренд шилжилт, текст болон дууны эффект бүхий богино бичлэг.",
+                basePrice: 30000,
+                icon: "fa-mobile-alt"
+            },
+            {
+                id: 2,
+                title: "AMV / Gaming / Fan Edit",
+                desc: "Тусгай VFX эффект, 3D камер, beat sync бүхий галзуу эдит.",
+                basePrice: 50000,
+                icon: "fa-fire"
+            },
+            {
+                id: 3,
+                title: "YouTube Vlog / Видео",
+                desc: "Урт хэмжээний бичлэг эвлүүлэх, өнгө засах, хадмал орчуулга оруулах.",
+                basePrice: 80000,
+                icon: "fa-video"
+            },
+            {
+                id: 4,
+                title: "Photo Edit / Thumbnail",
+                desc: "Анхаарал татахуйц YouTube thumbnail, постер болон зураг засвар.",
+                basePrice: 20000,
+                icon: "fa-image"
+            }
+        ];
+
+        const ADDON_PRICE = 10000;
+        let cart = [];
+        let toastTimeout;
+
+        // Format currency cleanly (e.g., 30,000₮)
+        function formatPrice(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "₮";
+        }
+
+        // Custom Toast Message Box
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            if (!toast || !toastMsg || !toastIcon) return;
+
+            toastMsg.innerText = message;
+            toastIcon.className = isError 
+                ? "fas fa-exclamation-circle text-pink-500 text-lg" 
+                : "fas fa-check-circle text-purple-400 text-lg";
+
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Render Service Cards dynamically
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+
+            grid.innerHTML = services.map(s => `
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between neon-border">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600/25 to-pink-600/25 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl mb-4">
+                            <i class="fas ${s.icon}"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold mb-2 text-white">${s.title}</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-5">${s.desc}</p>
+                        
+                        <div class="space-y-2.5 mb-6 border-t border-zinc-800/80 pt-4">
+                            <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                                <input type="checkbox" id="urgent-${s.id}" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                                <span>Яаралтай (24ц дотор) <b class="text-purple-400">+${formatPrice(ADDON_PRICE)}</b></span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer select-none py-1">
+                                <input type="checkbox" id="sub-${s.id}" class="w-4 h-4 rounded accent-purple-600 cursor-pointer">
+                                <span>Тусгай хадмал / 4K <b class="text-purple-400">+${formatPrice(ADDON_PRICE)}</b></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-2xl font-black text-purple-400 mb-4">
+                            ${formatPrice(s.basePrice)} 
+                            <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span>
+                        </div>
+                        <button onclick="addToCart(${s.id})" class="w-full bg-zinc-800 hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-zinc-700/70 hover:border-transparent">
+                            <i class="fas fa-plus"></i>
+                            <span>Сагсанд нэмэх</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add Item to Cart
+        function addToCart(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+
+            const urgentEl = document.getElementById(`urgent-${id}`);
+            const subEl = document.getElementById(`sub-${id}`);
+            const isUrgent = urgentEl ? urgentEl.checked : false;
+            const isSub = subEl ? subEl.checked : false;
+
+            let total = service.basePrice;
+            let addons = [];
+            if (isUrgent) {
+                total += ADDON_PRICE;
+                addons.push("Яаралтай (24ц дотор)");
+            }
+            if (isSub) {
+                total += ADDON_PRICE;
+                addons.push("Тусгай хадмал / 4K");
+            }
+
+            cart.push({
+                cartId: Date.now() + Math.random(),
+                title: service.title,
+                addons: addons,
+                price: total
+            });
+
+            updateCartUI();
+
+            // Reset checkboxes
+            if (urgentEl) urgentEl.checked = false;
+            if (subEl) subEl.checked = false;
+
+            showToast(`"${service.title}" сагсанд нэмэгдлээ!`);
+            toggleCart(true);
+        }
+
+        // Remove Item from Cart
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCartUI();
+        }
+
+        // Update Cart Drawer UI
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+
+            if (countEl) countEl.innerText = cart.length;
+            if (!cartItemsEl || !cartTotalEl) return;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="text-zinc-500 text-center py-10 flex flex-col items-center gap-2">
+                        <i class="fas fa-shopping-basket text-3xl text-zinc-700"></i>
+                        <p class="text-sm">Сагс хоосон байна.</p>
+                    </div>
+                `;
+                cartTotalEl.innerText = "0₮";
+                return;
+            }
+
+            let sum = 0;
+            cartItemsEl.innerHTML = cart.map(item => {
+                sum += item.price;
+                return `
+                    <div class="bg-zinc-950 border border-zinc-800/90 p-3.5 rounded-2xl flex justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-white">${item.title}</h4>
+                            ${item.addons.length ? `<p class="text-xs text-purple-400 mt-0.5">+ ${item.addons.join(', ')}</p>` : ''}
+                            <p class="text-xs font-extrabold text-zinc-300 mt-1">${formatPrice(item.price)}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.cartId})" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 flex items-center justify-center transition" title="Устгах">
+                            <i class="fas fa-trash-alt text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotalEl.innerText = formatPrice(sum);
+        }
+
+        // Toggle Slide-over Cart
+        function toggleCart(forceOpen = null) {
+            const modal = document.getElementById('cart-modal');
+            if (!modal) return;
+            if (forceOpen === true) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else if (forceOpen === false) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            } else {
+                modal.classList.toggle('hidden');
+                modal.classList.toggle('flex');
+            }
+        }
+
+        // Checkout & Generate Order Summary
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast("Та эхлээд үйлчилгээ сонгож сагсанд нэмнэ үү!", true);
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim() || "Бичээгүй";
+            const phone = document.getElementById('cust-phone').value.trim() || "Бичээгүй";
+            const link = document.getElementById('cust-link').value.trim() || "Бичээгүй";
+            const note = document.getElementById('cust-note').value.trim() || "Байхгүй";
+
+            let total = 0;
+            const itemsText = cart.map((item, idx) => {
+                total += item.price;
+                const addonStr = item.addons.length ? ` (${item.addons.join(', ')})` : '';
+                return `${idx + 1}. ${item.title}${addonStr} - ${formatPrice(item.price)}`;
+            }).join('\n');
+
+            const summary = `🎬 PIZI guugii edit - ШИНЭ ЗАХИАЛГА\n` +
+                            `--------------------------\n` +
+                            `${itemsText}\n` +
+                            `--------------------------\n` +
+                            `Нийт дүн: ${formatPrice(total)}\n` +
+                            `Нэр/FB: ${name}\n` +
+                            `Утас: ${phone}\n` +
+                            `Материал линк: ${link}\n` +
+                            `Тайлбар: ${note}`;
+
+            document.getElementById('order-summary-text').value = summary;
+            toggleCart(false);
+
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        }
+
+        // Copy Order Text to Clipboard
+        function copyOrderText() {
+            const copyText = document.getElementById("order-summary-text");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast("Захиалгын мэдээлэл хуулагдлаа! 94429589 руу илгээнэ үү.");
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(copyText.value).then(() => {
+                        showToast("Захиалгын мэдээлэл хуулагдлаа! 94429589 руу илгээнэ үү.");
+                    });
+                } else {
+                    showToast("Хуулах боломжгүй байна. Гараар сонгож хуулна уу.", true);
+                }
+            }
+        }
+
+        // Close Order Confirmation Modal
+        function closeSuccessModal() {
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Initialize on DOMContentLoaded and immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            updateCartUI();
+        });
+        renderServices();
+    </script>
+</body>
+</html>
