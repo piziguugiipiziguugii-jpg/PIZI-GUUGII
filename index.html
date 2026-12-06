@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Эдит Сургалт, Тоглоом, Бэлэг, 35 Асуулт & 15 Эдит 🎄✨</title>
+    <title>PIZI guugii edit | Эдит Сургалт (2, 4-р өдөр • 20:00 PM) & 15 Эдит 🎄✨</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PIZI guugii edit | Эдит Сургалт & Шинэ Жилийн Урамшуулал 🎄">
-    <meta property="og:description" content="Эдит сургалт, тоглоом, бэлэг задлах, 35 асуулттай тест, 15 төрлийн эдит ба 5% хямдрал.">
+    <meta property="og:title" content="PIZI guugii edit | Pro Эдит Сургалт & Шинэ Жилийн Урамшуулал 🎄">
+    <meta property="og:description" content="Эдит сургалт (2, 4 дэх өдөр • 20:00 PM), тоглоом, бэлэг задлах, 35 асуулттай тест, 15 төрлийн эдит ба 5% хямдрал.">
     <meta property="og:site_name" content="PIZI guugii edit">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -16,39 +16,53 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at top, #2c0919 0%, #09090b 52%, #041610 100%);
+            background: radial-gradient(circle at top, #38091d 0%, #09090b 52%, #031a12 100%);
             color: #ffffff;
             scroll-behavior: smooth;
             overflow-x: hidden;
         }
         .festive-glow {
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.7), 0 0 34px rgba(239, 68, 68, 0.55);
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.75), 0 0 38px rgba(239, 68, 68, 0.55), 0 0 54px rgba(16, 185, 129, 0.25);
         }
         .festive-card {
-            background: rgba(24, 24, 27, 0.88);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(250, 204, 21, 0.28);
-            transition: all 0.25s ease;
+            background: linear-gradient(160deg, rgba(28, 25, 33, 0.92), rgba(15, 16, 22, 0.94));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(250, 204, 21, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: all 0.28s ease;
         }
         .festive-card:hover {
-            box-shadow: 0 0 24px rgba(239, 68, 68, 0.35), 0 0 14px rgba(250, 204, 21, 0.28);
-            border-color: #facc15;
+            transform: translateY(-3px);
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.32), 0 0 18px rgba(250, 204, 21, 0.32);
+            border-color: #fde047;
         }
-        .ornament-menu {
-            background: linear-gradient(135deg, rgba(127, 29, 29, 0.52), rgba(24, 24, 27, 0.92), rgba(6, 78, 59, 0.52));
-            border: 1px solid rgba(250, 204, 21, 0.5);
-            box-shadow: 0 0 32px rgba(250, 204, 21, 0.16), inset 0 0 22px rgba(239, 68, 68, 0.14);
+        .pro-festive-border {
+            position: relative;
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.56), rgba(18, 18, 24, 0.95), rgba(6, 78, 59, 0.56));
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            box-shadow:
+                0 0 40px rgba(250, 204, 21, 0.18),
+                0 0 70px rgba(239, 68, 68, 0.14),
+                inset 0 0 28px rgba(250, 204, 21, 0.08);
+        }
+        .pro-festive-border::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 20px;
+            border: 1px dashed rgba(253, 224, 71, 0.28);
+            pointer-events: none;
         }
         .menu-pill {
-            background: rgba(9, 9, 11, 0.78);
-            border: 1px solid rgba(250, 204, 21, 0.35);
+            background: rgba(9, 9, 13, 0.82);
+            border: 1px solid rgba(250, 204, 21, 0.38);
             transition: all 0.22s ease;
         }
         .menu-pill:hover {
             border-color: #fde047;
-            background: rgba(239, 68, 68, 0.28);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(16, 185, 129, 0.22));
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(250, 204, 21, 0.22);
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
         }
         #snow-canvas {
             position: fixed;
@@ -87,13 +101,13 @@
             background: #27272a;
             border-radius: 2px 2px 0 0;
         }
-        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.35s; }
-        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 10px #10b981; animation-delay: 0.7s; }
-        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.05s; }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 12px #10b981; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.05s; }
         @keyframes blink-bulb {
             0% { opacity: 0.45; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 1; transform: scale(1.18); }
         }
         @keyframes twinkle-star {
             0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
@@ -119,6 +133,8 @@
         const KHAN_ACCOUNT = "5420864630";
         const KHAN_RECEIVER = "Уянга";
         const KHAN_PURPOSE = "Edit1";
+        const COURSE_SCHEDULE_DAYS = "2, 4 дэх өдөр (Мягмар, Пүрэв)";
+        const COURSE_SCHEDULE_TIME = "20:00 PM";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -133,18 +149,19 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/30">
+    <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/35">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
             <a href="#" class="text-base sm:text-2xl font-black tracking-wider flex items-center gap-1.5">
                 <span>🎄</span>
                 <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     PIZI guugii edit
                 </span>
+                <span class="hidden sm:inline-block text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">PRO</span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
                 <a href="#course-section" class="hidden md:inline-flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-bold text-xs transition">
                     <span>🎓</span>
-                    <span>Эдит сургалт</span>
+                    <span>Сургалт (2,4 • 20:00 PM)</span>
                 </a>
                 <a href="#play-zone" class="hidden lg:inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 px-3 py-2 rounded-full font-semibold text-xs transition">
                     <span>🎮</span>
@@ -168,7 +185,7 @@
                     <i class="fab fa-facebook"></i>
                     <span>Facebook</span>
                 </a>
-                <button type="button" onclick="toggleCart()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/30">
+                <button type="button" onclick="toggleCart(true)" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/35">
                     <i class="fas fa-gift"></i>
                     <span>Сагс</span>
                     <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -177,26 +194,27 @@
         </div>
     </nav>
 
-    <!-- Decorated Intro Menu & Hero -->
+    <!-- Decorated Pro Intro Menu & Hero -->
     <header class="pt-32 pb-8 px-4 max-w-6xl mx-auto">
-        <div class="ornament-menu rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ ТАНИЛЦУУЛГА ЦЭС • ШИНЭ ЖИЛИЙН ЧИМЭГЛЭЛТЭЙ ХУВИЛБАР ❄️🔔✨</span>
-                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">ЭДИТ СУРГАЛТ • 5% ХЯМДРАЛ</span>
+                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ГАЛ ГОЁЛТ ЧИМЭГЛЭЛ ❄️🔔✨</span>
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
             <div class="flex justify-between max-w-4xl mx-auto px-2 pointer-events-none select-none mb-1">
-                <span class="text-2xl twinkle">⭐</span>
-                <span class="text-2xl twinkle" style="animation-delay: 0.5s;">❄️</span>
-                <span class="text-2xl twinkle" style="animation-delay: 1.0s;">🔔</span>
-                <span class="text-2xl twinkle" style="animation-delay: 1.5s;">✨</span>
+                <span class="text-2xl twinkle">🎄</span>
+                <span class="text-2xl twinkle" style="animation-delay: 0.4s;">✨</span>
+                <span class="text-2xl twinkle" style="animation-delay: 0.8s;">🔔</span>
+                <span class="text-2xl twinkle" style="animation-delay: 1.2s;">❄️</span>
+                <span class="text-2xl twinkle" style="animation-delay: 1.6s;">🎁</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-center leading-tight mb-3">
-                Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
+                Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Өөрөө гоё эдит хийж сурах <b>Эдит сургалт</b>, тоглоом & бэлэг, <b>35 асуулттай тест</b>, <b>15 төрлийн эдит</b>, <b>5% хямдрал</b> ба <b>3+1</b> урамшуулалтай.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Мөн тоглоом & бэлэг, <b>35 асуулттай тест</b>, <b>15 төрлийн эдит</b>, <b>5% хямдрал</b> ба <b>3+1</b> урамшуулалтай.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
@@ -219,15 +237,15 @@
         </div>
     </header>
 
-    <!-- Edit Course Section (Эдит Сургалт) -->
+    <!-- Edit Course Section (Эдит Сургалт • 2, 4 дэх өдөр • 20:00 PM) -->
     <section id="course-section" class="py-10 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-8">
-            <span class="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/40 px-3.5 py-1 rounded-full">
-                🎓 ЭДИТ СУРГАЛТ • ЭЛСЭЛТ
+            <span class="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3.5 py-1 rounded-full">
+                🎓 ЭДИТ СУРГАЛТ • 2, 4 ДЭХ ӨДӨР • 20:00 PM
             </span>
-            <h2 class="text-3xl md:text-4xl font-black mt-2 mb-2">✨ Эдит Сургалтын Хөтөлбөр</h2>
+            <h2 class="text-3xl md:text-4xl font-black mt-2 mb-2">✨ Pro Эдит Сургалтын Хөтөлбөр</h2>
             <p class="text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto">
-                Анхан шатнаас эхлэн TikTok/Reels огцом шилжилт, keyframe, хөгжмийн цохилт тааруулах ба өнгө засалтыг практик дасгал дээр заана. Бүх сургалтын багц <b>5% хямдралтай</b>.
+                Хичээлийн гариг <b>2, 4 дэх өдөр (Мягмар, Пүрэв)</b>, цагийн хуваарь <b>20:00 PM</b>. Анхан шатнаас эхлэн TikTok/Reels огцом шилжилт, keyframe, хөгжмийн цохилт тааруулах ба өнгө засалтыг практик дасгал дээр заана. Бүх сургалтын багц <b>5% хямдралтай</b>.
             </p>
         </div>
 
@@ -235,11 +253,11 @@
             <!-- Course 1 -->
             <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-3 py-1 rounded-full">
-                            АНХАН ШАТ
+                    <div class="flex items-center justify-between gap-1 mb-3">
+                        <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">
+                            АНХАН • 2, 4-Р ӨДӨР • 20:00 PM
                         </span>
-                        <span class="text-[11px] font-bold text-amber-300">-5% ХЯМДРАЛ</span>
+                        <span class="text-[11px] font-bold text-amber-300">-5%</span>
                     </div>
                     <h3 class="text-xl font-black mb-2">Суурь & Гар утасны Эдит</h3>
                     <p class="text-zinc-400 text-xs sm:text-sm mb-4">Огт туршлагагүй хүмүүст зориулсан зүсэлт, текст, дуу тааруулах, энгийн шилжилтийн суурь сургалт.</p>
@@ -251,10 +269,10 @@
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
-                        <div class="text-xs text-zinc-400 line-through">60,000₮</div>
-                        <div class="text-lg font-black text-amber-300">57,000₮</div>
+                        <div class="text-xs text-zinc-400 line-through">160,000₮</div>
+                        <div class="text-lg font-black text-amber-300">152,000₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Анхан шат', 60000)"
+                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Анхан шат (2, 4-р өдөр • 20:00 PM)', 160000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
                         + Сагсанд нэмэх
                     </button>
@@ -262,11 +280,11 @@
             </div>
 
             <!-- Course 2 -->
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between border-amber-400/60">
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between border-amber-400/70">
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full">
-                            PRO ШИЛЖИЛТ
+                    <div class="flex items-center justify-between gap-1 mb-3">
+                        <span class="text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-2.5 py-1 rounded-full">
+                            PRO • 2, 4-Р ӨДӨР • 20:00 PM
                         </span>
                         <span class="text-[11px] font-bold text-emerald-300">ЭРЭЛТТЭЙ</span>
                     </div>
@@ -280,10 +298,10 @@
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
-                        <div class="text-xs text-zinc-400 line-through">95,000₮</div>
-                        <div class="text-lg font-black text-amber-300">90,250₮</div>
+                        <div class="text-xs text-zinc-400 line-through">240,000₮</div>
+                        <div class="text-lg font-black text-amber-300">228,000₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Pro шилжилт & Keyframe', 95000)"
+                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM)', 240000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
                         + Сагсанд нэмэх
                     </button>
@@ -293,11 +311,11 @@
             <!-- Course 3 -->
             <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-black bg-red-500/20 text-amber-300 border border-red-400/40 px-3 py-1 rounded-full">
-                            БҮРЭН ЦОГЦ
+                    <div class="flex items-center justify-between gap-1 mb-3">
+                        <span class="text-[11px] font-black bg-red-500/20 text-amber-300 border border-red-400/40 px-2.5 py-1 rounded-full">
+                            MASTER • 2, 4-Р ӨДӨР • 20:00 PM
                         </span>
-                        <span class="text-[11px] font-bold text-amber-300">-5% ХЯМДРАЛ</span>
+                        <span class="text-[11px] font-bold text-amber-300">-5%</span>
                     </div>
                     <h3 class="text-xl font-black mb-2">Master Багц + Ганцаарчилсан Зөвлөгөө</h3>
                     <p class="text-zinc-400 text-xs sm:text-sm mb-4">Бүх эффект, өнгө засал, захиалга авч ажиллах аргачлал болон таны эдитэд өгөх ганцаарчилсан шүүмж.</p>
@@ -309,10 +327,10 @@
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
-                        <div class="text-xs text-zinc-400 line-through">140,000₮</div>
-                        <div class="text-lg font-black text-amber-300">133,000₮</div>
+                        <div class="text-xs text-zinc-400 line-through">350,000₮</div>
+                        <div class="text-lg font-black text-amber-300">332,500₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Master бүтэн багц', 140000)"
+                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Master бүтэн багц (2, 4-р өдөр • 20:00 PM)', 350000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
                         + Сагсанд нэмэх
                     </button>
@@ -322,14 +340,19 @@
 
         <!-- Quick Course Registration Bar -->
         <div class="festive-card rounded-2xl p-5 sm:p-6">
-            <h3 class="text-base sm:text-lg font-black text-amber-300 mb-3">📝 Эдит сургалтад хурдан бүртгүүлэх</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-base sm:text-lg font-black text-amber-300">📝 Эдит сургалтад хурдан бүртгүүлэх</h3>
+                <span class="text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 px-3 py-1 rounded-full">
+                    📅 2, 4 дэх өдөр • 🕒 20:00 PM
+                </span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <input type="text" id="course-student-name" placeholder="Суралцагчийн нэр / FB" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
                 <input type="tel" id="course-student-phone" placeholder="Утасны дугаар" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
                 <select id="course-level-select" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-amber-200 font-semibold focus:outline-none">
-                    <option value="Анхан шат|60000">Анхан шат (57,000₮)</option>
-                    <option value="Pro шилжилт & Keyframe|95000" selected>Pro шилжилт & Keyframe (90,250₮)</option>
-                    <option value="Master бүтэн багц|140000">Master бүтэн багц (133,000₮)</option>
+                    <option value="Анхан шат|160000">Анхан шат • 2,4-р өдөр • 20:00 PM (152,000₮)</option>
+                    <option value="Pro шилжилт & Keyframe|240000" selected>Pro шилжилт & Keyframe • 2,4-р өдөр • 20:00 PM (228,000₮)</option>
+                    <option value="Master бүтэн багц|350000">Master бүтэн багц • 2,4-р өдөр • 20:00 PM (332,500₮)</option>
                 </select>
                 <button type="button" onclick="registerCourseFromBar()" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl py-2.5 px-4 transition">
                     🎓 Сагсанд нэмэх & Харах
@@ -420,7 +443,7 @@
                 </div>
 
                 <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
-                    <span>Бэлэгт: <b>+5% нэмэлт хямдрал</b> эсвэл <b>5,000₮ бэлгийн эрх</b></span>
+                    <span>Бэлэгт: <b>+5% нэмэлт хямдрал</b> эсвэл <b>20,000₮ бэлгийн эрх</b></span>
                     <button type="button" onclick="resetGiftBoxes()" class="text-amber-300 hover:underline font-semibold">Дахин сонгох</button>
                 </div>
             </div>
@@ -485,11 +508,11 @@
         </div>
     </section>
 
-    <!-- Services Section (15 Options with 5% Discounted Price Shown on Every Card) -->
+    <!-- Services Section (15 Options with Higher Prices & 5% Discount Shown on Every Card) -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-10">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Карт бүр дээр үндсэн үнэ болон 5% хямдарсан үнэ тодорхой харагдана</p>
+            <p class="text-zinc-400 text-sm md:text-base">Pro чанар, нарийн шилжилт & өнгө засал • Карт бүр дээр үндсэн ба 5% хямдарсан үнэ харагдана</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid"></div>
@@ -500,9 +523,9 @@
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
-                    🎄✨ PIZI guugii edit ❄️🎁
+                    🎄✨ PIZI guugii edit PRO ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Эдит сургалт • Тоглоом & Бэлэг • 35 асуулт • 15 эдит</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Тоглоом & Бэлэг • 35 асуулт • 15 эдит</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -555,7 +578,7 @@
                 <h3 class="text-xl font-black flex items-center gap-2">
                     <i class="fas fa-gift text-red-500"></i> Таны сагс
                 </h3>
-                <button type="button" onclick="toggleCart()" class="text-zinc-400 hover:text-white text-xl">
+                <button type="button" onclick="toggleCart(false)" class="text-zinc-400 hover:text-white text-xl">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -654,7 +677,7 @@
             <p class="text-sm text-zinc-400">
                 Захиалгаа хуулж аваад Хаанбанкны лого дээр дарж шилжүүлэг хийх эсвэл <b class="text-blue-400">Facebook нээх</b> товчоор илгээгээрэй.
             </p>
-            <textarea id="order-summary-text" readonly rows="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
+            <textarea id="order-summary-text" readonly rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
 
             <div class="flex justify-center">
                 <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
@@ -913,21 +936,28 @@
             modal.classList.toggle('flex');
         }
 
-        function addToCart(name, price, openDrawer = false) {
+        function addToCart(name, price, openDrawer = true) {
+            const numericPrice = Number(price);
+            if (!name || Number.isNaN(numericPrice)) return;
             const existing = cart.find(item => item.name === name);
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.push({ name, price: Number(price), qty: 1 });
+                cart.push({ name: String(name), price: numericPrice, qty: 1 });
             }
             renderCart();
             const badge = document.getElementById('cart-count');
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
-            if (openDrawer) toggleCart(true);
+            if (badge) {
+                badge.classList.add('scale-125');
+                setTimeout(() => badge.classList.remove('scale-125'), 200);
+            }
+            if (openDrawer) {
+                toggleCart(true);
+            }
         }
 
         function changeQty(index, delta) {
+            if (!cart[index]) return;
             cart[index].qty += delta;
             if (cart[index].qty <= 0) {
                 cart.splice(index, 1);
@@ -945,42 +975,42 @@
             const sPhone = document.getElementById('course-student-phone').value.trim();
             const selVal = document.getElementById('course-level-select').value;
             const [levelTitle, priceStr] = selVal.split('|');
-            const basePrice = Number(priceStr) || 95000;
+            const basePrice = Number(priceStr) || 240000;
 
             const nameInput = document.getElementById('cust-name');
             const phoneInput = document.getElementById('cust-phone');
             const noteInput = document.getElementById('cust-note');
             if (sName && !nameInput.value.trim()) nameInput.value = sName;
             if (sPhone && !phoneInput.value.trim()) phoneInput.value = sPhone;
-            const courseTag = `Сургалт бүртгэл: ${levelTitle}`;
+            const courseTag = `Сургалт бүртгэл: ${levelTitle} (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME})`;
             if (!noteInput.value.includes(courseTag)) {
                 noteInput.value = noteInput.value.trim() ? `${noteInput.value.trim()} | ${courseTag}` : courseTag;
             }
 
             const fb = document.getElementById('course-reg-feedback');
             fb.classList.remove('hidden');
-            fb.textContent = `✓ "${levelTitle}" сагсанд нэмэгдлээ (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
+            fb.textContent = `✓ "${levelTitle}" (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}) сагсанд нэмэгдлээ (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
 
-            addToCart(`Эдит сургалт: ${levelTitle}`, basePrice, true);
+            addToCart(`Эдит сургалт: ${levelTitle} (2,4-р өдөр • ${COURSE_SCHEDULE_TIME})`, basePrice, true);
         }
 
-        /* 15 Services */
+        /* 15 Services (Higher Pro Prices) */
         const services = [
-            { id: 1, name: "TikTok / Reels хурдан эдит", desc: "Тренд дуу, хурдны өөрчлөлт, гоёмсог шилжилттэй богино бичлэг.", price: 25000, icon: "fa-bolt" },
-            { id: 2, name: "Шинэ жилийн баярын эдит", desc: "Цас, гэрэл, баярын хөгжим, дурсамжит зургуудтай тусгай эдит.", price: 30000, icon: "fa-snowflake" },
-            { id: 3, name: "Хосын / Найзуудын дурсамж", desc: "Хамтын зураг, бичлэгүүдийг уянгын эсвэл хөгжилтэй уур амьсгалтай эвлүүлнэ.", price: 28000, icon: "fa-heart" },
-            { id: 4, name: "Төрсөн өдрийн мэндчилгээ", desc: "Найз, хайртай дотнын хүндээ зориулсан бэлэн бэлэг бичлэг.", price: 25000, icon: "fa-cake-candles" },
-            { id: 5, name: "Vlog / Аяллын эдит", desc: "Аяллын урт бичлэгийг сонирхолтой хэмнэл, өнгө засалттай болгоно.", price: 45000, icon: "fa-plane" },
-            { id: 6, name: "Тоглоомын Highlight / Montage", desc: "PUBG, MLBB, Valorant зэрэг тоглоомын шилдэг агшнуудын эдит.", price: 32000, icon: "fa-gamepad" },
-            { id: 7, name: "Бизнес / Бүтээгдэхүүний сурталчилгаа", desc: "Борлуулалтад чиглэсэн цэвэрхэн, анхаарал татах реклам бичлэг.", price: 50000, icon: "fa-bullhorn" },
-            { id: 8, name: "Хадмал орчуулга (Subtitle)", desc: "Монгол эсвэл англи хадмалыг зөв цаг хугацаанд нь цэвэрхэн тавина.", price: 15000, icon: "fa-closed-captioning" },
-            { id: 9, name: "Өнгө засал ба Гэрэлтүүлэг (Color Grade)", desc: "Бичлэгийн өнгийг кино эсвэл дулаан шинэ жилийн өнгө аястай болгоно.", price: 20000, icon: "fa-sliders" },
-            { id: 10, name: "Дууны эффект ба Хөгжим тааруулах", desc: "Хөгжмийн цохилтод тааруулсан эвлүүлэг болон sound effect.", price: 18000, icon: "fa-music" },
-            { id: 11, name: "YouTube Shorts / Урт бичлэг", desc: "YouTube-д тохирсон цэгцтэй эвлүүлэг, эхлэл ба төгсгөлийн хэсэг.", price: 40000, icon: "fa-video" },
-            { id: 12, name: "Зурган слайд шоу (Photo Edit)", desc: "Олон зургийг хөдөлгөөн, эффект, хөгжимтэй холбож бичлэг болгоно.", price: 22000, icon: "fa-images" },
-            { id: 13, name: "Яаралтай 12–24 цагийн эдит", desc: "Дараалал харгалзахгүй эхэнд хийгдэх яаралтай захиалга.", price: 55000, icon: "fa-fire" },
-            { id: 14, name: "AI Voice / Тексттэй тайлбар эдит", desc: "Мэдээллийн болон түүх өгүүлэх бичлэгийн цогц эвлүүлэг.", price: 35000, icon: "fa-microphone-lines" },
-            { id: 15, name: "VIP Багц (4K + Нэмэлт засвар)", desc: "Дээд зэргийн чанар, 4K гаралт болон 2 удаагийн үнэгүй засвар.", price: 65000, icon: "fa-crown" }
+            { id: 1, name: "TikTok / Reels Pro хурдан эдит", desc: "Тренд дуу, хурдны өөрчлөлт, гоёмсог шилжилттэй богино бичлэг.", price: 85000, icon: "fa-bolt" },
+            { id: 2, name: "Шинэ жилийн баярын Pro эдит", desc: "Цас, гэрэл, баярын хөгжим, дурсамжит зургуудтай тусгай эдит.", price: 98000, icon: "fa-snowflake" },
+            { id: 3, name: "Хосын / Найзуудын дурсамж Pro", desc: "Хамтын зураг, бичлэгүүдийг уянгын эсвэл хөгжилтэй уур амьсгалтай эвлүүлнэ.", price: 95000, icon: "fa-heart" },
+            { id: 4, name: "Төрсөн өдрийн мэндчилгээ Pro", desc: "Найз, хайртай дотнын хүндээ зориулсан бэлэн бэлэг бичлэг.", price: 88000, icon: "fa-cake-candles" },
+            { id: 5, name: "Vlog / Аяллын Pro эдит", desc: "Аяллын урт бичлэгийг сонирхолтой хэмнэл, өнгө засалттай болгоно.", price: 145000, icon: "fa-plane" },
+            { id: 6, name: "Тоглоомын Highlight / Montage Pro", desc: "PUBG, MLBB, Valorant зэрэг тоглоомын шилдэг агшнуудын эдит.", price: 110000, icon: "fa-gamepad" },
+            { id: 7, name: "Бизнес / Бүтээгдэхүүний сурталчилгаа Pro", desc: "Борлуулалтад чиглэсэн цэвэрхэн, анхаарал татах реклам бичлэг.", price: 165000, icon: "fa-bullhorn" },
+            { id: 8, name: "Хадмал орчуулга (Subtitle Pro)", desc: "Монгол эсвэл англи хадмалыг зөв цаг хугацаанд нь цэвэрхэн тавина.", price: 60000, icon: "fa-closed-captioning" },
+            { id: 9, name: "Өнгө засал ба Гэрэлтүүлэг (Color Grade Pro)", desc: "Бичлэгийн өнгийг кино эсвэл дулаан шинэ жилийн өнгө аястай болгоно.", price: 75000, icon: "fa-sliders" },
+            { id: 10, name: "Дууны эффект ба Хөгжим тааруулах Pro", desc: "Хөгжмийн цохилтод тааруулсан эвлүүлэг болон sound effect.", price: 70000, icon: "fa-music" },
+            { id: 11, name: "YouTube Shorts / Урт бичлэг Pro", desc: "YouTube-д тохирсон цэгцтэй эвлүүлэг, эхлэл ба төгсгөлийн хэсэг.", price: 135000, icon: "fa-video" },
+            { id: 12, name: "Зурган слайд шоу (Photo Edit Pro)", desc: "Олон зургийг хөдөлгөөн, эффект, хөгжимтэй холбож бичлэг болгоно.", price: 80000, icon: "fa-images" },
+            { id: 13, name: "Яаралтай 12–24 цагийн Pro эдит", desc: "Дараалал харгалзахгүй эхэнд хийгдэх яаралтай захиалга.", price: 190000, icon: "fa-fire" },
+            { id: 14, name: "AI Voice / Тексттэй тайлбар эдит Pro", desc: "Мэдээллийн болон түүх өгүүлэх бичлэгийн цогц эвлүүлэг.", price: 115000, icon: "fa-microphone-lines" },
+            { id: 15, name: "VIP Багц (4K + Нэмэлт засвар)", desc: "Дээд зэргийн чанар, 4K гаралт болон 2 удаагийн үнэгүй засвар.", price: 240000, icon: "fa-crown" }
         ];
 
         const servicesGrid = document.getElementById('services-grid');
@@ -1006,7 +1036,7 @@
                             <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
                             <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
                         </div>
-                        <button type="button" onclick="addToCart('${safeLabel}', ${s.price}, false)"
+                        <button type="button" onclick="addToCart('${safeLabel}', ${s.price}, true)"
                                 class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
                             + Сагслах
                         </button>
@@ -1100,7 +1130,7 @@
         let giftOpened = false;
         const giftPrizes = [
             { type: 'percent', value: 0.05, title: 'Бэлгийн хайрцгийн +5% нэмэлт хямдрал' },
-            { type: 'fixed',   value: 5000, title: 'Бэлгийн хайрцгийн 5,000₮ эрх' },
+            { type: 'fixed',   value: 20000, title: 'Бэлгийн хайрцгийн 20,000₮ эрх' },
             { type: 'percent', value: 0.05, title: 'Алтан бэлгийн +5% нэмэлт хямдрал' }
         ];
 
@@ -1241,9 +1271,10 @@
             if (quizDiscount > 0) discountSummary += `\nТест (${quizScore}/35) +5% хямдрал: -${formatPrice(quizDiscount)}`;
 
             const summary =
-`🎄 PIZI guugii edit - ЗАХИАЛГА 🎄
+`🎄 PIZI guugii edit PRO - ЗАХИАЛГА 🎄
 Захиалагч: ${name}
 Утас: ${phone}
+Сургалтын хуваарь: ${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}
 Материал линк: ${link}
 
 Сонгосон зүйлс:
