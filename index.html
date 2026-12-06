@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит</title>
+    <title>PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄</title>
 
     <!-- Open Graph Meta Tags for Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит">
-    <meta property="og:description" content="TikTok, Reels, AMV, YouTube болон Thumbnail эдит үйлчилгээ (20,000₮ - 80,000₮). Захиалгаа шууд сонгоод холбогдоорой.">
+    <meta property="og:title" content="PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄">
+    <meta property="og:description" content="Шинэ жилийн 3+1 урамшуулал болон бүх захиалгад 2% хямдрал! TikTok, Reels, AMV, YouTube, Thumbnail эдит үйлчилгээ.">
     <meta property="og:site_name" content="PIZI guugii edit">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="PIZI guugii edit | Мэргэжлийн Видео & Зураг Эдит">
-    <meta name="twitter:description" content="TikTok, Reels, AMV, YouTube болон Thumbnail эдит үйлчилгээ (20,000₮ - 80,000₮).">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -20,191 +17,251 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #09090b;
+            background: radial-gradient(circle at top, #1f0a14 0%, #09090b 55%, #06120e 100%);
             color: #ffffff;
             scroll-behavior: smooth;
             overflow-x: hidden;
         }
-        .neon-text {
-            text-shadow: 0 0 15px rgba(168, 85, 247, 0.7);
+        .festive-glow {
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.55), 0 0 30px rgba(239, 68, 68, 0.45);
         }
-        .neon-border:hover {
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
-            border-color: #a855f7;
+        .festive-card {
+            background: rgba(24, 24, 27, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 204, 21, 0.22);
+            transition: all 0.3s ease;
         }
-        .glass-card {
-            background: rgba(24, 24, 27, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .festive-card:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.35), 0 0 12px rgba(250, 204, 21, 0.25);
+            border-color: #facc15;
+            transform: translateY(-3px);
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+        @keyframes pulse-music {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .music-playing {
+            animation: pulse-music 1.4s infinite ease-in-out;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-purple-600 selection:text-white">
+<body class="antialiased selection:bg-red-600 selection:text-white">
 
     <script>
         const FACEBOOK_URL = "https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr";
     </script>
 
+    <!-- Snowfall Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 glass-card border-b border-zinc-800">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="#" class="text-lg sm:text-2xl font-black tracking-wider bg-gradient-to-r from-purple-400 via-pink-500 to-indigo-400 bg-clip-text text-transparent">
-                PIZI guugii edit
+    <nav class="fixed w-full z-40 bg-zinc-950/85 backdrop-blur-md border-b border-amber-400/20">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="#" class="text-base sm:text-2xl font-black tracking-wider flex items-center gap-1.5">
+                <span>🎄</span>
+                <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
+                    PIZI guugii edit
+                </span>
             </a>
-            <div class="flex items-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="nav-music-btn" onclick="toggleFestiveMusic()"
+                        class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
+                    <i id="nav-music-icon" class="fas fa-volume-mute"></i>
+                    <span class="hidden sm:inline" id="nav-music-label">Ая асаах</span>
+                </button>
                 <a id="nav-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
                     <i class="fab fa-facebook"></i>
                     <span>Facebook</span>
                 </a>
-                <button onclick="toggleCart()" class="relative bg-purple-600 hover:bg-purple-700 text-white px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-purple-600/30">
-                    <i class="fas fa-shopping-cart"></i>
+                <button onclick="toggleCart()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/30">
+                    <i class="fas fa-gift"></i>
                     <span>Сагс</span>
-                    <span id="cart-count" class="bg-white text-purple-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
+                    <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
                 </button>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-32 pb-20 px-4 text-center relative overflow-hidden">
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-purple-600/20 blur-[120px] rounded-full -z-10"></div>
+    <section class="pt-32 pb-16 px-4 text-center relative overflow-hidden">
+        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-red-600/20 blur-[130px] rounded-full -z-10"></div>
         <div class="max-w-3xl mx-auto">
-            <span class="inline-block py-1 px-3 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-bold tracking-widest uppercase mb-4">
-                Creative Video & Photo Editing
-            </span>
-            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
-                Таны бичлэгийг <span class="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent neon-text">Төгс Бүтээл</span> болгоно
+            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider uppercase mb-5">
+                <span>✨ Шинэ Жилийн Тусгай Урамшуулал ✨</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black mb-5 leading-tight">
+                Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Гайхалтай Эдит</span> бүтээе
             </h1>
-            <p class="text-zinc-400 text-base md:text-lg mb-8 max-w-2xl mx-auto">
-                TikTok, Reels, YouTube болон тусгай эффект бүхий мэргэжлийн эдит үйлчилгээ. Багцаа сонгоод сагсандаа нэмэх эсвэл шууд Facebook-ээр холбогдоорой.
+            <p class="text-zinc-300 text-base md:text-lg mb-6 max-w-2xl mx-auto">
+                Баярын уур амьсгалтай TikTok, Reels, AMV, YouTube болон Thumbnail эдит үйлчилгээ.
             </p>
+
+            <!-- Promo Highlight Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-8">
+                <div class="bg-red-950/60 border border-red-500/40 rounded-2xl p-3.5 flex items-center justify-center gap-3">
+                    <span class="text-2xl">🎁</span>
+                    <div class="text-left">
+                        <div class="text-sm font-black text-amber-300">3 + 1 УРАМШУУЛАЛ</div>
+                        <div class="text-xs text-zinc-300">3 эдит авбал 4 дэх нь ҮНЭГҮЙ</div>
+                    </div>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-3.5 flex items-center justify-center gap-3">
+                    <span class="text-2xl">❄️</span>
+                    <div class="text-left">
+                        <div class="text-sm font-black text-emerald-300">2% НЭМЭЛТ ХЯМДРАЛ</div>
+                        <div class="text-xs text-zinc-300">Нийт үнийн дүнгээс шууд хасагдана</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-                <a href="#services" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg shadow-purple-600/30">
-                    Эдит захиалах
+                <a href="#services" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg shadow-red-600/30">
+                    🎄 Багц сонгох
                 </a>
                 <a id="hero-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
                     <i class="fab fa-facebook text-lg"></i> Facebook нээх
                 </a>
-                <a href="tel:94429589" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 border border-zinc-700">
-                    <i class="fas fa-phone-alt text-purple-400"></i> 94429589
+                <a href="tel:94429589" class="bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 border border-amber-400/30">
+                    <i class="fas fa-phone-alt text-amber-400"></i> 94429589
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="py-16 px-4 max-w-6xl mx-auto">
+    <section id="services" class="py-14 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-black mb-3">Эдит хийлгэх сонголтууд</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Хүссэн үйлчилгээгээ сонгож, нэмэлт тохиргоо хийн сагсанд нэмнэ үү</p>
+            <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 Эдит хийлгэх сонголтууд</h2>
+            <p class="text-zinc-400 text-sm md:text-base">Сагсанд 4 багц нэмэхэд 1 нь автоматаар үнэгүй болж, дээр нь 2% хямдарна</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid">
             <!-- Багц 1 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between neon-border transition duration-300">
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fas fa-mobile-alt"></i>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-400/20">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">TikTok / Reels / Shorts</h3>
                     <p class="text-zinc-400 text-xs leading-relaxed mb-4">Хэмнэлтэй, тренд шилжилт, текст болон дууны эффект бүхий богино бичлэг.</p>
                     <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-1" class="accent-purple-600">
+                            <input type="checkbox" id="urgent-1" class="accent-red-500">
                             <span>Яаралтай (24ц дотор) +10,000₮</span>
                         </label>
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-1" class="accent-purple-600">
+                            <input type="checkbox" id="sub-1" class="accent-red-500">
                             <span>Тусгай хадмал / 4K +10,000₮</span>
                         </label>
                     </div>
                 </div>
                 <div>
-                    <div class="text-xl font-black text-purple-400 mb-3">30,000₮ <span class="text-xs font-normal text-zinc-500">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(1)" class="w-full bg-zinc-800 hover:bg-purple-600 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                    <div class="text-xl font-black text-amber-300 mb-3">30,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
+                    <button onclick="addToCart(1)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
                         <i class="fas fa-plus"></i> Сагсанд нэмэх
                     </button>
                 </div>
             </div>
 
             <!-- Багц 2 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between neon-border transition duration-300">
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fas fa-fire"></i>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl border border-emerald-400/20">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">AMV / Gaming / Fan Edit</h3>
                     <p class="text-zinc-400 text-xs leading-relaxed mb-4">Тусгай VFX эффект, 3D камер, beat sync бүхий галзуу эдит.</p>
                     <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-2" class="accent-purple-600">
+                            <input type="checkbox" id="urgent-2" class="accent-red-500">
                             <span>Яаралтай (24ц дотор) +10,000₮</span>
                         </label>
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-2" class="accent-purple-600">
+                            <input type="checkbox" id="sub-2" class="accent-red-500">
                             <span>Тусгай хадмал / 4K +10,000₮</span>
                         </label>
                     </div>
                 </div>
                 <div>
-                    <div class="text-xl font-black text-purple-400 mb-3">50,000₮ <span class="text-xs font-normal text-zinc-500">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(2)" class="w-full bg-zinc-800 hover:bg-purple-600 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                    <div class="text-xl font-black text-amber-300 mb-3">50,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
+                    <button onclick="addToCart(2)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
                         <i class="fas fa-plus"></i> Сагсанд нэмэх
                     </button>
                 </div>
             </div>
 
             <!-- Багц 3 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between neon-border transition duration-300">
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fas fa-video"></i>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-400/20">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">YouTube Vlog / Видео</h3>
                     <p class="text-zinc-400 text-xs leading-relaxed mb-4">Урт хэмжээний бичлэг эвлүүлэх, өнгө засах, хадмал орчуулга оруулах.</p>
                     <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-3" class="accent-purple-600">
+                            <input type="checkbox" id="urgent-3" class="accent-red-500">
                             <span>Яаралтай (24ц дотор) +10,000₮</span>
                         </label>
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-3" class="accent-purple-600">
+                            <input type="checkbox" id="sub-3" class="accent-red-500">
                             <span>Тусгай хадмал / 4K +10,000₮</span>
                         </label>
                     </div>
                 </div>
                 <div>
-                    <div class="text-xl font-black text-purple-400 mb-3">80,000₮ <span class="text-xs font-normal text-zinc-500">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(3)" class="w-full bg-zinc-800 hover:bg-purple-600 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                    <div class="text-xl font-black text-amber-300 mb-3">80,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
+                    <button onclick="addToCart(3)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
                         <i class="fas fa-plus"></i> Сагсанд нэмэх
                     </button>
                 </div>
             </div>
 
             <!-- Багц 4 -->
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between neon-border transition duration-300">
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl mb-4">
-                        <i class="fas fa-image"></i>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-xl border border-rose-400/20">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Photo Edit / Thumbnail</h3>
                     <p class="text-zinc-400 text-xs leading-relaxed mb-4">Анхаарал татахуйц YouTube thumbnail, постер болон зураг засвар.</p>
                     <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-4" class="accent-purple-600">
+                            <input type="checkbox" id="urgent-4" class="accent-red-500">
                             <span>Яаралтай (24ц дотор) +10,000₮</span>
                         </label>
                         <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-4" class="accent-purple-600">
+                            <input type="checkbox" id="sub-4" class="accent-red-500">
                             <span>Тусгай хадмал / 4K +10,000₮</span>
                         </label>
                     </div>
                 </div>
                 <div>
-                    <div class="text-xl font-black text-purple-400 mb-3">20,000₮ <span class="text-xs font-normal text-zinc-500">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(4)" class="w-full bg-zinc-800 hover:bg-purple-600 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                    <div class="text-xl font-black text-amber-300 mb-3">20,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
+                    <button onclick="addToCart(4)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
                         <i class="fas fa-plus"></i> Сагсанд нэмэх
                     </button>
                 </div>
@@ -213,13 +270,13 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-800 bg-zinc-950 py-12 px-4 mt-16">
+    <footer class="border-t border-amber-400/20 bg-zinc-950/90 py-12 px-4 mt-16">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-                <h3 class="text-xl font-black bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-                    PIZI guugii edit
+                <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
+                    🎄 PIZI guugii edit
                 </h3>
-                <p class="text-zinc-500 text-sm mt-1">Хурдан шуурхай, чанартай эдит үйлчилгээ</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Хурдан шуурхай, чанартай эдит үйлчилгээ</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -227,60 +284,87 @@
                     <i class="fab fa-facebook"></i>
                     <span>Facebook хуудас</span>
                 </a>
-                <a href="tel:94429589" class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-5 py-2.5 rounded-full text-sm font-bold hover:border-purple-500 transition">
-                    <i class="fas fa-phone text-purple-400"></i>
+                <a href="tel:94429589" class="flex items-center gap-2 bg-zinc-900 border border-amber-400/30 px-5 py-2.5 rounded-full text-sm font-bold hover:border-amber-400 transition">
+                    <i class="fas fa-phone text-amber-400"></i>
                     <span>Утас: 94429589</span>
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Facebook Button -->
-    <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-       aria-label="Facebook руу орох"
-       class="fixed bottom-5 right-5 z-30 w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
-        <i class="fab fa-facebook"></i>
-    </a>
+    <!-- Floating Controls: Music & Facebook -->
+    <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-3 items-center">
+        <button id="float-music-btn" onclick="toggleFestiveMusic()"
+                aria-label="Шинэ жилийн ая тоглуулах"
+                title="Шинэ жилийн ая асаах/унтраах"
+                class="w-12 h-12 bg-amber-500 hover:bg-amber-400 text-zinc-950 rounded-full flex items-center justify-center text-lg shadow-xl shadow-amber-500/40 transition transform hover:scale-105">
+            <i id="float-music-icon" class="fas fa-music"></i>
+        </button>
+        <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+           aria-label="Facebook руу орох"
+           class="w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
+            <i class="fab fa-facebook"></i>
+        </a>
+    </div>
 
     <!-- Cart Drawer Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
-        <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-zinc-800 p-6 overflow-y-auto">
+        <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-amber-400/20 p-6 overflow-y-auto">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
                 <h3 class="text-xl font-black flex items-center gap-2">
-                    <i class="fas fa-shopping-bag text-purple-500"></i> Таны сагс
+                    <i class="fas fa-gift text-red-500"></i> Таны сагс
                 </h3>
                 <button onclick="toggleCart()" class="text-zinc-400 hover:text-white text-xl">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <div id="cart-items" class="flex-1 space-y-4 overflow-y-auto pr-1">
+            <!-- Promo progress hint -->
+            <div id="promo-banner" class="mb-3 bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
+                🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>2% хямдралтай</b>.
+            </div>
+
+            <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto pr-1">
                 <p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>
             </div>
 
-            <div class="border-t border-zinc-800 pt-4 mt-4 space-y-4">
-                <div class="flex justify-between items-center text-lg font-bold">
-                    <span>Нийт дүн:</span>
-                    <span id="cart-total" class="text-purple-400 text-xl">0₮</span>
+            <div class="border-t border-zinc-800 pt-4 mt-4 space-y-3">
+                <div class="space-y-1.5 text-sm bg-zinc-950/90 p-3.5 rounded-xl border border-zinc-800">
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Үндсэн дүн:</span>
+                        <span id="cart-subtotal">0₮</span>
+                    </div>
+                    <div id="promo-free-row" class="hidden justify-between text-emerald-400 font-semibold">
+                        <span>🎁 3+1 урамшуулал (1 үнэгүй):</span>
+                        <span id="cart-free-discount">-0₮</span>
+                    </div>
+                    <div class="flex justify-between text-amber-300 font-semibold">
+                        <span>❄️ Шинэ жилийн 2% хямдрал:</span>
+                        <span id="cart-percent-discount">-0₮</span>
+                    </div>
+                    <div class="flex justify-between items-center text-lg font-black border-t border-zinc-800 pt-2 mt-1">
+                        <span>Нийт төлөх:</span>
+                        <span id="cart-total" class="text-amber-300 text-xl">0₮</span>
+                    </div>
                 </div>
 
-                <div class="space-y-3 bg-zinc-950 p-4 rounded-xl border border-zinc-800">
+                <div class="space-y-2.5 bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
                     <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл</p>
-                    <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-purple-500">
-                    <input type="tel" id="cust-phone" placeholder="Холбоо барих утас" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-purple-500">
-                    <input type="url" id="cust-link" placeholder="Бичлэг/Зургийн линк (Drive, г.м)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-purple-500">
-                    <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-purple-500"></textarea>
+                    <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                    <input type="tel" id="cust-phone" placeholder="Холбоо барих утас" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                    <input type="url" id="cust-link" placeholder="Бичлэг/Зургийн линк (Drive, г.м)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                    <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <button onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-purple-600/30">
-                    Захиалга баталгаажуулах
+                <button onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-red-600/30">
+                    🎄 Захиалга баталгаажуулах
                 </button>
                 <div class="flex justify-center gap-4 text-xs text-zinc-400">
                     <a id="drawer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-blue-400 font-bold underline">
                         Facebook нээх
                     </a>
                     <span>•</span>
-                    <a href="tel:94429589" class="text-purple-400 font-bold underline">Утас: 94429589</a>
+                    <a href="tel:94429589" class="text-amber-400 font-bold underline">Утас: 94429589</a>
                 </div>
             </div>
         </div>
@@ -288,17 +372,17 @@
 
     <!-- Order Confirmation Modal -->
     <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-purple-500/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4">
-            <div class="w-16 h-16 bg-purple-600/20 text-purple-400 rounded-full flex items-center justify-center mx-auto text-3xl">
-                <i class="fas fa-check-circle"></i>
+        <div class="bg-zinc-900 border border-amber-400/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4">
+            <div class="w-16 h-16 bg-red-600/20 text-amber-300 rounded-full flex items-center justify-center mx-auto text-3xl">
+                🎄
             </div>
             <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
             <p class="text-sm text-zinc-400">
                 Эхлээд <b class="text-white">Хуулах</b> товчийг дарж захиалгаа хуулна уу. Дараа нь <b class="text-blue-400">Facebook нээх</b> товчийг дарж ороод бичвэрээ буулгаад илгээгээрэй!
             </p>
-            <textarea id="order-summary-text" readonly rows="6" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
+            <textarea id="order-summary-text" readonly rows="7" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
             <div class="flex flex-col sm:flex-row gap-2.5">
-                <button onclick="copyOrderText()" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl text-sm transition">
+                <button onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition">
                     <i class="fas fa-copy mr-1"></i> Хуулах
                 </button>
                 <a id="modal-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -306,7 +390,7 @@
                     <i class="fab fa-facebook"></i> Facebook нээх
                 </a>
             </div>
-            <a href="tel:94429589" class="inline-flex items-center justify-center gap-1.5 text-xs text-zinc-300 hover:text-purple-400 pt-1">
+            <a href="tel:94429589" class="inline-flex items-center justify-center gap-1.5 text-xs text-zinc-300 hover:text-amber-300 pt-1">
                 <i class="fas fa-phone"></i> Эсвэл 94429589 дугаар руу залгах
             </a>
             <div>
@@ -320,6 +404,128 @@
             el.href = FACEBOOK_URL;
         });
 
+        /* --- Snowfall Animation --- */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const snowflakes = Array.from({ length: 65 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.8 + 1,
+            d: Math.random() * 1 + 0.4,
+            drift: Math.random() * 0.6 - 0.3
+        }));
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+            ctx.beginPath();
+            for (const f of snowflakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            for (const f of snowflakes) {
+                f.y += f.d;
+                f.x += f.drift;
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        /* --- Festive Chime Melody (Web Audio API) --- */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimer = null;
+        let noteStep = 0;
+
+        // Soft festive music-box melody (Jingle Bells & holiday chime notes in Hz)
+        const melody = [
+            { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+            { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+            { f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 }, { f: 587.33, d: 0.15 }, { f: 659.25, d: 0.7 },
+            { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.15 },
+            { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
+            { f: 659.25, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 587.33, d: 0.45 }, { f: 783.99, d: 0.55 }
+        ];
+
+        function playNextNote() {
+            if (!isPlayingMusic || !audioCtx) return;
+            const note = melody[noteStep % melody.length];
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(note.f, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + note.d + 0.25);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + note.d + 0.28);
+
+            noteStep++;
+            melodyTimer = setTimeout(playNextNote, (note.d + 0.14) * 1000);
+        }
+
+        function updateMusicUI() {
+            const navIcon = document.getElementById('nav-music-icon');
+            const navLabel = document.getElementById('nav-music-label');
+            const floatBtn = document.getElementById('float-music-btn');
+            if (isPlayingMusic) {
+                navIcon.className = 'fas fa-volume-up text-amber-300';
+                navLabel.innerText = 'Ая тоглож байна';
+                floatBtn.classList.add('music-playing');
+            } else {
+                navIcon.className = 'fas fa-volume-mute';
+                navLabel.innerText = 'Ая асаах';
+                floatBtn.classList.remove('music-playing');
+            }
+        }
+
+        function toggleFestiveMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isPlayingMusic = !isPlayingMusic;
+            if (isPlayingMusic) {
+                playNextNote();
+            } else {
+                clearTimeout(melodyTimer);
+            }
+            updateMusicUI();
+        }
+
+        // Auto-start festive music softly on first user interaction
+        function initAutoMusic() {
+            if (!isPlayingMusic) {
+                toggleFestiveMusic();
+            }
+            document.removeEventListener('click', initAutoMusic);
+        }
+        document.addEventListener('click', initAutoMusic, { once: true });
+
+        /* --- Cart & 3+1 + 2% Discount Logic --- */
         const services = [
             { id: 1, title: "TikTok / Reels / Shorts", basePrice: 30000 },
             { id: 2, title: "AMV / Gaming / Fan Edit", basePrice: 50000 },
@@ -328,6 +534,28 @@
         ];
 
         let cart = [];
+
+        function calculateCartTotals() {
+            const subtotal = cart.reduce((acc, item) => acc + item.price, 0);
+            let freeDiscount = 0;
+            let freeItemIds = new Set();
+
+            // 3+1 Promo: for every 4 items, the cheapest 1 item in each group of 4 is free
+            const freeCount = Math.floor(cart.length / 4);
+            if (freeCount > 0) {
+                const sorted = [...cart].sort((a, b) => a.price - b.price);
+                for (let i = 0; i < freeCount; i++) {
+                    freeDiscount += sorted[i].price;
+                    freeItemIds.add(sorted[i].cartId);
+                }
+            }
+
+            const afterFree = subtotal - freeDiscount;
+            const percentDiscount = Math.round(afterFree * 0.02);
+            const finalTotal = afterFree - percentDiscount;
+
+            return { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal };
+        }
 
         function addToCart(id) {
             const service = services.find(s => s.id === id);
@@ -364,25 +592,49 @@
         function updateCartUI() {
             const countEl = document.getElementById('cart-count');
             const cartItemsEl = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const freeRowEl = document.getElementById('promo-free-row');
+            const freeDiscountEl = document.getElementById('cart-free-discount');
+            const percentDiscountEl = document.getElementById('cart-percent-discount');
             const cartTotalEl = document.getElementById('cart-total');
+            const promoBannerEl = document.getElementById('promo-banner');
 
             if (countEl) countEl.innerText = cart.length;
 
+            const { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal } = calculateCartTotals();
+
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = `<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>`;
+                subtotalEl.innerText = "0₮";
+                freeRowEl.classList.add('hidden');
+                freeRowEl.classList.remove('flex');
+                percentDiscountEl.innerText = "-0₮";
                 cartTotalEl.innerText = "0₮";
+                promoBannerEl.innerHTML = `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>2% хямдралтай</b>.`;
                 return;
             }
 
-            let sum = 0;
+            const remainder = cart.length % 4;
+            if (cart.length >= 4) {
+                promoBannerEl.innerHTML = `🎉 Баяр хүргэе! <b>3+1 урамшуулал</b> болон <b>2% хямдрал</b> хоёулаа идэвхэжлээ!`;
+            } else {
+                const needed = 4 - remainder;
+                promoBannerEl.innerHTML = `🎁 Дахиад <b>${needed}</b> үйлчилгээ нэмбэл 1 нь <b>ҮНЭГҮЙ (3+1)</b> болно! (2% хямдрал идэвхтэй)`;
+            }
+
             cartItemsEl.innerHTML = cart.map(item => {
-                sum += item.price;
+                const isFree = freeItemIds.has(item.cartId);
                 return `
-                    <div class="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl flex justify-between items-center">
+                    <div class="bg-zinc-950 border ${isFree ? 'border-emerald-500/50' : 'border-zinc-800'} p-3.5 rounded-xl flex justify-between items-center">
                         <div>
-                            <h4 class="font-bold text-sm">${item.title}</h4>
-                            ${item.addons.length ? `<p class="text-xs text-purple-400 mt-0.5">+ ${item.addons.join(', ')}</p>` : ''}
-                            <p class="text-xs font-bold text-zinc-300 mt-1">${item.price.toLocaleString()}₮</p>
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-sm">${item.title}</h4>
+                                ${isFree ? `<span class="text-[10px] font-black bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">3+1 ҮНЭГҮЙ</span>` : ''}
+                            </div>
+                            ${item.addons.length ? `<p class="text-xs text-amber-300 mt-0.5">+ ${item.addons.join(', ')}</p>` : ''}
+                            <p class="text-xs font-bold mt-1 ${isFree ? 'text-emerald-400' : 'text-zinc-300'}">
+                                ${isFree ? `<span class="line-through text-zinc-500 mr-1">${item.price.toLocaleString()}₮</span> 0₮` : `${item.price.toLocaleString()}₮`}
+                            </p>
                         </div>
                         <button onclick="removeFromCart(${item.cartId})" class="text-zinc-500 hover:text-red-400 p-2">
                             <i class="fas fa-trash-alt"></i>
@@ -391,7 +643,17 @@
                 `;
             }).join('');
 
-            cartTotalEl.innerText = sum.toLocaleString() + "₮";
+            subtotalEl.innerText = subtotal.toLocaleString() + "₮";
+            if (freeDiscount > 0) {
+                freeRowEl.classList.remove('hidden');
+                freeRowEl.classList.add('flex');
+                freeDiscountEl.innerText = "-" + freeDiscount.toLocaleString() + "₮";
+            } else {
+                freeRowEl.classList.add('hidden');
+                freeRowEl.classList.remove('flex');
+            }
+            percentDiscountEl.innerText = "-" + percentDiscount.toLocaleString() + "₮";
+            cartTotalEl.innerText = finalTotal.toLocaleString() + "₮";
         }
 
         function toggleCart(forceOpen = false) {
@@ -417,17 +679,22 @@
             const link = document.getElementById('cust-link').value.trim() || "Бичээгүй";
             const note = document.getElementById('cust-note').value.trim() || "Байхгүй";
 
-            let total = 0;
+            const { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal } = calculateCartTotals();
+
             let itemsText = cart.map((item, idx) => {
-                total += item.price;
-                return `${idx + 1}. ${item.title} ${item.addons.length ? '(' + item.addons.join(', ') + ')' : ''} - ${item.price.toLocaleString()}₮`;
+                const isFree = freeItemIds.has(item.cartId);
+                const priceLabel = isFree ? `0₮ (3+1 ҮНЭГҮЙ - анхны үнэ ${item.price.toLocaleString()}₮)` : `${item.price.toLocaleString()}₮`;
+                return `${idx + 1}. ${item.title} ${item.addons.length ? '(' + item.addons.join(', ') + ')' : ''} - ${priceLabel}`;
             }).join('\n');
 
-            const summary = `🎬 PIZI guugii edit - ШИНЭ ЗАХИАЛГА\n` +
+            const summary = `🎄 PIZI guugii edit - ШИНЭ ЖИЛИЙН ЗАХИАЛГА\n` +
                             `--------------------------\n` +
                             `${itemsText}\n` +
                             `--------------------------\n` +
-                            `Нийт дүн: ${total.toLocaleString()}₮\n` +
+                            `Үндсэн дүн: ${subtotal.toLocaleString()}₮\n` +
+                            (freeDiscount > 0 ? `3+1 урамшуулал: -${freeDiscount.toLocaleString()}₮\n` : '') +
+                            `Шинэ жилийн 2% хямдрал: -${percentDiscount.toLocaleString()}₮\n` +
+                            `Эцсийн төлөх дүн: ${finalTotal.toLocaleString()}₮\n` +
                             `Нэр/FB: ${name}\n` +
                             `Утас: ${phone}\n` +
                             `Материал линк: ${link}\n` +
