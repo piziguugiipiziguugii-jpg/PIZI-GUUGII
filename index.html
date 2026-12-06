@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Шинэ Жилийн 5% Хямдрал & 3+1 🎄✨</title>
+    <title>PIZI guugii edit | Тоглоом, Бэлэг Нээх & 35 Асуулттай Тест 🎄✨</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄">
-    <meta property="og:description" content="Шинэ жилийн 3+1 урамшуулал болон бүх захиалгад 5% хямдрал! 15 төрлийн видео ба зураг эдит үйлчилгээ.">
+    <meta property="og:title" content="PIZI guugii edit | Тоглоом, Бэлэг Нээх & 35 Асуулттай Тест 🎄">
+    <meta property="og:description" content="Тоглоом тоглож эсвэл бэлэг задалж урамшуулал хожоорой! 35 асуулттай тест, 15 төрлийн эдит, 3+1 болон 5% хямдрал.">
     <meta property="og:site_name" content="PIZI guugii edit">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,9 +31,8 @@
             transition: all 0.28s ease;
         }
         .festive-card:hover {
-            box-shadow: 0 0 26px rgba(239, 68, 68, 0.38), 0 0 14px rgba(250, 204, 21, 0.3);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.35), 0 0 14px rgba(250, 204, 21, 0.25);
             border-color: #facc15;
-            transform: translateY(-4px);
         }
         #snow-canvas {
             position: fixed;
@@ -88,6 +87,13 @@
         .twinkle {
             animation: twinkle-star 2.2s infinite ease-in-out;
         }
+        @keyframes bounce-gift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(3deg); }
+        }
+        .gift-float {
+            animation: bounce-gift 1.8s infinite ease-in-out;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white pb-24">
@@ -121,10 +127,22 @@
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#play-zone" class="hidden md:inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 px-3 py-2 rounded-full font-semibold text-xs transition">
+                    <span>🎮</span>
+                    <span>Тоглоом & Бэлэг</span>
+                </a>
+                <a href="#aha-quiz" class="hidden md:inline-flex items-center gap-1.5 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
+                    <span>📝</span>
+                    <span>35 Асуулт</span>
+                </a>
+                <a href="#services" class="hidden lg:inline-flex items-center gap-1.5 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
+                    <span>🎬</span>
+                    <span>15 Эдит</span>
+                </a>
                 <button onclick="toggleMiniPlayer()"
                         class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
                     <i class="fas fa-music"></i>
-                    <span class="hidden sm:inline">Дуу тоглуулагч</span>
+                    <span class="hidden sm:inline">Дуу</span>
                 </button>
                 <a id="nav-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
@@ -141,7 +159,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-36 pb-14 px-4 text-center relative overflow-hidden">
+    <section class="pt-36 pb-10 px-4 text-center relative overflow-hidden">
         <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-red-600/20 blur-[135px] rounded-full -z-10"></div>
 
         <div class="hidden md:flex justify-between max-w-5xl mx-auto px-6 pointer-events-none select-none mb-2">
@@ -153,48 +171,178 @@
 
         <div class="max-w-3xl mx-auto">
             <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-400/45 text-amber-300 text-xs font-bold tracking-wider uppercase mb-5">
-                <span>🎅 Шинэ Жилийн Их Баярын Урамшуулал ✨</span>
+                <span>🎅 Тоглоом • Бэлэг Нээх • 35 Асуулттай Тест ✨</span>
             </div>
             <h1 class="text-4xl md:text-6xl font-black mb-5 leading-tight">
                 Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Гайхалтай Эдит</span> бүтээе
             </h1>
             <p class="text-zinc-300 text-base md:text-lg mb-6 max-w-2xl mx-auto">
-                <b>15 төрлийн</b> видео болон зураг эдит үйлчилгээ. Бүх багцад <b>5% хямдрал</b> шууд тооцогдсон бөгөөд <b>3+1</b> урамшуулал үйлчилнэ!
+                Тоглоом тоглож эсвэл бэлэг задалж урамшуулал хожоорой! Мөн <b>35 асуулттай тест</b>, <b>15 төрлийн эдит</b>, бүх багцад <b>5% хямдрал</b> болон <b>3+1</b> бэлэгтэй.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-8">
-                <div class="bg-red-950/65 border border-red-500/45 rounded-2xl p-3.5 flex items-center justify-center gap-3 shadow-lg shadow-red-950/40">
-                    <span class="text-2xl">🎁</span>
-                    <div class="text-left">
-                        <div class="text-sm font-black text-amber-300">3 + 1 УРАМШУУЛАЛ</div>
-                        <div class="text-xs text-zinc-300">3 эдит авбал 4 дэх нь ҮНЭГҮЙ</div>
-                    </div>
-                </div>
-                <div class="bg-emerald-950/65 border border-emerald-500/45 rounded-2xl p-3.5 flex items-center justify-center gap-3 shadow-lg shadow-emerald-950/40">
-                    <span class="text-2xl">🎄</span>
-                    <div class="text-left">
-                        <div class="text-sm font-black text-emerald-300">БҮХ ЭДИТ 5% ХЯМДРАЛТАЙ</div>
-                        <div class="text-xs text-zinc-300">5% хямдарсан үнэ багц бүр дээр бичигдсэн</div>
-                    </div>
-                </div>
-            </div>
-
             <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-                <a href="#services" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg shadow-red-600/30">
-                    🎄 15 төрлийн багц харах
+                <a href="#play-zone" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-bold py-3.5 px-7 rounded-full transition shadow-lg shadow-emerald-600/30">
+                    🎮 Тоглоом & Бэлэг задлах
                 </a>
-                <a id="hero-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-                   class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
-                    <i class="fab fa-facebook text-lg"></i> Facebook нээх
+                <a href="#aha-quiz" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:opacity-90 text-zinc-950 font-black py-3.5 px-7 rounded-full transition shadow-lg shadow-amber-500/30">
+                    📝 35 Асуулттай Тест
                 </a>
-                <a href="tel:94429589" class="bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 border border-amber-400/35">
-                    <i class="fas fa-phone-alt text-amber-400"></i> 94429589
+                <a href="#services" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 px-7 rounded-full transition shadow-lg shadow-red-600/30">
+                    🎄 15 төрлийн багц
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- Game & Gift Box Zone -->
+    <section id="play-zone" class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-black mb-2">🎁 Тоглоом Ялах & Бэлэг Задлах</h2>
+            <p class="text-zinc-400 text-sm">Хожсон урамшуулал таны сагсанд автоматаар холбогдоно</p>
+        </div>
+
+        <div id="active-bonus-banner" class="mb-6 bg-emerald-950/60 border border-emerald-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🏆</span>
+                <div>
+                    <div class="text-xs font-bold text-emerald-300 uppercase">Тоглоом / Бэлгийн хожсон урамшуулал</div>
+                    <div id="active-bonus-text" class="text-sm font-black text-white">Одоогоор тоглоом/бэлгийн урамшуулал хожоогүй байна.</div>
+                </div>
+            </div>
+            <button onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+                Сагс харах
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Game 1: 12s Catch Gifts/Stars -->
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black bg-red-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
+                            🎯 МИНИ ТОГЛООМ
+                        </span>
+                        <span id="game-timer" class="text-xs font-mono font-bold text-emerald-300">Хугацаа: 12с</span>
+                    </div>
+                    <h3 class="text-xl font-black mb-1">12 секундэд 8 бэлэг/од дарж ЯЛ!</h3>
+                    <p class="text-xs text-zinc-400 mb-4">Хайрцаг дотор гарч ирэх 🎁 болон ⭐ дээр хурдан дарж 8 оноо авбал <b>+5% нэмэлт хямдралын эрх</b> хожно.</p>
+
+                    <div id="game-arena" class="relative h-56 rounded-xl bg-zinc-950/90 border border-amber-400/25 overflow-hidden select-none flex items-center justify-center">
+                        <div id="game-overlay" class="text-center p-4 z-10">
+                            <div class="text-3xl mb-2">🎄🎯</div>
+                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшуулалтай!</p>
+                            <button onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
+                                ▶ Тоглоом эхлүүлэх
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs">
+                    <span>Оноо: <b id="game-score" class="text-amber-300 text-sm">0</b> / 8</span>
+                    <span class="text-zinc-400">Шагнал: <b>+5% Нэмэлт хямдрал</b></span>
+                </div>
+            </div>
+
+            <!-- Game 2: Unbox a New Year Gift -->
+            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
+                            🎀 БЭЛЭГ ЗАДЛАХ
+                        </span>
+                        <span class="text-xs text-amber-300 font-bold">1 бэлэг сонгоно</span>
+                    </div>
+                    <h3 class="text-xl font-black mb-1">Шинэ жилийн бэлгээ задал!</h3>
+                    <p class="text-xs text-zinc-400 mb-5">Доорх 3 бэлгийн хайрцгаас нэгийг сонгож дараад доторх урамшууллаа аваарай.</p>
+
+                    <div class="grid grid-cols-3 gap-3 my-4" id="gift-boxes">
+                        <button onclick="openGiftBox(0)" id="gift-btn-0" class="gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-red-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition">
+                            <span class="text-4xl">🎁</span>
+                            <span class="text-xs font-black text-amber-200">Бэлэг #1</span>
+                        </button>
+                        <button onclick="openGiftBox(1)" id="gift-btn-1" class="gift-float bg-gradient-to-b from-emerald-600/30 to-zinc-900 hover:border-amber-300 border-2 border-emerald-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.25s;">
+                            <span class="text-4xl">🎀</span>
+                            <span class="text-xs font-black text-amber-200">Бэлэг #2</span>
+                        </button>
+                        <button onclick="openGiftBox(2)" id="gift-btn-2" class="gift-float bg-gradient-to-b from-amber-500/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.5s;">
+                            <span class="text-4xl">🛍️</span>
+                            <span class="text-xs font-black text-amber-200">Бэлэг #3</span>
+                        </button>
+                    </div>
+
+                    <div id="gift-result-box" class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 text-center text-xs text-zinc-300">
+                        Хайрцаг дээр дарж урамшууллаа нээгээрэй.
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
+                    <span>Бэлэгт: <b>+5% нэмэлт хямдрал</b> эсвэл <b>5,000₮ бэлгийн эрх</b></span>
+                    <button onclick="resetGiftBoxes()" class="text-amber-300 hover:underline font-semibold">Дахин сонгох</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 35 Questions Interactive Quiz (А, Б, В, Г) -->
+    <section id="aha-quiz" class="py-12 px-4 max-w-4xl mx-auto">
+        <div class="festive-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-black bg-red-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
+                        🎓 АХА МАЯГИЙН ТЕСТ • 35 АСУУЛТ
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Монголын түүх, Математик & Мэдлэг</h2>
+                </div>
+                <div class="text-right bg-zinc-950/90 border border-zinc-800 px-4 py-2.5 rounded-2xl">
+                    <div class="text-[11px] text-zinc-400">Оноо</div>
+                    <div class="text-lg font-black text-amber-300"><span id="quiz-score">0</span> / 35</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs">
+                <div class="flex items-center gap-2">
+                    <span id="q-category-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full font-bold">
+                        Ангилал
+                    </span>
+                    <span id="q-counter" class="text-zinc-400 font-semibold">Асуулт 1 / 35</span>
+                </div>
+                <button onclick="jumpToRandomQuestion()" class="text-amber-300 hover:underline font-bold">
+                    🎲 Санамсаргүй асуулт
+                </button>
+            </div>
+
+            <div id="quiz-question-card" class="bg-zinc-950/85 border border-amber-400/20 rounded-2xl p-5 sm:p-6 mb-5">
+                <h3 id="q-text" class="text-lg sm:text-xl font-bold leading-snug mb-5">Асуулт ачааллаж байна...</h3>
+                <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="prevQuestion()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
+                    ← Өмнөх
+                </button>
+                <div class="text-xs text-zinc-400 text-center">
+                    <b>25+</b> зөв хариулбал сагсанд <b>+5% нэмэлт хямдрал</b> хожно!
+                </div>
+                <button onclick="nextQuestion()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
+                    Дараагийнх →
+                </button>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-zinc-800">
+                <div class="text-[11px] text-zinc-400 mb-2.5 font-semibold">Асуултын дугаар сонгох (1–35):</div>
+                <div id="q-number-grid" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+            </div>
+
+            <div id="quiz-bonus-status" class="mt-5 bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-200 flex items-center justify-between gap-2">
+                <span id="quiz-bonus-msg">Тест бөглөж 25+ оноо авбал +5% нэмэлт хямдрал идэвхжинэ.</span>
+                <button onclick="toggleCart(true)" class="bg-amber-400 text-zinc-950 font-black px-3 py-1.5 rounded-lg shrink-0">Сагс</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (15 Options with 5% Discounted Price Shown on Every Card) -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-10">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
@@ -211,7 +359,7 @@
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     🎄✨ PIZI guugii edit ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! 15 төрлийн эдит • 5% хямдрал • 3+1 бэлэг</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Тоглоом & Бэлэг • 35 асуулт • 15 эдит • 5% хямдрал • 3+1 бэлэг</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -291,6 +439,14 @@
                         <span>🎄 Шинэ жилийн 5% хямдрал:</span>
                         <span id="cart-percent-discount">-0₮</span>
                     </div>
+                    <div id="play-bonus-row" class="hidden justify-between text-emerald-300 font-semibold">
+                        <span id="play-bonus-label">🎁 Тоглоом/Бэлгийн шагнал:</span>
+                        <span id="cart-play-discount">-0₮</span>
+                    </div>
+                    <div id="quiz-discount-row" class="hidden justify-between text-emerald-300 font-semibold">
+                        <span>🎓 Тестийн нэмэлт 5% хямдрал:</span>
+                        <span id="cart-quiz-discount">-0₮</span>
+                    </div>
                     <div class="flex justify-between items-center text-lg font-black border-t border-zinc-800 pt-2 mt-1">
                         <span>Нийт төлөх:</span>
                         <span id="cart-total" class="text-amber-300 text-xl">0₮</span>
@@ -357,7 +513,6 @@
             </p>
             <textarea id="order-summary-text" readonly rows="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
 
-            <!-- Clickable Khan Bank Logo in Modal -->
             <div class="flex justify-center">
                 <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2.5 bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-400/40 px-4 py-2.5 rounded-xl text-xs font-black text-emerald-200 transition">
@@ -451,6 +606,277 @@
             alert(`Хаанбанкны данс хуулагдлаа: ${KHAN_ACCOUNT} (Хүлээн авагч: ${KHAN_RECEIVER}, Утга: ${KHAN_PURPOSE})`);
         }
 
+        /* --- Play & Gift Bonus State --- */
+        let playBonus = null; // { type: 'percent' | 'flat', value: number, label: string }
+
+        function applyPlayBonus(bonus) {
+            playBonus = bonus;
+            document.getElementById('active-bonus-text').innerText = `Хожсон шагнал: ${bonus.label} (Сагсанд холбогдлоо)`;
+            updateCartUI();
+        }
+
+        /* Game 1: 12s Star/Gift Catch */
+        let gameTimerId = null;
+        let spawnTimerId = null;
+        let gameScore = 0;
+        let gameTimeLeft = 12;
+
+        function startStarGame() {
+            clearInterval(gameTimerId);
+            clearInterval(spawnTimerId);
+
+            gameScore = 0;
+            gameTimeLeft = 12;
+            document.getElementById('game-score').innerText = "0";
+            document.getElementById('game-timer').innerText = "Хугацаа: 12с";
+
+            const arena = document.getElementById('game-arena');
+            arena.innerHTML = "";
+
+            spawnTimerId = setInterval(() => {
+                const target = document.createElement('button');
+                const icons = ["🎁", "⭐", "🎄"];
+                target.type = "button";
+                target.innerText = icons[Math.floor(Math.random() * icons.length)];
+                target.className = "absolute text-2xl sm:text-3xl cursor-pointer transform hover:scale-125 transition select-none";
+                const maxX = Math.max(20, arena.clientWidth - 48);
+                const maxY = Math.max(20, arena.clientHeight - 48);
+                target.style.left = Math.floor(Math.random() * maxX) + "px";
+                target.style.top = Math.floor(Math.random() * maxY) + "px";
+
+                target.onclick = () => {
+                    gameScore += 1;
+                    document.getElementById('game-score').innerText = gameScore;
+                    target.remove();
+                };
+
+                arena.appendChild(target);
+                setTimeout(() => { if (target.parentNode) target.remove(); }, 1100);
+            }, 520);
+
+            gameTimerId = setInterval(() => {
+                gameTimeLeft -= 1;
+                document.getElementById('game-timer').innerText = `Хугацаа: ${gameTimeLeft}с`;
+                if (gameTimeLeft <= 0) {
+                    clearInterval(gameTimerId);
+                    clearInterval(spawnTimerId);
+                    finishStarGame();
+                }
+            }, 1000);
+        }
+
+        function finishStarGame() {
+            const arena = document.getElementById('game-arena');
+            const won = gameScore >= 8;
+            if (won) {
+                applyPlayBonus({ type: 'percent', value: 0.05, label: "Тоглоомын ялалт (+5% нэмэлт хямдрал)" });
+            }
+            arena.innerHTML = `
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-2">${won ? "🏆🎉" : "❄️😅"}</div>
+                    <p class="text-sm font-black mb-2">${won
+                        ? `Яллаа! Та ${gameScore}/8 оноо авч +5% нэмэлт хямдрал хожлоо!`
+                        : `Хугацаа дууслаа: ${gameScore}/8 оноо. Дахиад оролдоорой!`
+                    }</p>
+                    <button onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-xs px-5 py-2.5 rounded-full">
+                        ↻ Дахин тоглох
+                    </button>
+                </div>
+            `;
+        }
+
+        /* Game 2: Open 1 of 3 Gift Boxes */
+        const giftPrizes = [
+            { type: 'flat', value: 5000, label: "Бэлгийн хайрцаг (5,000₮ хөнгөлөлт)" },
+            { type: 'percent', value: 0.05, label: "Бэлгийн хайрцаг (+5% нэмэлт хямдрал)" },
+            { type: 'flat', value: 5000, label: "Алтан бэлгийн эрх (5,000₮ хөнгөлөлт)" }
+        ];
+        let giftOpened = false;
+
+        function openGiftBox(idx) {
+            if (giftOpened) return;
+            giftOpened = true;
+
+            const chosenPrize = giftPrizes[idx];
+            applyPlayBonus(chosenPrize);
+
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`gift-btn-${i}`);
+                btn.classList.remove('gift-float');
+                if (i === idx) {
+                    btn.classList.add('border-amber-300', 'bg-emerald-900/50', 'scale-105');
+                    btn.innerHTML = `<span class="text-3xl">🎊</span><span class="text-[11px] font-black text-emerald-300">Нээгдсэн!</span>`;
+                } else {
+                    btn.classList.add('opacity-45');
+                    btn.innerHTML = `<span class="text-3xl">📦</span><span class="text-[11px] text-zinc-400">Хаалттай</span>`;
+                }
+            }
+
+            const resBox = document.getElementById('gift-result-box');
+            resBox.className = "bg-emerald-950/60 border border-emerald-400/40 rounded-xl p-3.5 text-center text-xs font-bold text-emerald-200";
+            resBox.innerHTML = `🎁 Та <b>Бэлэг #${idx + 1}</b>-ийг нээж <b>${chosenPrize.label}</b> хожлоо!`;
+        }
+
+        function resetGiftBoxes() {
+            giftOpened = false;
+            const emojis = ["🎁", "🎀", "🛍️"];
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`gift-btn-${i}`);
+                btn.className = "gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition";
+                btn.innerHTML = `<span class="text-4xl">${emojis[i]}</span><span class="text-xs font-black text-amber-200">Бэлэг #${i + 1}</span>`;
+            }
+            const resBox = document.getElementById('gift-result-box');
+            resBox.className = "bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 text-center text-xs text-zinc-300";
+            resBox.innerText = "Хайрцаг дээр дарж урамшууллаа нээгээрэй.";
+        }
+
+        /* --- 35 Aha-Style Questions --- */
+        const questions = [
+            { cat: "Монголын түүх", q: "1. Их Монгол Улс хэзээ байгуулагдсан бэ?", opts: ["1189 он", "1206 он", "1227 он", "1251 он"], ans: 1 },
+            { cat: "Математик", q: "2. 15 × 4 + 25 - 10 утгыг ол.", opts: ["65", "70", "75", "80"], ans: 2 },
+            { cat: "Монголын түүх", q: "3. Чингис хааны төрсөн жилийг нэрлэ.", opts: ["Бар жил", "Морин жил", "Луу жил", "Туулай жил"], ans: 1 },
+            { cat: "Математик", q: "4. Тэгш өнцөгт гурвалжны катетууд 6 ба 8 бол гипотенузыг ол.", opts: ["9", "10", "12", "14"], ans: 1 },
+            { cat: "Гоё асуулт", q: "5. Онгоцны хурдны нэгжийг юугаар хэмждэг вэ?", opts: ["Зангилаа / Км/ц", "Люкс", "Ватт", "Паскаль"], ans: 0 },
+            { cat: "Монголын түүх", q: "6. 'Монголын нууц товчоо' хэдэн бүлэгтэй вэ?", opts: ["10 бүлэг", "12 бүлэг", "15 бүлэг", "18 бүлэг"], ans: 1 },
+            { cat: "Математик", q: "7. 2^5 (2-ын 5 зэрэг) хэдтэй тэнцүү вэ?", opts: ["16", "25", "32", "64"], ans: 2 },
+            { cat: "Монголын түүх", q: "8. Мандухай сэцэн хатан хэнийг хаан ширээнд суулгасан бэ?", opts: ["Батмөнх даян хаан", "Лигдэн хутагт хаан", "Галдан бошигт", "Өгэдэй хаан"], ans: 0 },
+            { cat: "Математик", q: "9. 3x + 7 = 22 бол x хэд вэ?", opts: ["3", "4", "5", "6"], ans: 2 },
+            { cat: "Гоё асуулт", q: "10. Дэлхийн хамгийн гүн нуур аль нь вэ?", opts: ["Викториа", "Байгал", "Титикака", "Каспийн"], ans: 1 },
+            { cat: "Монголын түүх", q: "11. 1911 оны Үндэсний эрх чөлөөний хувьсгалаар хэнийг Богд хаанаар өргөмжилсөн бэ?", opts: ["VIII Богд Жавзандамба", "Сүхбаатар", "Намнансүрэн", "Чин ван Ханддорж"], ans: 0 },
+            { cat: "Математик", q: "12. Тойргийн уртын томьёо аль нь вэ?", opts: ["πr²", "2πr", "πd²/4", "2πr³"], ans: 1 },
+            { cat: "Монголын түүх", q: "13. Хүннү гүрний анхны шаньюй хэн байсан бэ?", opts: ["Модун", "Түмэн", "Лаошан", "Хуханье"], ans: 1 },
+            { cat: "Математик", q: "14. 144-ийн квадрат язгуур хэд вэ?", opts: ["11", "12", "13", "14"], ans: 1 },
+            { cat: "Гоё асуулт", q: "15. Монголын хамгийн өндөр уулын оргил аль нь вэ?", opts: ["Отгонтэнгэр", "Хүйтэн оргил", "Богд хан", "Сутай хайрхан"], ans: 1 },
+            { cat: "Монголын түүх", q: "16. Галдан бошигт хаан аль улсын түүхэнд тод бичигдсэн бэ?", opts: ["Зүүнгарын хаант улс", "Хөх нуур", "Алтан улс", "Хар Кидан"], ans: 0 },
+            { cat: "Математик", q: "17. 0.25 бутархайг энгийн бутархайгаар бичвэл?", opts: ["1/2", "1/3", "1/4", "1/5"], ans: 2 },
+            { cat: "Монголын түүх", q: "18. 1921 оны Ардын хувьсгалын гол удирдагчдын нэг хэн бэ?", opts: ["Д.Сүхбаатар", "Ц.Дамдинсүрэн", "Г.Дэмчигдонров", "Б.Цэрэндорж"], ans: 0 },
+            { cat: "Математик", q: "19. Гурвалжны дотоод өнцгүүдийн нийлбэр хэдэн градус байдаг вэ?", opts: ["90°", "180°", "270°", "360°"], ans: 1 },
+            { cat: "Гоё асуулт", q: "20. Нарны аймгийн хамгийн том гараг аль нь вэ?", opts: ["Санчир", "Бархасбадь", "Тэнгэрийн ван", "Дэлхий"], ans: 1 },
+            { cat: "Монголын түүх", q: "21. Хубилай хаан Юань гүрнийг нийслэл хаана байгуулсан бэ?", opts: ["Хархорум", "Дайду (Бээжин)", "Сарай бату", "Турфан"], ans: 1 },
+            { cat: "Математик", q: "22. 100-ийн 15% хэд вэ?", opts: ["10", "15", "20", "25"], ans: 1 },
+            { cat: "Монголын түүх", q: "23. Монголчуудын уламжлалт цагаан сарын баяр хэзээ болдог вэ?", opts: ["Хаврын тэргүүн сарын шинийн 1", "Намрын дунд сар", "Өвлийн эхэн сар", "Зуны тэргүүн сар"], ans: 0 },
+            { cat: "Математик", q: "24. 7! (7 факториал)-ийн сүүлийн цифр хэд вэ?", opts: ["0", "2", "4", "7"], ans: 0 },
+            { cat: "Гоё асуулт", q: "25. Усны химийн томьёо аль нь вэ?", opts: ["CO₂", "H₂O", "NaCl", "O₃"], ans: 1 },
+            { cat: "Монголын түүх", q: "26. Занабазар ямар урлагийн суут мастер байсан бэ?", opts: ["Уран баримал, зураг", "Балет", "Кино найруулга", "Цирк"], ans: 0 },
+            { cat: "Математик", q: "27. Тэгш өнцөгтийн урт 12, өргөн 5 бол талбайг ол.", opts: ["34", "50", "60", "72"], ans: 2 },
+            { cat: "Монголын түүх", q: "28. Анхны Үндсэн хууль хэдэн онд батлагдсан бэ?", opts: ["1924 он", "1940 он", "1960 он", "1992 он"], ans: 0 },
+            { cat: "Математик", q: "29. 90 ÷ (3 × 5) утгыг ол.", opts: ["3", "6", "10", "15"], ans: 1 },
+            { cat: "Гоё асуулт", q: "30. Гэрлийн хурд вакуумд ойролцоогоор хэд байдаг вэ?", opts: ["300,000 км/с", "30,000 км/с", "150,000 км/с", "3,000 км/с"], ans: 0 },
+            { cat: "Монголын түүх", q: "31. Хархорум хот аль голын хөндийд оршдог вэ?", opts: ["Туул гол", "Орхон гол", "Сэлэнгэ гол", "Хэрлэн гол"], ans: 1 },
+            { cat: "Математик", q: "32. 11² (11-ийн квадрат) хэд вэ?", opts: ["111", "121", "131", "144"], ans: 1 },
+            { cat: "Монголын түүх", q: "33. Соёмбо үсгийг хэн зохиосон бэ?", opts: ["Өндөр гэгээн Занабазар", "Чойжи-Одсэр", "Намхайжамц", "Ринчен"], ans: 0 },
+            { cat: "Математик", q: "34. 3/4 + 1/4 нийлбэр хэд вэ?", opts: ["1/2", "1", "3/2", "2"], ans: 1 },
+            { cat: "Гоё асуулт", q: "35. Шинэ жилийн баярыг дэлхий нийтээр ихэвчлэн хэзээ угтдаг вэ?", opts: ["12-р сарын 31-ээс 1-р сарын 1", "3-р сарын 21", "6-р сарын 1", "11-р сарын 26"], ans: 0 }
+        ];
+
+        const optionLetters = ["А", "Б", "В", "Г"];
+        let currentQIndex = 0;
+        let userAnswers = Array(questions.length).fill(null);
+
+        function getQuizCorrectCount() {
+            return userAnswers.reduce((sum, chosen, idx) => sum + (chosen === questions[idx].ans ? 1 : 0), 0);
+        }
+
+        function hasQuizBonus() {
+            return getQuizCorrectCount() >= 25;
+        }
+
+        function renderQuestionNumbers() {
+            const grid = document.getElementById('q-number-grid');
+            grid.innerHTML = questions.map((_, i) => {
+                const chosen = userAnswers[i];
+                let cls = "bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-amber-400";
+                if (i === currentQIndex) {
+                    cls = "bg-amber-400 text-zinc-950 border-amber-300 font-black";
+                } else if (chosen !== null) {
+                    cls = chosen === questions[i].ans
+                        ? "bg-emerald-600/35 text-emerald-200 border-emerald-400/50"
+                        : "bg-red-600/35 text-red-200 border-red-400/50";
+                }
+                return `<button onclick="goToQuestion(${i})" class="py-1.5 rounded-lg border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function renderCurrentQuestion() {
+            const item = questions[currentQIndex];
+            const chosen = userAnswers[currentQIndex];
+            const score = getQuizCorrectCount();
+
+            document.getElementById('quiz-score').innerText = score;
+            document.getElementById('q-category-badge').innerText = item.cat;
+            document.getElementById('q-counter').innerText = `Асуулт ${currentQIndex + 1} / ${questions.length}`;
+            document.getElementById('q-text').innerText = item.q;
+
+            const optsWrap = document.getElementById('q-options');
+            optsWrap.innerHTML = item.opts.map((optText, idx) => {
+                let btnCls = "bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-100";
+                if (chosen !== null) {
+                    if (idx === item.ans) {
+                        btnCls = "bg-emerald-950/80 border-emerald-400 text-emerald-200";
+                    } else if (idx === chosen) {
+                        btnCls = "bg-red-950/80 border-red-400 text-red-200";
+                    } else {
+                        btnCls = "bg-zinc-900/60 border-zinc-800 text-zinc-500";
+                    }
+                }
+                return `
+                    <button onclick="selectQuizOption(${idx})" class="w-full text-left p-3.5 rounded-xl border font-semibold text-sm flex items-center gap-3 transition ${btnCls}">
+                        <span class="w-7 h-7 rounded-lg bg-zinc-800 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">${optionLetters[idx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const fb = document.getElementById('q-feedback');
+            if (chosen !== null) {
+                fb.classList.remove('hidden');
+                if (chosen === item.ans) {
+                    fb.className = "mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/70 border border-emerald-400/40 text-emerald-200";
+                    fb.innerText = `✅ Зөв хариуллаа! (${optionLetters[item.ans]}. ${item.opts[item.ans]})`;
+                } else {
+                    fb.className = "mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-red-950/70 border border-red-400/40 text-red-200";
+                    fb.innerText = `❌ Буруу! Зөв хариулт: ${optionLetters[item.ans]}. ${item.opts[item.ans]}`;
+                }
+            } else {
+                fb.classList.add('hidden');
+            }
+
+            const bonusMsg = document.getElementById('quiz-bonus-msg');
+            if (hasQuizBonus()) {
+                bonusMsg.innerHTML = `🏆 Баяр хүргэе! Та <b>${score}/35</b> оноо авч <b>+5% нэмэлт хямдралын эрх</b> хожлоо!`;
+            } else {
+                bonusMsg.innerHTML = `Одоогийн оноо: <b>${score}/35</b> (25 ба түүнээс дээш зөв хариулбал <b>+5% нэмэлт хямдрал</b> идэвхжинэ).`;
+            }
+
+            renderQuestionNumbers();
+            updateCartUI();
+        }
+
+        function selectQuizOption(idx) {
+            userAnswers[currentQIndex] = idx;
+            renderCurrentQuestion();
+        }
+
+        function goToQuestion(index) {
+            currentQIndex = index;
+            renderCurrentQuestion();
+        }
+
+        function nextQuestion() {
+            currentQIndex = (currentQIndex + 1) % questions.length;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            currentQIndex = (currentQIndex - 1 + questions.length) % questions.length;
+            renderCurrentQuestion();
+        }
+
+        function jumpToRandomQuestion() {
+            currentQIndex = Math.floor(Math.random() * questions.length);
+            renderCurrentQuestion();
+        }
+
         /* --- 15 Editing Options with 5% Discount --- */
         const DISCOUNT_RATE = 0.05;
 
@@ -536,9 +962,22 @@
 
             const afterFree = subtotal - freeDiscount;
             const percentDiscount = Math.round(afterFree * DISCOUNT_RATE);
-            const finalTotal = afterFree - percentDiscount;
+            const afterBasePromo = afterFree - percentDiscount;
 
-            return { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal };
+            let playDiscount = 0;
+            if (afterBasePromo > 0 && playBonus) {
+                if (playBonus.type === 'percent') {
+                    playDiscount = Math.round(afterBasePromo * playBonus.value);
+                } else {
+                    playDiscount = Math.min(afterBasePromo, playBonus.value);
+                }
+            }
+
+            const afterPlay = Math.max(0, afterBasePromo - playDiscount);
+            const quizDiscount = hasQuizBonus() ? Math.round(afterPlay * 0.05) : 0;
+            const finalTotal = Math.max(0, afterPlay - quizDiscount);
+
+            return { subtotal, freeDiscount, freeItemIds, percentDiscount, playDiscount, quizDiscount, finalTotal };
         }
 
         function addToCart(id) {
@@ -580,12 +1019,17 @@
             const freeRowEl = document.getElementById('promo-free-row');
             const freeDiscountEl = document.getElementById('cart-free-discount');
             const percentDiscountEl = document.getElementById('cart-percent-discount');
+            const playRowEl = document.getElementById('play-bonus-row');
+            const playLabelEl = document.getElementById('play-bonus-label');
+            const playDiscountEl = document.getElementById('cart-play-discount');
+            const quizRowEl = document.getElementById('quiz-discount-row');
+            const quizDiscountEl = document.getElementById('cart-quiz-discount');
             const cartTotalEl = document.getElementById('cart-total');
             const promoBannerEl = document.getElementById('promo-banner');
 
             if (countEl) countEl.innerText = cart.length;
 
-            const { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal } = calculateCartTotals();
+            const { subtotal, freeDiscount, freeItemIds, percentDiscount, playDiscount, quizDiscount, finalTotal } = calculateCartTotals();
 
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = `<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>`;
@@ -593,6 +1037,10 @@
                 freeRowEl.classList.add('hidden');
                 freeRowEl.classList.remove('flex');
                 percentDiscountEl.innerText = "-0₮";
+                playRowEl.classList.add('hidden');
+                playRowEl.classList.remove('flex');
+                quizRowEl.classList.add('hidden');
+                quizRowEl.classList.remove('flex');
                 cartTotalEl.innerText = "0₮";
                 promoBannerEl.innerHTML = `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
                 return;
@@ -641,6 +1089,26 @@
                 freeRowEl.classList.remove('flex');
             }
             percentDiscountEl.innerText = "-" + percentDiscount.toLocaleString() + "₮";
+
+            if (playDiscount > 0 && playBonus) {
+                playRowEl.classList.remove('hidden');
+                playRowEl.classList.add('flex');
+                playLabelEl.innerText = `🎁 ${playBonus.label}:`;
+                playDiscountEl.innerText = "-" + playDiscount.toLocaleString() + "₮";
+            } else {
+                playRowEl.classList.add('hidden');
+                playRowEl.classList.remove('flex');
+            }
+
+            if (quizDiscount > 0) {
+                quizRowEl.classList.remove('hidden');
+                quizRowEl.classList.add('flex');
+                quizDiscountEl.innerText = "-" + quizDiscount.toLocaleString() + "₮";
+            } else {
+                quizRowEl.classList.add('hidden');
+                quizRowEl.classList.remove('flex');
+            }
+
             cartTotalEl.innerText = finalTotal.toLocaleString() + "₮";
         }
 
@@ -667,7 +1135,8 @@
             const link = document.getElementById('cust-link').value.trim() || "Бичээгүй";
             const note = document.getElementById('cust-note').value.trim() || "Байхгүй";
 
-            const { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal } = calculateCartTotals();
+            const { subtotal, freeDiscount, freeItemIds, percentDiscount, playDiscount, quizDiscount, finalTotal } = calculateCartTotals();
+            const qScore = getQuizCorrectCount();
 
             let itemsText = cart.map((item, idx) => {
                 const isFree = freeItemIds.has(item.cartId);
@@ -685,6 +1154,8 @@
                             `Үндсэн дүн: ${subtotal.toLocaleString()}₮\n` +
                             (freeDiscount > 0 ? `3+1 урамшуулал: -${freeDiscount.toLocaleString()}₮\n` : '') +
                             `Шинэ жилийн 5% хямдрал: -${percentDiscount.toLocaleString()}₮\n` +
+                            (playDiscount > 0 && playBonus ? `${playBonus.label}: -${playDiscount.toLocaleString()}₮\n` : '') +
+                            (quizDiscount > 0 ? `35 асуултын тест (${qScore}/35) +5% хямдрал: -${quizDiscount.toLocaleString()}₮\n` : '') +
                             `Эцсийн төлөх дүн: ${finalTotal.toLocaleString()}₮\n` +
                             `Хаанбанк: ${KHAN_ACCOUNT} (${KHAN_RECEIVER})\n` +
                             `Утга: ${KHAN_PURPOSE}\n` +
@@ -715,6 +1186,8 @@
             successModal.classList.add('hidden');
             successModal.classList.remove('flex');
         }
+
+        renderCurrentQuestion();
     </script>
 </body>
 </html>
