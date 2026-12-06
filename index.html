@@ -256,7 +256,7 @@
                     </div>
                     <button type="button" onclick="addCourseToCart('Эдит сургалт: Анхан шат', 60000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сургалтад бүртгүүлэх
+                        + Сагсанд нэмэх
                     </button>
                 </div>
             </div>
@@ -285,7 +285,7 @@
                     </div>
                     <button type="button" onclick="addCourseToCart('Эдит сургалт: Pro шилжилт & Keyframe', 95000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сургалтад бүртгүүлэх
+                        + Сагсанд нэмэх
                     </button>
                 </div>
             </div>
@@ -314,7 +314,7 @@
                     </div>
                     <button type="button" onclick="addCourseToCart('Эдит сургалт: Master бүтэн багц', 140000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сургалтад бүртгүүлэх
+                        + Сагсанд нэмэх
                     </button>
                 </div>
             </div>
@@ -332,7 +332,7 @@
                     <option value="Master бүтэн багц|140000">Master бүтэн багц (133,000₮)</option>
                 </select>
                 <button type="button" onclick="registerCourseFromBar()" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl py-2.5 px-4 transition">
-                    🎓 Бүртгэл сагслах
+                    🎓 Сагсанд нэмэх & Харах
                 </button>
             </div>
             <p id="course-reg-feedback" class="text-xs text-emerald-300 mt-3 hidden"></p>
@@ -742,9 +742,202 @@
         }
         drawSnow();
 
+        /* Global State */
+        let cart = [];
+        let playBonus = null;
+        const quizQuestions = [
+            { cat: "Монголын түүх", q: "Их Монгол Улс хэзээ байгуулагдсан бэ?", opts: ["1189 он", "1206 он", "1227 он", "1260 он"], ans: 1 },
+            { cat: "Монголын түүх", q: "Чингис хааны анхны нэр хэн бэ?", opts: ["Жамуха", "Хасар", "Тэмүүжин", "Өгэдэй"], ans: 2 },
+            { cat: "Монголын түүх", q: "Монголын Нууц Товчоо хэдэн бүлэгтэй вэ?", opts: ["10 бүлэг", "12 бүлэг", "15 бүлэг", "20 бүлэг"], ans: 1 },
+            { cat: "Монголын түүх", q: "Хүннү гүрний анхны шаньюй хэн байсан бэ?", opts: ["Модун", "Атилла", "Тогтоа", "Баян"], ans: 0 },
+            { cat: "Монголын түүх", q: "Монгол Улс хэзээ Тусгаар тогтнолоо сэргээн тунхагласан бэ?", opts: ["1911 оны 12 сарын 29", "1921 оны 7 сарын 11", "1924 оны 11 сарын 26", "1990 оны 3 сарын 12"], ans: 0 },
+            { cat: "Монголын түүх", q: "Анхдугаар Үндсэн Хууль хэдэн онд батлагдсан бэ?", opts: ["1921 он", "1924 он", "1940 он", "1960 он"], ans: 1 },
+            { cat: "Монголын түүх", q: "Өгэдэй хааны байгуулсан эзэнт гүрний нийслэл аль нь вэ?", opts: ["Бээжин", "Сарай", "Хархорум", "Табриз"], ans: 2 },
+            { cat: "Монголын түүх", q: "Монгол бичгийг хэдэн чиглэлээс доош бичдэг вэ?", opts: ["Зүүнээс баруун", "Баруунаас зүүн", "Дээрээс доош", "Доороос дээш"], ans: 2 },
+            { cat: "Монголын түүх", q: "Халхын голын байлдаан хэдэн онд болсон бэ?", opts: ["1935 он", "1939 он", "1945 он", "1941 он"], ans: 1 },
+            { cat: "Монголын түүх", q: "Монголын анхны сансрын нисгэгч хэн бэ?", opts: ["Ж.Гүррагчаа", "М.Ганзориг", "Ц.Жүгдэрнамжил", "Д.Сүхбаатар"], ans: 0 },
+            { cat: "Математик", q: "125 + 375 = ?", opts: ["400", "450", "500", "525"], ans: 2 },
+            { cat: "Математик", q: "18 × 6 = ?", opts: ["96", "102", "108", "114"], ans: 2 },
+            { cat: "Математик", q: "144 ÷ 12 = ?", opts: ["10", "11", "12", "14"], ans: 2 },
+            { cat: "Математик", q: "Тэгш өнцөгт гурвалжны катетууд 3 ба 4 бол гипотенуз хэд вэ?", opts: ["5", "6", "7", "8"], ans: 0 },
+            { cat: "Математик", q: "200-ийн 15% хэд вэ?", opts: ["20", "25", "30", "35"], ans: 2 },
+            { cat: "Математик", q: "x + 17 = 42 бол x = ?", opts: ["23", "25", "27", "59"], ans: 1 },
+            { cat: "Математик", q: "7² (7-ийн квадрат) хэдтэй тэнцүү вэ?", opts: ["14", "21", "49", "77"], ans: 2 },
+            { cat: "Математик", q: "Гурвалжны дотоод өнцгүүдийн нийлбэр хэдэн градус байдаг вэ?", opts: ["90°", "180°", "270°", "360°"], ans: 1 },
+            { cat: "Математик", q: "1,000-аас 365-ыг хасахад хэд гарах вэ?", opts: ["635", "645", "735", "565"], ans: 0 },
+            { cat: "Математик", q: "3x = 81 бол x = ?", opts: ["9", "24", "27", "243"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Дэлхийн хамгийн том далай аль нь вэ?", opts: ["Атлантын далай", "Энэтхэгийн далай", "Номхон далай", "Хойд мөсөн далай"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын хамгийн өндөр уул аль нь вэ?", opts: ["Богд хан", "Хүйтэн оргил", "Отгонтэнгэр", "Сутай хайрхан"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Усны химийн томьёо аль нь вэ?", opts: ["CO2", "H2O", "O2", "NaCl"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Нарны аймгийн Наранд хамгийн ойр гараг аль нь вэ?", opts: ["Сугар", "Буд", "Ангараг", "Санчир"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын хамгийн том нуур аль нь вэ?", opts: ["Хөвсгөл нуур", "Увс нуур", "Хяргас нуур", "Буйр нуур"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Гэрлийн хурд вакуумд ойролцоогоор хэд байдаг вэ?", opts: ["300,000 км/с", "150,000 км/с", "30,000 км/с", "3,000 км/с"], ans: 0 },
+            { cat: "Ерөнхий мэдлэг", q: "Хүний биеийн хамгийн том эрхтэн аль нь вэ?", opts: ["Элэг", "Зүрх", "Арьс", "Уушги"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Япон улсын мөнгөн тэмдэгт юу вэ?", opts: ["Вон", "Юань", "Иен", "Баат"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Нэг жилд хэдэн сар байдаг вэ?", opts: ["10", "11", "12", "13"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Эверестийн оргил ямар уулын системд оршдог вэ?", opts: ["Альп", "Гималай", "Алтайн нуруу", "Кавказ"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Хөгжмийн үндсэн хэдэн нот байдаг вэ?", opts: ["5", "6", "7", "8"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "Өмнөд туйлд оршдог тив аль нь вэ?", opts: ["Австрали", "Антарктид", "Өмнөд Америк", "Африк"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Улаан ба цэнхэр өнгийг холиход ямар өнгө үүсдэг вэ?", opts: ["Ногоон", "Нил ягаан / Ягаан", "Улбар шар", "Бор"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын нийслэл Улаанбаатар хот хэдэн дүүрэгтэй вэ?", opts: ["7", "8", "9", "10"], ans: 2 },
+            { cat: "Ерөнхий мэдлэг", q: "1 километр хэдэн метртэй тэнцүү вэ?", opts: ["10 м", "100 м", "1,000 м", "10,000 м"], ans: 2 }
+        ];
+        const optionLetters = ["А", "Б", "В", "Г"];
+        let currentQIndex = 0;
+        const userAnswers = {};
+
+        function getQuizCorrectCount() {
+            return quizQuestions.reduce((acc, item, idx) => acc + (userAnswers[idx] === item.ans ? 1 : 0), 0);
+        }
+
+        function calculateTotals() {
+            const expandedPrices = [];
+            for (const item of cart) {
+                for (let i = 0; i < item.qty; i++) {
+                    expandedPrices.push(item.price);
+                }
+            }
+            const totalUnits = expandedPrices.length;
+            const subtotal = expandedPrices.reduce((sum, p) => sum + p, 0);
+
+            const freeCount = Math.floor(totalUnits / 4);
+            let freeDiscount = 0;
+            if (freeCount > 0) {
+                const sortedAsc = [...expandedPrices].sort((a, b) => a - b);
+                for (let i = 0; i < freeCount; i++) {
+                    freeDiscount += sortedAsc[i];
+                }
+            }
+
+            const afterFree = Math.max(0, subtotal - freeDiscount);
+            const percentDiscount = Math.round(afterFree * 0.05);
+            const afterBaseDiscount = Math.max(0, afterFree - percentDiscount);
+
+            let playDiscount = 0;
+            if (playBonus && totalUnits > 0) {
+                playDiscount = playBonus.type === 'percent'
+                    ? Math.round(afterBaseDiscount * playBonus.value)
+                    : Math.min(afterBaseDiscount, playBonus.value);
+            }
+            const afterPlay = Math.max(0, afterBaseDiscount - playDiscount);
+
+            const quizScore = getQuizCorrectCount();
+            const hasQuizBonus = quizScore >= 25 && totalUnits > 0;
+            const quizDiscount = hasQuizBonus ? Math.round(afterPlay * 0.05) : 0;
+
+            const total = Math.max(0, afterPlay - quizDiscount);
+            return { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total };
+        }
+
+        function renderCart() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, total } = calculateTotals();
+
+            countEl.textContent = String(totalUnits);
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>';
+            } else {
+                itemsEl.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex justify-between items-center gap-2">
+                        <div>
+                            <h4 class="font-bold text-xs sm:text-sm">${item.name}</h4>
+                            <p class="text-amber-300 text-xs font-semibold mt-0.5">Үндсэн: ${formatPrice(item.price)} • 5% хямдарсан: ${formatPrice(discountedPrice(item.price))}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">-</button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const banner = document.getElementById('promo-banner');
+            if (freeCount > 0) {
+                banner.innerHTML = `🎉 <b>3+1 урамшуулал идэвхжлээ!</b> Таны захиалгад <b>${freeCount}</b> багц ҮНЭГҮЙ бодогдож, нэмэлтээр <b>5% хямдарлаа</b>.`;
+            } else {
+                const needMore = 4 - (totalUnits % 4);
+                banner.innerHTML = totalUnits > 0
+                    ? `🎁 3+1 урамшуулалд дахиад <b>${needMore}</b> багц нэмбэл 1 багц <b>ҮНЭГҮЙ</b>! Бүх захиалга <b>5% хямдралтай</b>.`
+                    : `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
+            }
+
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+
+            const freeRow = document.getElementById('promo-free-row');
+            if (freeDiscount > 0) {
+                freeRow.classList.remove('hidden');
+                freeRow.classList.add('flex');
+                document.getElementById('cart-free-discount').textContent = `-${formatPrice(freeDiscount)}`;
+            } else {
+                freeRow.classList.add('hidden');
+                freeRow.classList.remove('flex');
+            }
+
+            document.getElementById('cart-percent-discount').textContent = `-${formatPrice(percentDiscount)}`;
+
+            const playRow = document.getElementById('play-bonus-row');
+            if (playDiscount > 0) {
+                playRow.classList.remove('hidden');
+                playRow.classList.add('flex');
+                document.getElementById('cart-play-discount').textContent = `-${formatPrice(playDiscount)}`;
+            } else {
+                playRow.classList.add('hidden');
+                playRow.classList.remove('flex');
+            }
+
+            const quizRow = document.getElementById('quiz-discount-row');
+            if (quizDiscount > 0) {
+                quizRow.classList.remove('hidden');
+                quizRow.classList.add('flex');
+                document.getElementById('cart-quiz-discount').textContent = `-${formatPrice(quizDiscount)}`;
+            } else {
+                quizRow.classList.add('hidden');
+                quizRow.classList.remove('flex');
+            }
+
+            document.getElementById('cart-total').textContent = formatPrice(total);
+        }
+
+        function toggleCart(forceOpen = false) {
+            renderCart();
+            const modal = document.getElementById('cart-modal');
+            if (forceOpen) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                return;
+            }
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function addToCart(name, price, openDrawer = false) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price: Number(price), qty: 1 });
+            }
+            renderCart();
+            const badge = document.getElementById('cart-count');
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+            if (openDrawer) toggleCart(true);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
         /* Course Cart Helpers */
         function addCourseToCart(courseName, basePrice) {
-            addToCart(courseName, basePrice);
+            addToCart(courseName, basePrice, true);
         }
 
         function registerCourseFromBar() {
@@ -753,8 +946,6 @@
             const selVal = document.getElementById('course-level-select').value;
             const [levelTitle, priceStr] = selVal.split('|');
             const basePrice = Number(priceStr) || 95000;
-
-            addToCart(`Эдит сургалт: ${levelTitle}`, basePrice);
 
             const nameInput = document.getElementById('cust-name');
             const phoneInput = document.getElementById('cust-phone');
@@ -768,7 +959,9 @@
 
             const fb = document.getElementById('course-reg-feedback');
             fb.classList.remove('hidden');
-            fb.textContent = `✓ "${levelTitle}" бүртгэл сагсанд нэмэгдлээ (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
+            fb.textContent = `✓ "${levelTitle}" сагсанд нэмэгдлээ (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
+
+            addToCart(`Эдит сургалт: ${levelTitle}`, basePrice, true);
         }
 
         /* 15 Services */
@@ -793,6 +986,7 @@
         const servicesGrid = document.getElementById('services-grid');
         servicesGrid.innerHTML = services.map(s => {
             const salePrice = discountedPrice(s.price);
+            const safeLabel = `${s.id}. ${s.name}`.replace(/'/g, "\\'");
             return `
                 <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
@@ -812,7 +1006,7 @@
                             <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
                             <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
                         </div>
-                        <button type="button" onclick="addToCart('${s.id}. ${s.name.replace(/'/g, "\\'")}', ${s.price})"
+                        <button type="button" onclick="addToCart('${safeLabel}', ${s.price}, false)"
                                 class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
                             + Сагслах
                         </button>
@@ -822,7 +1016,6 @@
         }).join('');
 
         /* Game & Gift Box Rewards */
-        let playBonus = null;
         function updatePlayBonusUI() {
             const textEl = document.getElementById('active-bonus-text');
             const rowEl = document.getElementById('play-bonus-row');
@@ -943,52 +1136,6 @@
         }
 
         /* 35 Questions Quiz (А, Б, В, Г) */
-        const quizQuestions = [
-            { cat: "Монголын түүх", q: "Их Монгол Улс хэзээ байгуулагдсан бэ?", opts: ["1189 он", "1206 он", "1227 он", "1260 он"], ans: 1 },
-            { cat: "Монголын түүх", q: "Чингис хааны анхны нэр хэн бэ?", opts: ["Жамуха", "Хасар", "Тэмүүжин", "Өгэдэй"], ans: 2 },
-            { cat: "Монголын түүх", q: "Монголын Нууц Товчоо хэдэн бүлэгтэй вэ?", opts: ["10 бүлэг", "12 бүлэг", "15 бүлэг", "20 бүлэг"], ans: 1 },
-            { cat: "Монголын түүх", q: "Хүннү гүрний анхны шаньюй хэн байсан бэ?", opts: ["Модун", "Атилла", "Тогтоа", "Баян"], ans: 0 },
-            { cat: "Монголын түүх", q: "Монгол Улс хэзээ Тусгаар тогтнолоо сэргээн тунхагласан бэ?", opts: ["1911 оны 12 сарын 29", "1921 оны 7 сарын 11", "1924 оны 11 сарын 26", "1990 оны 3 сарын 12"], ans: 0 },
-            { cat: "Монголын түүх", q: "Анхдугаар Үндсэн Хууль хэдэн онд батлагдсан бэ?", opts: ["1921 он", "1924 он", "1940 он", "1960 он"], ans: 1 },
-            { cat: "Монголын түүх", q: "Өгэдэй хааны байгуулсан эзэнт гүрний нийслэл аль нь вэ?", opts: ["Бээжин", "Сарай", "Хархорум", "Табриз"], ans: 2 },
-            { cat: "Монголын түүх", q: "Монгол бичгийг хэдэн чиглэлээс доош бичдэг вэ?", opts: ["Зүүнээс баруун", "Баруунаас зүүн", "Дээрээс доош", "Доороос дээш"], ans: 2 },
-            { cat: "Монголын түүх", q: "Халхын голын байлдаан хэдэн онд болсон бэ?", opts: ["1935 он", "1939 он", "1945 он", "1941 он"], ans: 1 },
-            { cat: "Монголын түүх", q: "Монголын анхны сансрын нисгэгч хэн бэ?", opts: ["Ж.Гүррагчаа", "М.Ганзориг", "Ц.Жүгдэрнамжил", "Д.Сүхбаатар"], ans: 0 },
-            { cat: "Математик", q: "125 + 375 = ?", opts: ["400", "450", "500", "525"], ans: 2 },
-            { cat: "Математик", q: "18 × 6 = ?", opts: ["96", "102", "108", "114"], ans: 2 },
-            { cat: "Математик", q: "144 ÷ 12 = ?", opts: ["10", "11", "12", "14"], ans: 2 },
-            { cat: "Математик", q: "Тэгш өнцөгт гурвалжны катетууд 3 ба 4 бол гипотенуз хэд вэ?", opts: ["5", "6", "7", "8"], ans: 0 },
-            { cat: "Математик", q: "200-ийн 15% хэд вэ?", opts: ["20", "25", "30", "35"], ans: 2 },
-            { cat: "Математик", q: "x + 17 = 42 бол x = ?", opts: ["23", "25", "27", "59"], ans: 1 },
-            { cat: "Математик", q: "7² (7-ийн квадрат) хэдтэй тэнцүү вэ?", opts: ["14", "21", "49", "77"], ans: 2 },
-            { cat: "Математик", q: "Гурвалжны дотоод өнцгүүдийн нийлбэр хэдэн градус байдаг вэ?", opts: ["90°", "180°", "270°", "360°"], ans: 1 },
-            { cat: "Математик", q: "1,000-аас 365-ыг хасахад хэд гарах вэ?", opts: ["635", "645", "735", "565"], ans: 0 },
-            { cat: "Математик", q: "3x = 81 бол x = ?", opts: ["9", "24", "27", "243"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Дэлхийн хамгийн том далай аль нь вэ?", opts: ["Атлантын далай", "Энэтхэгийн далай", "Номхон далай", "Хойд мөсөн далай"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын хамгийн өндөр уул аль нь вэ?", opts: ["Богд хан", "Хүйтэн оргил", "Отгонтэнгэр", "Сутай хайрхан"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Усны химийн томьёо аль нь вэ?", opts: ["CO2", "H2O", "O2", "NaCl"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Нарны аймгийн Наранд хамгийн ойр гараг аль нь вэ?", opts: ["Сугар", "Буд", "Ангараг", "Санчир"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын хамгийн том нуур аль нь вэ?", opts: ["Хөвсгөл нуур", "Увс нуур", "Хяргас нуур", "Буйр нуур"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Гэрлийн хурд вакуумд ойролцоогоор хэд байдаг вэ?", opts: ["300,000 км/с", "150,000 км/с", "30,000 км/с", "3,000 км/с"], ans: 0 },
-            { cat: "Ерөнхий мэдлэг", q: "Хүний биеийн хамгийн том эрхтэн аль нь вэ?", opts: ["Элэг", "Зүрх", "Арьс", "Уушги"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Япон улсын мөнгөн тэмдэгт юу вэ?", opts: ["Вон", "Юань", "Иен", "Баат"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Нэг жилд хэдэн сар байдаг вэ?", opts: ["10", "11", "12", "13"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Эверестийн оргил ямар уулын системд оршдог вэ?", opts: ["Альп", "Гималай", "Алтайн нуруу", "Кавказ"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Хөгжмийн үндсэн хэдэн нот байдаг вэ?", opts: ["5", "6", "7", "8"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Өмнөд туйлд оршдог тив аль нь вэ?", opts: ["Австрали", "Антарктид", "Өмнөд Америк", "Африк"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Улаан ба цэнхэр өнгийг холиход ямар өнгө үүсдэг вэ?", opts: ["Ногоон", "Нил ягаан / Ягаан", "Улбар шар", "Бор"], ans: 1 },
-            { cat: "Ерөнхий мэдлэг", q: "Монгол Улсын нийслэл Улаанбаатар хот хэдэн дүүрэгтэй вэ?", opts: ["7", "8", "9", "10"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "1 километр хэдэн метртэй тэнцүү вэ?", opts: ["10 м", "100 м", "1,000 м", "10,000 м"], ans: 2 }
-        ];
-
-        const optionLetters = ["А", "Б", "В", "Г"];
-        let currentQIndex = 0;
-        const userAnswers = {};
-
-        function getQuizCorrectCount() {
-            return quizQuestions.reduce((acc, item, idx) => acc + (userAnswers[idx] === item.ans ? 1 : 0), 0);
-        }
-
         function renderQuizQuestion() {
             const item = quizQuestions[currentQIndex];
             const score = getQuizCorrectCount();
@@ -1071,153 +1218,9 @@
             currentQIndex = Math.floor(Math.random() * quizQuestions.length);
             renderQuizQuestion();
         }
+
         renderQuizQuestion();
-
-        /* Cart & Checkout */
-        let cart = [];
-
-        function toggleCart(forceOpen = false) {
-            const modal = document.getElementById('cart-modal');
-            if (forceOpen) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                return;
-            }
-            modal.classList.toggle('hidden');
-            modal.classList.toggle('flex');
-        }
-
-        function addToCart(name, price) {
-            const existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ name, price, qty: 1 });
-            }
-            renderCart();
-            const badge = document.getElementById('cart-count');
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
-        }
-
-        function changeQty(index, delta) {
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            renderCart();
-        }
-
-        function calculateTotals() {
-            const expandedPrices = [];
-            for (const item of cart) {
-                for (let i = 0; i < item.qty; i++) {
-                    expandedPrices.push(item.price);
-                }
-            }
-            const totalUnits = expandedPrices.length;
-            const subtotal = expandedPrices.reduce((sum, p) => sum + p, 0);
-
-            const freeCount = Math.floor(totalUnits / 4);
-            let freeDiscount = 0;
-            if (freeCount > 0) {
-                const sortedAsc = [...expandedPrices].sort((a, b) => a - b);
-                for (let i = 0; i < freeCount; i++) {
-                    freeDiscount += sortedAsc[i];
-                }
-            }
-
-            const afterFree = Math.max(0, subtotal - freeDiscount);
-            const percentDiscount = Math.round(afterFree * 0.05);
-            const afterBaseDiscount = Math.max(0, afterFree - percentDiscount);
-
-            let playDiscount = 0;
-            if (playBonus && totalUnits > 0) {
-                playDiscount = playBonus.type === 'percent'
-                    ? Math.round(afterBaseDiscount * playBonus.value)
-                    : Math.min(afterBaseDiscount, playBonus.value);
-            }
-            const afterPlay = Math.max(0, afterBaseDiscount - playDiscount);
-
-            const quizScore = getQuizCorrectCount();
-            const hasQuizBonus = quizScore >= 25 && totalUnits > 0;
-            const quizDiscount = hasQuizBonus ? Math.round(afterPlay * 0.05) : 0;
-
-            const total = Math.max(0, afterPlay - quizDiscount);
-            return { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total };
-        }
-
-        function renderCart() {
-            const countEl = document.getElementById('cart-count');
-            const itemsEl = document.getElementById('cart-items');
-            const { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, total } = calculateTotals();
-
-            countEl.textContent = totalUnits;
-
-            if (cart.length === 0) {
-                itemsEl.innerHTML = '<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>';
-            } else {
-                itemsEl.innerHTML = cart.map((item, idx) => `
-                    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex justify-between items-center gap-2">
-                        <div>
-                            <h4 class="font-bold text-xs sm:text-sm">${item.name}</h4>
-                            <p class="text-amber-300 text-xs font-semibold mt-0.5">Үндсэн: ${formatPrice(item.price)} • 5% хямдарсан: ${formatPrice(discountedPrice(item.price))}</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">-</button>
-                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">+</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            const banner = document.getElementById('promo-banner');
-            if (freeCount > 0) {
-                banner.innerHTML = `🎉 <b>3+1 урамшуулал идэвхжлээ!</b> Таны захиалгад <b>${freeCount}</b> багц ҮНЭГҮЙ бодогдож, нэмэлтээр <b>5% хямдарлаа</b>.`;
-            } else {
-                const needMore = 4 - (totalUnits % 4);
-                banner.innerHTML = totalUnits > 0
-                    ? `🎁 3+1 урамшуулалд дахиад <b>${needMore}</b> багц нэмбэл 1 багц <b>ҮНЭГҮЙ</b>! Бүх захиалга <b>5% хямдралтай</b>.`
-                    : `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
-            }
-
-            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
-
-            const freeRow = document.getElementById('promo-free-row');
-            if (freeDiscount > 0) {
-                freeRow.classList.remove('hidden');
-                freeRow.classList.add('flex');
-                document.getElementById('cart-free-discount').textContent = `-${formatPrice(freeDiscount)}`;
-            } else {
-                freeRow.classList.add('hidden');
-                freeRow.classList.remove('flex');
-            }
-
-            document.getElementById('cart-percent-discount').textContent = `-${formatPrice(percentDiscount)}`;
-
-            const playRow = document.getElementById('play-bonus-row');
-            if (playDiscount > 0) {
-                playRow.classList.remove('hidden');
-                playRow.classList.add('flex');
-                document.getElementById('cart-play-discount').textContent = `-${formatPrice(playDiscount)}`;
-            } else {
-                playRow.classList.add('hidden');
-                playRow.classList.remove('flex');
-            }
-
-            const quizRow = document.getElementById('quiz-discount-row');
-            if (quizDiscount > 0) {
-                quizRow.classList.remove('hidden');
-                quizRow.classList.add('flex');
-                document.getElementById('cart-quiz-discount').textContent = `-${formatPrice(quizDiscount)}`;
-            } else {
-                quizRow.classList.add('hidden');
-                quizRow.classList.remove('flex');
-            }
-
-            document.getElementById('cart-total').textContent = formatPrice(total);
-        }
+        renderCart();
 
         function checkoutOrder() {
             if (cart.length === 0) {
