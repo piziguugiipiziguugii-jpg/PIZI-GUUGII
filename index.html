@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Эдит Сургалт (2, 4-р өдөр • 20:00 PM) & 15 Эдит 🎄✨</title>
+    <title>PIZI guugii edit | Pro Эдит Сургалт (2, 4-р өдөр • 20:00 PM) & Админ Самбар 🎄✨</title>
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="PIZI guugii edit | Pro Эдит Сургалт & Шинэ Жилийн Урамшуулал 🎄">
-    <meta property="og:description" content="Эдит сургалт (2, 4 дэх өдөр • 20:00 PM), тоглоом, бэлэг задлах, 35 асуулттай тест, 15 төрлийн эдит ба 5% хямдрал.">
+    <meta property="og:description" content="Эдит сургалт (2, 4 дэх өдөр • 20:00 PM), эдит хайх search, нэвтрэх цэс, админ самбар, миний захиалгын түүх, 35 асуулт, 15 төрлийн эдит ба 5% хямдрал.">
     <meta property="og:site_name" content="PIZI guugii edit">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -135,6 +135,8 @@
         const KHAN_PURPOSE = "Edit1";
         const COURSE_SCHEDULE_DAYS = "2, 4 дэх өдөр (Мягмар, Пүрэв)";
         const COURSE_SCHEDULE_TIME = "20:00 PM";
+        const ADMIN_EMAIL = "piziguugiipiziguugii@gmail.com";
+        const ADMIN_PASSWORD = "Gunchin1234@";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -150,42 +152,43 @@
 
     <!-- Navigation -->
     <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/35">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
-            <a href="#" class="text-base sm:text-2xl font-black tracking-wider flex items-center gap-1.5">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-2">
+            <a href="#" class="text-base sm:text-xl font-black tracking-wider flex items-center gap-1.5 shrink-0">
                 <span>🎄</span>
                 <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     PIZI guugii edit
                 </span>
-                <span class="hidden sm:inline-block text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">PRO</span>
             </a>
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="#course-section" class="hidden md:inline-flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-bold text-xs transition">
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
+                <a href="#course-section" class="hidden md:inline-flex items-center gap-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-bold text-xs transition">
                     <span>🎓</span>
                     <span>Сургалт (2,4 • 20:00 PM)</span>
                 </a>
-                <a href="#play-zone" class="hidden lg:inline-flex items-center gap-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 px-3 py-2 rounded-full font-semibold text-xs transition">
-                    <span>🎮</span>
-                    <span>Тоглоом & Бэлэг</span>
-                </a>
-                <a href="#aha-quiz" class="hidden lg:inline-flex items-center gap-1.5 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
-                    <span>📝</span>
-                    <span>35 Асуулт</span>
-                </a>
-                <a href="#services" class="hidden xl:inline-flex items-center gap-1.5 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
-                    <span>🎬</span>
+                <a href="#services" class="hidden lg:inline-flex items-center gap-1 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
+                    <span>🔍</span>
                     <span>15 Эдит</span>
                 </a>
-                <button type="button" onclick="toggleMiniPlayer()"
-                        class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
-                    <i class="fas fa-music"></i>
-                    <span class="hidden sm:inline">Дуу</span>
+
+                <button type="button" onclick="openAdminMenu()"
+                        class="inline-flex items-center gap-1.5 bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-purple-200 px-3 py-2 rounded-full font-bold text-xs transition">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Админ самбар</span>
                 </button>
-                <a id="nav-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-                   class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
-                    <i class="fab fa-facebook"></i>
-                    <span>Facebook</span>
-                </a>
-                <button type="button" onclick="toggleCart(true)" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/35">
+
+                <button type="button" id="nav-auth-btn" onclick="openAuthModal(null)"
+                        class="inline-flex items-center gap-1.5 bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 px-3 py-2 rounded-full font-bold text-xs transition">
+                    <i class="fas fa-right-to-bracket"></i>
+                    <span id="nav-auth-label">Нэвтрэх</span>
+                </button>
+
+                <button type="button" onclick="toggleMiniPlayer()"
+                        class="hidden sm:inline-flex bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs items-center gap-1.5 transition">
+                    <i class="fas fa-music"></i>
+                    <span>Дуу</span>
+                </button>
+
+                <button type="button" onclick="toggleCart(true)" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-lg shadow-red-600/35">
                     <i class="fas fa-gift"></i>
                     <span>Сагс</span>
                     <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -198,7 +201,7 @@
     <header class="pt-32 pb-8 px-4 max-w-6xl mx-auto">
         <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ГАЛ ГОЁЛТ ЧИМЭГЛЭЛ ❄️🔔✨</span>
+                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • SEARCH • НЭВТРЭХ & АДМИН САМБАР ❄️🔔✨</span>
                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
@@ -214,28 +217,120 @@
                 Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Мөн тоглоом & бэлэг, <b>35 асуулттай тест</b>, <b>15 төрлийн эдит</b>, <b>5% хямдрал</b> ба <b>3+1</b> урамшуулалтай.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. 15 эдитийн сонголтоос <b>Search</b>-ээр хайх, мөнгөн дүн сонгоход <b>Нэвтрэх / Бүртгүүлэх</b>, админ самбар болон захиалгын түүх харах боломжтой.
             </p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-                <a href="#course-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-200">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <a href="#course-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
                     <span>🎓</span> <span>Эдит Сургалт</span>
                 </a>
-                <a href="#play-zone" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-emerald-200">
+                <a href="#services" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-200">
+                    <span>🔍</span> <span>15 Эдит & Search</span>
+                </a>
+                <a href="#play-zone" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
                     <span>🎮</span> <span>Тоглоом & Бэлэг</span>
                 </a>
-                <a href="#aha-quiz" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-200">
+                <a href="#aha-quiz" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-200">
                     <span>📝</span> <span>35 Асуулт</span>
                 </a>
-                <a href="#services" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-emerald-200">
-                    <span>🎅</span> <span>15 Эдит Багц</span>
-                </a>
-                <button type="button" onclick="toggleCart(true)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-300 col-span-2 sm:col-span-1">
-                    <span>🎁</span> <span>Сагс & Төлбөр</span>
+                <button type="button" onclick="openAuthModal(null)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-300">
+                    <span>🔐</span> <span>Нэвтрэх</span>
+                </button>
+                <button type="button" onclick="openAdminMenu()" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-purple-300">
+                    <span>🛡️</span> <span>Админ самбар</span>
                 </button>
             </div>
         </div>
     </header>
+
+    <!-- User Order History Section (Visible when a standard user is logged in) -->
+    <section id="user-orders-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
+        <div class="festive-card rounded-3xl p-6 sm:p-8 border-emerald-400/50">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">
+                        🧾 МИНИЙ ЗАХИАЛГЫН ТҮҮХ
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Таны Явуулсан Захиалгууд</h2>
+                    <p id="user-history-subtitle" class="text-xs text-zinc-400 mt-1">Нэвтэрсэн хэрэглэгчийн захиалгын түүх</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-black px-3.5 py-2 rounded-xl transition">
+                        + Шинэ захиалга
+                    </button>
+                    <button type="button" onclick="logoutCurrentUser()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        Гарах
+                    </button>
+                </div>
+            </div>
+
+            <div id="user-orders-list" class="space-y-3.5"></div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Section (Visible when Admin is logged in) -->
+    <section id="admin-panel-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
+        <div class="festive-card rounded-3xl p-6 sm:p-8 border-purple-400/50">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
+                <div>
+                    <span class="text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-3 py-1 rounded-full">
+                        🛡️ АДМИН САМБАР • НЭВТЭРСЭН
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Явуулсан Захиалгууд</h2>
+                    <p class="text-xs text-zinc-400 mt-1">Админ хаяг: <span class="text-amber-300 font-mono">piziguugiipiziguugii@gmail.com</span></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="addSampleOrderForDemo()" class="bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        + Жишиг захиалга
+                    </button>
+                    <button type="button" onclick="logoutCurrentUser()" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                        Гарах
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
+                    <div class="text-xs text-zinc-400">Нийт ирсэн захиалга</div>
+                    <div id="admin-total-orders" class="text-2xl font-black text-amber-300 mt-1">0</div>
+                </div>
+                <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
+                    <div class="text-xs text-zinc-400">Хүлээгдэж буй</div>
+                    <div id="admin-pending-orders" class="text-2xl font-black text-emerald-300 mt-1">0</div>
+                </div>
+                <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
+                    <div class="text-xs text-zinc-400">Нийт захиалгын дүн</div>
+                    <div id="admin-total-amount" class="text-2xl font-black text-amber-300 mt-1">0₮</div>
+                </div>
+            </div>
+
+            <!-- Admin Search & Status Filter Bar -->
+            <div class="bg-zinc-950/85 border border-zinc-800 rounded-2xl p-4 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <i class="fas fa-search text-zinc-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="admin-search-input" oninput="renderAdminPanel()"
+                           placeholder="Нэр, утас, эдит багц эсвэл дугаараар хайх..."
+                           class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5" id="admin-status-filters">
+                    <button type="button" data-status="all" onclick="setAdminStatusFilter('all')"
+                            class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition">
+                        Бүгд
+                    </button>
+                    <button type="button" data-status="Хүлээгдэж буй" onclick="setAdminStatusFilter('Хүлээгдэж буй')"
+                            class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-amber-200 border border-zinc-700 transition">
+                        Хүлээгдэж буй
+                    </button>
+                    <button type="button" data-status="Баталгаажсан" onclick="setAdminStatusFilter('Баталгаажсан')"
+                            class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-emerald-200 border border-zinc-700 transition">
+                        Баталгаажсан
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-orders-list" class="space-y-4"></div>
+        </div>
+    </section>
 
     <!-- Edit Course Section (Эдит Сургалт • 2, 4 дэх өдөр • 20:00 PM) -->
     <section id="course-section" class="py-10 px-4 max-w-6xl mx-auto">
@@ -245,7 +340,7 @@
             </span>
             <h2 class="text-3xl md:text-4xl font-black mt-2 mb-2">✨ Pro Эдит Сургалтын Хөтөлбөр</h2>
             <p class="text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto">
-                Хичээлийн гариг <b>2, 4 дэх өдөр (Мягмар, Пүрэв)</b>, цагийн хуваарь <b>20:00 PM</b>. Анхан шатнаас эхлэн TikTok/Reels огцом шилжилт, keyframe, хөгжмийн цохилт тааруулах ба өнгө засалтыг практик дасгал дээр заана. Бүх сургалтын багц <b>5% хямдралтай</b>.
+                Хичээлийн гариг <b>2, 4 дэх өдөр (Мягмар, Пүрэв)</b>, цагийн хуваарь <b>20:00 PM</b>. Багц сонгоход нэвтрэх цэс гарч ирж бүртгүүлээд сагсанд орно.
             </p>
         </div>
 
@@ -272,9 +367,9 @@
                         <div class="text-xs text-zinc-400 line-through">160,000₮</div>
                         <div class="text-lg font-black text-amber-300">152,000₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Анхан шат (2, 4-р өдөр • 20:00 PM)', 160000)"
+                    <button type="button" onclick="selectAmountAndPromptLogin('Эдит сургалт: Анхан шат (2, 4-р өдөр • 20:00 PM)', 160000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сагсанд нэмэх
+                        Сонгох & Нэвтрэх
                     </button>
                 </div>
             </div>
@@ -301,9 +396,9 @@
                         <div class="text-xs text-zinc-400 line-through">240,000₮</div>
                         <div class="text-lg font-black text-amber-300">228,000₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM)', 240000)"
+                    <button type="button" onclick="selectAmountAndPromptLogin('Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM)', 240000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сагсанд нэмэх
+                        Сонгох & Нэвтрэх
                     </button>
                 </div>
             </div>
@@ -330,9 +425,9 @@
                         <div class="text-xs text-zinc-400 line-through">350,000₮</div>
                         <div class="text-lg font-black text-amber-300">332,500₮</div>
                     </div>
-                    <button type="button" onclick="addCourseToCart('Эдит сургалт: Master бүтэн багц (2, 4-р өдөр • 20:00 PM)', 350000)"
+                    <button type="button" onclick="selectAmountAndPromptLogin('Эдит сургалт: Master бүтэн багц (2, 4-р өдөр • 20:00 PM)', 350000)"
                             class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-4 py-2.5 rounded-xl transition">
-                        + Сагсанд нэмэх
+                        Сонгох & Нэвтрэх
                     </button>
                 </div>
             </div>
@@ -355,7 +450,7 @@
                     <option value="Master бүтэн багц|350000">Master бүтэн багц • 2,4-р өдөр • 20:00 PM (332,500₮)</option>
                 </select>
                 <button type="button" onclick="registerCourseFromBar()" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl py-2.5 px-4 transition">
-                    🎓 Сагсанд нэмэх & Харах
+                    🎓 Сонгох & Нэвтрэх
                 </button>
             </div>
             <p id="course-reg-feedback" class="text-xs text-emerald-300 mt-3 hidden"></p>
@@ -397,7 +492,7 @@
                     <div id="game-arena" class="relative h-56 rounded-xl bg-zinc-950/90 border border-amber-400/25 overflow-hidden select-none flex items-center justify-center">
                         <div id="game-overlay" class="text-center p-4 z-10">
                             <div class="text-3xl mb-2">🎄🎯</div>
-                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшуулалтай!</p>
+                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшушуулалтай!</p>
                             <button type="button" onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
                                 ▶ Тоглоом эхлүүлэх
                             </button>
@@ -508,11 +603,37 @@
         </div>
     </section>
 
-    <!-- Services Section (15 Options with Higher Prices & 5% Discount Shown on Every Card) -->
+    <!-- Services Section (15 Options with Search Filter & 5% Discount Shown on Every Card) -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-10">
+        <div class="text-center mb-6">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Pro чанар, нарийн шилжилт & өнгө засал • Карт бүр дээр үндсэн ба 5% хямдарсан үнэ харагдана</p>
+            <p class="text-zinc-400 text-sm md:text-base">Мөнгөн дүн/багц сонгоход нэвтрэх цэс гарч ирнэ • Доорх хайлтаар хүссэн эдитээ хайна уу</p>
+        </div>
+
+        <!-- Edit Options Search Bar -->
+        <div class="max-w-2xl mx-auto mb-8">
+            <div class="bg-zinc-950/90 border border-amber-400/40 rounded-2xl p-2.5 flex items-center gap-2 shadow-lg">
+                <i class="fas fa-search text-amber-300 text-sm ml-2.5"></i>
+                <input type="text" id="service-search-input" oninput="renderServicesGrid()"
+                       placeholder="Эдитийн төрөл хайх (жишээ нь: TikTok, Шинэ жил, Vlog, 4K, тоглоом...)"
+                       class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none px-2 py-1.5">
+                <button type="button" id="service-search-clear" onclick="clearServiceSearch()"
+                        class="hidden text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-amber-300 px-3 py-1.5 rounded-xl shrink-0 transition">
+                    Цэвэрлэх
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2 px-1 text-[11px] text-zinc-400">
+                <span id="service-search-count">Нийт 15 эдит харагдаж байна</span>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickFilterService('Шинэ жил')" class="hover:text-amber-300 underline">Шинэ жил</button>
+                    <span>•</span>
+                    <button type="button" onclick="quickFilterService('TikTok')" class="hover:text-amber-300 underline">TikTok</button>
+                    <span>•</span>
+                    <button type="button" onclick="quickFilterService('Vlog')" class="hover:text-amber-300 underline">Vlog</button>
+                    <span>•</span>
+                    <button type="button" onclick="quickFilterService('VIP')" class="hover:text-amber-300 underline">VIP 4K</button>
+                </div>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid"></div>
@@ -525,7 +646,7 @@
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     🎄✨ PIZI guugii edit PRO ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Тоглоом & Бэлэг • 35 асуулт • 15 эдит</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Search & Админ самбар • 15 эдит</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -570,6 +691,68 @@
        class="fixed bottom-4 right-4 z-30 w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
         <i class="fab fa-facebook"></i>
     </a>
+
+    <!-- Login / Register Modal -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-amber-400/50 rounded-3xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full">
+                        НЭВТРЭХ & БҮРТГҮҮЛЭХ ЦЭС
+                    </span>
+                    <h3 class="text-xl font-black mt-1">Нэвтрэх</h3>
+                </div>
+                <button type="button" onclick="closeAuthModal()" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="auth-pending-item-box" class="hidden bg-amber-500/10 border border-amber-400/35 rounded-xl p-3 text-xs text-amber-200">
+                Сонгосон: <b id="auth-pending-name" class="text-white"></b> (<span id="auth-pending-price" class="font-bold text-amber-300"></span>)
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="loginWithProvider('Google')"
+                        class="w-full bg-white hover:bg-zinc-100 text-zinc-900 font-black text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-google text-red-600 text-sm"></i>
+                    <span>Google-ээр нэвтрэх</span>
+                </button>
+                <button type="button" onclick="loginWithProvider('Facebook')"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-facebook text-sm"></i>
+                    <span>Facebook-ээр нэвтрэх</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-[11px] text-zinc-500">
+                <span class="flex-1 h-px bg-zinc-800"></span>
+                <span>ЭСВЭЛ БҮРТГҮҮЛЭХ / АДМИН ЭРХ</span>
+                <span class="flex-1 h-px bg-zinc-800"></span>
+            </div>
+
+            <form onsubmit="submitAuthForm(event)" class="space-y-3">
+                <input type="text" id="auth-fullname" placeholder="Нэр (шинээр бүртгүүлэх бол заавал биш)"
+                       class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+                <input type="email" id="auth-email" required placeholder="Gmail / Имэйл хаяг"
+                       class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+                <input type="password" id="auth-password" required placeholder="Нууц үг"
+                       class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" onclick="setAuthActionMode('login')"
+                            class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs sm:text-sm py-3 rounded-xl transition">
+                        Нэвтрэх
+                    </button>
+                    <button type="submit" onclick="setAuthActionMode('register')"
+                            class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm py-3 rounded-xl transition">
+                        Бүртгүүлээд ажиллуулах
+                    </button>
+                </div>
+            </form>
+
+            <p id="auth-error-msg" class="text-xs text-red-400 hidden"></p>
+        </div>
+    </div>
 
     <!-- Cart Drawer Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
@@ -619,7 +802,6 @@
                     </div>
                 </div>
 
-                <!-- Khan Bank Logo Clickable Payment Card -->
                 <div class="bg-emerald-950/45 border border-emerald-500/45 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
@@ -675,7 +857,7 @@
             </div>
             <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
             <p class="text-sm text-zinc-400">
-                Захиалгаа хуулж аваад Хаанбанкны лого дээр дарж шилжүүлэг хийх эсвэл <b class="text-blue-400">Facebook нээх</b> товчоор илгээгээрэй.
+                Захиалга таны түүх болон <b class="text-purple-300">Админ самбар</b>-т бүртгэгдлээ. Мөн хуулж аваад Хаанбанк эсвэл <b class="text-blue-400">Facebook нээх</b> товчоор илгээгээрэй.
             </p>
             <textarea id="order-summary-text" readonly rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
 
@@ -768,6 +950,332 @@
         /* Global State */
         let cart = [];
         let playBonus = null;
+        let currentUser = null;
+        let pendingItemSelection = null;
+        let authActionMode = 'login';
+        let adminStatusFilter = 'all';
+
+        let submittedOrders = [
+            {
+                id: "ORD-101",
+                customer: "Бат-Эрдэнэ",
+                userEmail: "baterdene@gmail.com",
+                phone: "99112233",
+                link: "https://drive.google.com/example-video",
+                items: "2. Шинэ жилийн баярын Pro эдит x1",
+                total: 93100,
+                note: "Шинэ жилийн гэрэл, дуу гоё тааруулж өгөөрэй",
+                status: "Хүлээгдэж буй",
+                createdAt: "Өнөөдөр • 18:10"
+            },
+            {
+                id: "ORD-102",
+                customer: "Сарнай",
+                userEmail: "sarnai@gmail.com",
+                phone: "88004455",
+                link: "https://drive.google.com/example-course",
+                items: "Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM) x1",
+                total: 228000,
+                note: "2, 4 дэх өдрийн 20:00 PM цагийн сургалтад орно",
+                status: "Баталгаажсан",
+                createdAt: "Өнөөдөр • 19:05"
+            }
+        ];
+
+        function setAuthActionMode(mode) {
+            authActionMode = mode;
+        }
+
+        function setAdminStatusFilter(status) {
+            adminStatusFilter = status;
+            document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-status') === status;
+                if (isActive) {
+                    btn.className = "admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition";
+                } else {
+                    btn.className = "admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition";
+                }
+            });
+            renderAdminPanel();
+        }
+
+        function updateAuthUI() {
+            const label = document.getElementById('nav-auth-label');
+            const adminSec = document.getElementById('admin-panel-section');
+            const userSec = document.getElementById('user-orders-section');
+
+            if (currentUser) {
+                label.textContent = currentUser.isAdmin ? "Админ" : (currentUser.name || "Нэвтэрсэн");
+                if (currentUser.isAdmin) {
+                    adminSec.classList.remove('hidden');
+                    userSec.classList.add('hidden');
+                } else {
+                    adminSec.classList.add('hidden');
+                    userSec.classList.remove('hidden');
+                    document.getElementById('user-history-subtitle').textContent =
+                        `Нэвтэрсэн: ${currentUser.name} (${currentUser.email})`;
+                    renderUserOrders();
+                }
+            } else {
+                label.textContent = "Нэвтрэх";
+                adminSec.classList.add('hidden');
+                userSec.classList.add('hidden');
+            }
+            renderAdminPanel();
+        }
+
+        function renderUserOrders() {
+            const listEl = document.getElementById('user-orders-list');
+            if (!listEl || !currentUser) return;
+
+            const myOrders = submittedOrders.filter(ord =>
+                (ord.userEmail && ord.userEmail.toLowerCase() === currentUser.email.toLowerCase()) ||
+                (ord.customer && ord.customer.toLowerCase() === currentUser.name.toLowerCase())
+            );
+
+            if (myOrders.length === 0) {
+                listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">Танд одоогоор бүртгэгдсэн захиалга алга байна. Дээрх эдит эсвэл сургалтаас сонгон захиалаарай!</div>';
+                return;
+            }
+
+            listEl.innerHTML = myOrders.map(ord => `
+                <div class="bg-zinc-950/90 border border-emerald-400/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.status === 'Баталгаажсан' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">${ord.status}</span>
+                            <span class="text-xs text-zinc-500">${ord.createdAt}</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-bold text-white">${ord.items}</div>
+                        <div class="text-xs text-zinc-400">Материал: <span class="text-blue-300 break-all">${ord.link}</span></div>
+                        <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span></div>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <div class="text-[11px] text-zinc-400">Төлсөн / Нийт дүн</div>
+                        <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAuthModal(pendingItem = null) {
+            pendingItemSelection = pendingItem;
+            const box = document.getElementById('auth-pending-item-box');
+            const errEl = document.getElementById('auth-error-msg');
+            errEl.classList.add('hidden');
+            errEl.textContent = "";
+
+            if (pendingItem) {
+                box.classList.remove('hidden');
+                document.getElementById('auth-pending-name').textContent = pendingItem.name;
+                document.getElementById('auth-pending-price').textContent = formatPrice(discountedPrice(pendingItem.price)) + " (5% хямдарсан)";
+            } else {
+                box.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeLoginFlow(userObj) {
+            currentUser = userObj;
+            const custNameEl = document.getElementById('cust-name');
+            if (custNameEl && !custNameEl.value.trim()) {
+                custNameEl.value = userObj.name;
+            }
+            updateAuthUI();
+            closeAuthModal();
+
+            if (userObj.isAdmin) {
+                const sec = document.getElementById('admin-panel-section');
+                sec.scrollIntoView({ behavior: 'smooth' });
+            } else if (!pendingItemSelection) {
+                const userSec = document.getElementById('user-orders-section');
+                userSec.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            if (pendingItemSelection) {
+                const chosen = pendingItemSelection;
+                pendingItemSelection = null;
+                addToCart(chosen.name, chosen.price, chosen.openCartAfter !== false);
+            }
+        }
+
+        function loginWithProvider(provider) {
+            const nameInput = document.getElementById('auth-fullname').value.trim();
+            const emailInput = document.getElementById('auth-email').value.trim();
+            const isAdminEmail = emailInput.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            completeLoginFlow({
+                name: nameInput || `${provider} Хэрэглэгч`,
+                email: emailInput || `${provider.toLowerCase()}@user.mn`,
+                provider,
+                isAdmin: isAdminEmail
+            });
+        }
+
+        function submitAuthForm(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('auth-fullname').value.trim();
+            const emailInput = document.getElementById('auth-email').value.trim();
+            const passInput = document.getElementById('auth-password').value;
+            const errEl = document.getElementById('auth-error-msg');
+
+            if (!emailInput || !passInput) {
+                errEl.classList.remove('hidden');
+                errEl.textContent = "Имэйл болон нууц үгээ оруулна уу.";
+                return;
+            }
+
+            const isAdminAttempt = emailInput.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            if (isAdminAttempt && passInput === ADMIN_PASSWORD) {
+                errEl.classList.add('hidden');
+                completeLoginFlow({
+                    name: nameInput || "Админ (PIZI guugii)",
+                    email: ADMIN_EMAIL,
+                    provider: "Google/Email",
+                    isAdmin: true
+                });
+                return;
+            }
+
+            if (isAdminAttempt && passInput !== ADMIN_PASSWORD) {
+                errEl.classList.remove('hidden');
+                errEl.textContent = "Админ нууц үг буруу байна.";
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            completeLoginFlow({
+                name: nameInput || emailInput.split('@')[0],
+                email: emailInput,
+                provider: authActionMode === 'register' ? 'Бүртгүүлсэн' : 'Имэйл',
+                isAdmin: false
+            });
+        }
+
+        function openAdminMenu() {
+            if (currentUser && currentUser.isAdmin) {
+                const sec = document.getElementById('admin-panel-section');
+                sec.classList.remove('hidden');
+                renderAdminPanel();
+                sec.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const emailEl = document.getElementById('auth-email');
+            if (emailEl && !emailEl.value) {
+                emailEl.value = ADMIN_EMAIL;
+            }
+            openAuthModal(null);
+        }
+
+        function logoutCurrentUser() {
+            currentUser = null;
+            updateAuthUI();
+        }
+
+        function addSampleOrderForDemo() {
+            const idx = submittedOrders.length + 101;
+            submittedOrders.unshift({
+                id: `ORD-${idx}`,
+                customer: "Шинэ захиалагч",
+                userEmail: "guest@user.mn",
+                phone: "94429589",
+                link: "https://drive.google.com/sample-edit",
+                items: "1. TikTok / Reels Pro хурдан эдит x1",
+                total: 80750,
+                note: "Шинэ жилийн про эффект",
+                status: "Хүлээгдэж буй",
+                createdAt: "Дөнгөж сая"
+            });
+            renderAdminPanel();
+        }
+
+        function toggleOrderStatus(orderId) {
+            const ord = submittedOrders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = ord.status === "Баталгаажсан" ? "Хүлээгдэж буй" : "Баталгаажсан";
+            renderAdminPanel();
+            renderUserOrders();
+        }
+
+        function deleteOrder(orderId) {
+            submittedOrders = submittedOrders.filter(o => o.id !== orderId);
+            renderAdminPanel();
+            renderUserOrders();
+        }
+
+        function renderAdminPanel() {
+            const listEl = document.getElementById('admin-orders-list');
+            if (!listEl) return;
+
+            const totalOrders = submittedOrders.length;
+            const pendingOrders = submittedOrders.filter(o => o.status !== "Баталгаажсан").length;
+            const totalAmount = submittedOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+            document.getElementById('admin-total-orders').textContent = String(totalOrders);
+            document.getElementById('admin-pending-orders').textContent = String(pendingOrders);
+            document.getElementById('admin-total-amount').textContent = formatPrice(totalAmount);
+
+            const searchInput = document.getElementById('admin-search-input');
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+            const filteredOrders = submittedOrders.filter(ord => {
+                const matchesStatus = adminStatusFilter === 'all' || ord.status === adminStatusFilter;
+                if (!matchesStatus) return false;
+                if (!query) return true;
+                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.userEmail || ''}`.toLowerCase();
+                return haystack.includes(query);
+            });
+
+            if (filteredOrders.length === 0) {
+                listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-500">Хайлт болон шүүлтүүрт тохирох захиалга олдсонгүй.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filteredOrders.map(ord => `
+                <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
+                            <span class="text-sm font-black text-white">${ord.customer}</span>
+                            <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.status === 'Баталгаажсан' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">${ord.status}</span>
+                        </div>
+                        <div class="text-xs text-emerald-300 font-semibold whitespace-pre-line">${ord.items}</div>
+                        <div class="text-xs text-zinc-400">Материал: <span class="text-blue-300 underline break-all">${ord.link}</span></div>
+                        <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
+                    </div>
+                    <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
+                        <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleOrderStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                Төлөв солих
+                            </button>
+                            <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                Устгах
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectAmountAndPromptLogin(name, price) {
+            if (currentUser) {
+                addToCart(name, price, true);
+            } else {
+                openAuthModal({ name, price, openCartAfter: true });
+            }
+        }
+
+        /* Quiz Data (35 Questions: А, Б, В, Г) */
         const quizQuestions = [
             { cat: "Монголын түүх", q: "Их Монгол Улс хэзээ байгуулагдсан бэ?", opts: ["1189 он", "1206 он", "1227 он", "1260 он"], ans: 1 },
             { cat: "Монголын түүх", q: "Чингис хааны анхны нэр хэн бэ?", opts: ["Жамуха", "Хасар", "Тэмүүжин", "Өгэдэй"], ans: 2 },
@@ -965,11 +1473,6 @@
             renderCart();
         }
 
-        /* Course Cart Helpers */
-        function addCourseToCart(courseName, basePrice) {
-            addToCart(courseName, basePrice, true);
-        }
-
         function registerCourseFromBar() {
             const sName = document.getElementById('course-student-name').value.trim();
             const sPhone = document.getElementById('course-student-phone').value.trim();
@@ -989,12 +1492,12 @@
 
             const fb = document.getElementById('course-reg-feedback');
             fb.classList.remove('hidden');
-            fb.textContent = `✓ "${levelTitle}" (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}) сагсанд нэмэгдлээ (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
+            fb.textContent = `✓ "${levelTitle}" (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}) сонгогдлоо (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
 
-            addToCart(`Эдит сургалт: ${levelTitle} (2,4-р өдөр • ${COURSE_SCHEDULE_TIME})`, basePrice, true);
+            selectAmountAndPromptLogin(`Эдит сургалт: ${levelTitle} (2,4-р өдөр • ${COURSE_SCHEDULE_TIME})`, basePrice);
         }
 
-        /* 15 Services (Higher Pro Prices) */
+        /* 15 Services (With Search Support) */
         const services = [
             { id: 1, name: "TikTok / Reels Pro хурдан эдит", desc: "Тренд дуу, хурдны өөрчлөлт, гоёмсог шилжилттэй богино бичлэг.", price: 85000, icon: "fa-bolt" },
             { id: 2, name: "Шинэ жилийн баярын Pro эдит", desc: "Цас, гэрэл, баярын хөгжим, дурсамжит зургуудтай тусгай эдит.", price: 98000, icon: "fa-snowflake" },
@@ -1013,37 +1516,88 @@
             { id: 15, name: "VIP Багц (4K + Нэмэлт засвар)", desc: "Дээд зэргийн чанар, 4K гаралт болон 2 удаагийн үнэгүй засвар.", price: 240000, icon: "fa-crown" }
         ];
 
-        const servicesGrid = document.getElementById('services-grid');
-        servicesGrid.innerHTML = services.map(s => {
-            const salePrice = discountedPrice(s.price);
-            const safeLabel = `${s.id}. ${s.name}`.replace(/'/g, "\\'");
-            return `
-                <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl">
-                                <i class="fas ${s.icon}"></i>
-                            </div>
-                            <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">
-                                -5% ХЯМДРАЛ
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-bold mb-1.5">${s.id}. ${s.name}</h3>
-                        <p class="text-zinc-400 text-sm mb-5">${s.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
-                        <div>
-                            <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
-                            <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
-                        </div>
-                        <button type="button" onclick="addToCart('${safeLabel}', ${s.price}, true)"
-                                class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                            + Сагслах
+        function quickFilterService(term) {
+            const input = document.getElementById('service-search-input');
+            if (!input) return;
+            input.value = term;
+            renderServicesGrid();
+        }
+
+        function clearServiceSearch() {
+            const input = document.getElementById('service-search-input');
+            if (!input) return;
+            input.value = '';
+            renderServicesGrid();
+        }
+
+        function renderServicesGrid() {
+            const servicesGrid = document.getElementById('services-grid');
+            const input = document.getElementById('service-search-input');
+            const clearBtn = document.getElementById('service-search-clear');
+            const countLabel = document.getElementById('service-search-count');
+
+            const query = input ? input.value.trim().toLowerCase() : '';
+            if (clearBtn) {
+                if (query) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+
+            const filtered = services.filter(s => {
+                if (!query) return true;
+                const salePrice = discountedPrice(s.price);
+                const searchable = `${s.id} ${s.name} ${s.desc} ${s.price} ${salePrice}`.toLowerCase();
+                return searchable.includes(query);
+            });
+
+            if (countLabel) {
+                countLabel.textContent = query
+                    ? `"${input.value.trim()}" хайлтаар ${filtered.length} эдит олдлоо`
+                    : `Нийт ${services.length} эдит харагдаж байна`;
+            }
+
+            if (filtered.length === 0) {
+                servicesGrid.innerHTML = `
+                    <div class="col-span-full bg-zinc-950/90 border border-zinc-800 rounded-2xl p-8 text-center space-y-3">
+                        <p class="text-sm text-zinc-400">"${input.value.trim()}" хайлтад тохирох эдит олдсонгүй.</p>
+                        <button type="button" onclick="clearServiceSearch()" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2 rounded-xl transition">
+                            Бүх 15 эдитийг харах
                         </button>
                     </div>
-                </div>
-            `;
-        }).join('');
+                `;
+                return;
+            }
+
+            servicesGrid.innerHTML = filtered.map(s => {
+                const salePrice = discountedPrice(s.price);
+                const safeLabel = `${s.id}. ${s.name}`.replace(/'/g, "\\'");
+                return `
+                    <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl">
+                                    <i class="fas ${s.icon}"></i>
+                                </div>
+                                <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">
+                                    -5% ХЯМДРАЛ
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold mb-1.5">${s.id}. ${s.name}</h3>
+                            <p class="text-zinc-400 text-sm mb-5">${s.desc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
+                            <div>
+                                <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
+                                <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
+                            </div>
+                            <button type="button" onclick="selectAmountAndPromptLogin('${safeLabel}', ${s.price})"
+                                    class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition">
+                                Сонгох & Нэвтрэх
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         /* Game & Gift Box Rewards */
         function updatePlayBonusUI() {
@@ -1165,7 +1719,6 @@
             document.getElementById('gift-result-box').textContent = 'Хайрцаг дээр дарж урамшууллаа нээгээрэй.';
         }
 
-        /* 35 Questions Quiz (А, Б, В, Г) */
         function renderQuizQuestion() {
             const item = quizQuestions[currentQIndex];
             const score = getQuizCorrectCount();
@@ -1249,21 +1802,38 @@
             renderQuizQuestion();
         }
 
+        renderServicesGrid();
         renderQuizQuestion();
         renderCart();
+        renderAdminPanel();
 
         function checkoutOrder() {
             if (cart.length === 0) {
                 alert('Та эхлээд дор хаяж нэг эдитийн төрөл эсвэл сургалт сонгож сагсална уу.');
                 return;
             }
-            const name = document.getElementById('cust-name').value.trim() || 'Тодорхойгүй';
+            const name = document.getElementById('cust-name').value.trim() || (currentUser ? currentUser.name : 'Тодорхойгүй');
             const phone = document.getElementById('cust-phone').value.trim() || 'Тодорхойгүй';
             const link = document.getElementById('cust-link').value.trim() || 'Холбоос оруулаагүй';
             const note = document.getElementById('cust-note').value.trim() || 'Байхгүй';
 
             const { subtotal, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total } = calculateTotals();
             const lines = cart.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n');
+
+            submittedOrders.unshift({
+                id: `ORD-${submittedOrders.length + 101}`,
+                customer: name,
+                userEmail: currentUser ? currentUser.email : '',
+                phone,
+                link,
+                items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
+                total,
+                note,
+                status: "Хүлээгдэж буй",
+                createdAt: "Дөнгөж сая"
+            });
+            renderAdminPanel();
+            renderUserOrders();
 
             let discountSummary = `5% хямдрал: -${formatPrice(percentDiscount)}`;
             if (freeDiscount > 0) discountSummary += `\n3+1 бэлэг багц: -${formatPrice(freeDiscount)}`;
