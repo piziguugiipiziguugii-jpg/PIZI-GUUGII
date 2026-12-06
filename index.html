@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄</title>
+    <title>PIZI guugii edit | Шинэ Жилийн 5% Хямдрал & 3+1 🎄✨</title>
 
     <!-- Open Graph Meta Tags for Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄">
-    <meta property="og:description" content="Шинэ жилийн 3+1 урамшуулал болон бүх захиалгад 2% хямдрал! TikTok, Reels, AMV, YouTube, Thumbnail эдит үйлчилгээ.">
+    <meta property="og:description" content="Шинэ жилийн 3+1 урамшуулал болон бүх захиалгад 5% хямдрал! 15 төрлийн видео ба зураг эдит үйлчилгээ.">
     <meta property="og:site_name" content="PIZI guugii edit">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,24 +17,24 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at top, #1f0a14 0%, #09090b 55%, #06120e 100%);
+            background: radial-gradient(circle at top, #2c0919 0%, #09090b 52%, #041610 100%);
             color: #ffffff;
             scroll-behavior: smooth;
             overflow-x: hidden;
         }
         .festive-glow {
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.55), 0 0 30px rgba(239, 68, 68, 0.45);
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.65), 0 0 34px rgba(239, 68, 68, 0.5);
         }
         .festive-card {
-            background: rgba(24, 24, 27, 0.82);
+            background: rgba(24, 24, 27, 0.86);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(250, 204, 21, 0.22);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            transition: all 0.28s ease;
         }
         .festive-card:hover {
-            box-shadow: 0 0 25px rgba(239, 68, 68, 0.35), 0 0 12px rgba(250, 204, 21, 0.25);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.38), 0 0 14px rgba(250, 204, 21, 0.3);
             border-color: #facc15;
-            transform: translateY(-3px);
+            transform: translateY(-4px);
         }
         #snow-canvas {
             position: fixed;
@@ -45,12 +45,60 @@
             pointer-events: none;
             z-index: 20;
         }
+
+        /* String Lights Garland */
+        .garland {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 30;
+            padding: 0 8px;
+        }
+        .bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50%;
+            position: relative;
+            animation: blink-bulb 1.4s infinite alternate ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            background: #27272a;
+            border-radius: 2px 2px 0 0;
+        }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 10px #10b981; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.05s; }
+
+        @keyframes blink-bulb {
+            0% { opacity: 0.45; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        @keyframes twinkle-star {
+            0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
+        }
+        .twinkle {
+            animation: twinkle-star 2.2s infinite ease-in-out;
+        }
+
         @keyframes pulse-music {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+            50% { transform: scale(1.12); }
         }
         .music-playing {
-            animation: pulse-music 1.4s infinite ease-in-out;
+            animation: pulse-music 0.75s infinite ease-in-out;
         }
     </style>
 </head>
@@ -63,8 +111,16 @@
     <!-- Snowfall Canvas -->
     <canvas id="snow-canvas"></canvas>
 
+    <!-- Festive String Lights -->
+    <div class="garland" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 bg-zinc-950/85 backdrop-blur-md border-b border-amber-400/20">
+    <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/25">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
             <a href="#" class="text-base sm:text-2xl font-black tracking-wider flex items-center gap-1.5">
                 <span>🎄</span>
@@ -74,9 +130,9 @@
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
                 <button id="nav-music-btn" onclick="toggleFestiveMusic()"
-                        class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
+                        class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
                     <i id="nav-music-icon" class="fas fa-volume-mute"></i>
-                    <span class="hidden sm:inline" id="nav-music-label">Ая асаах</span>
+                    <span class="hidden sm:inline" id="nav-music-label">Цоглог ая асаах</span>
                 </button>
                 <a id="nav-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
@@ -92,191 +148,80 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="pt-32 pb-16 px-4 text-center relative overflow-hidden">
-        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-red-600/20 blur-[130px] rounded-full -z-10"></div>
+    <!-- Hero Section with Holiday Decorations -->
+    <section class="pt-36 pb-14 px-4 text-center relative overflow-hidden">
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-red-600/20 blur-[135px] rounded-full -z-10"></div>
+
+        <!-- Decorative Holiday Ornaments -->
+        <div class="hidden md:flex justify-between max-w-5xl mx-auto px-6 pointer-events-none select-none mb-2">
+            <span class="text-3xl twinkle">⭐</span>
+            <span class="text-3xl twinkle" style="animation-delay: 0.6s;">❄️</span>
+            <span class="text-3xl twinkle" style="animation-delay: 1.1s;">🔔</span>
+            <span class="text-3xl twinkle" style="animation-delay: 1.6s;">✨</span>
+        </div>
+
         <div class="max-w-3xl mx-auto">
-            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider uppercase mb-5">
-                <span>✨ Шинэ Жилийн Тусгай Урамшуулал ✨</span>
+            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-400/45 text-amber-300 text-xs font-bold tracking-wider uppercase mb-5">
+                <span>🎅 Шинэ Жилийн Их Баярын Урамшуулал ✨</span>
             </div>
             <h1 class="text-4xl md:text-6xl font-black mb-5 leading-tight">
                 Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Гайхалтай Эдит</span> бүтээе
             </h1>
             <p class="text-zinc-300 text-base md:text-lg mb-6 max-w-2xl mx-auto">
-                Баярын уур амьсгалтай TikTok, Reels, AMV, YouTube болон Thumbnail эдит үйлчилгээ.
+                <b>15 төрлийн</b> видео болон зураг эдит үйлчилгээ. Бүх багцад <b>5% хямдрал</b> шууд тооцогдсон бөгөөд <b>3+1</b> урамшуулал үйлчилнэ!
             </p>
 
             <!-- Promo Highlight Badges -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-8">
-                <div class="bg-red-950/60 border border-red-500/40 rounded-2xl p-3.5 flex items-center justify-center gap-3">
+                <div class="bg-red-950/65 border border-red-500/45 rounded-2xl p-3.5 flex items-center justify-center gap-3 shadow-lg shadow-red-950/40">
                     <span class="text-2xl">🎁</span>
                     <div class="text-left">
                         <div class="text-sm font-black text-amber-300">3 + 1 УРАМШУУЛАЛ</div>
                         <div class="text-xs text-zinc-300">3 эдит авбал 4 дэх нь ҮНЭГҮЙ</div>
                     </div>
                 </div>
-                <div class="bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-3.5 flex items-center justify-center gap-3">
-                    <span class="text-2xl">❄️</span>
+                <div class="bg-emerald-950/65 border border-emerald-500/45 rounded-2xl p-3.5 flex items-center justify-center gap-3 shadow-lg shadow-emerald-950/40">
+                    <span class="text-2xl">🎄</span>
                     <div class="text-left">
-                        <div class="text-sm font-black text-emerald-300">2% НЭМЭЛТ ХЯМДРАЛ</div>
-                        <div class="text-xs text-zinc-300">Нийт үнийн дүнгээс шууд хасагдана</div>
+                        <div class="text-sm font-black text-emerald-300">БҮХ ЭДИТ 5% ХЯМДРАЛТАЙ</div>
+                        <div class="text-xs text-zinc-300">5% хямдарсан үнэ багц бүр дээр бичигдсэн</div>
                     </div>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
                 <a href="#services" class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 px-8 rounded-full transition shadow-lg shadow-red-600/30">
-                    🎄 Багц сонгох
+                    🎄 15 төрлийн багц харах
                 </a>
                 <a id="hero-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
                     <i class="fab fa-facebook text-lg"></i> Facebook нээх
                 </a>
-                <a href="tel:94429589" class="bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 border border-amber-400/30">
+                <a href="tel:94429589" class="bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold py-3.5 px-7 rounded-full transition flex items-center justify-center gap-2 border border-amber-400/35">
                     <i class="fas fa-phone-alt text-amber-400"></i> 94429589
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-14 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 Эдит хийлгэх сонголтууд</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Сагсанд 4 багц нэмэхэд 1 нь автоматаар үнэгүй болж, дээр нь 2% хямдарна</p>
+    <!-- Services Section (15 Options with 5% Discounted Price Shown on Every Card) -->
+    <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
+            <p class="text-zinc-400 text-sm md:text-base">Карт бүр дээр үндсэн үнэ болон 5% хямдарсан үнэ тодорхой харагдана</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="services-grid">
-            <!-- Багц 1 -->
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-400/20">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">TikTok / Reels / Shorts</h3>
-                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Хэмнэлтэй, тренд шилжилт, текст болон дууны эффект бүхий богино бичлэг.</p>
-                    <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-1" class="accent-red-500">
-                            <span>Яаралтай (24ц дотор) +10,000₮</span>
-                        </label>
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-1" class="accent-red-500">
-                            <span>Тусгай хадмал / 4K +10,000₮</span>
-                        </label>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-black text-amber-300 mb-3">30,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(1)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                        <i class="fas fa-plus"></i> Сагсанд нэмэх
-                    </button>
-                </div>
-            </div>
-
-            <!-- Багц 2 -->
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl border border-emerald-400/20">
-                            <i class="fas fa-fire"></i>
-                        </div>
-                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">AMV / Gaming / Fan Edit</h3>
-                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Тусгай VFX эффект, 3D камер, beat sync бүхий галзуу эдит.</p>
-                    <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-2" class="accent-red-500">
-                            <span>Яаралтай (24ц дотор) +10,000₮</span>
-                        </label>
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-2" class="accent-red-500">
-                            <span>Тусгай хадмал / 4K +10,000₮</span>
-                        </label>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-black text-amber-300 mb-3">50,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(2)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                        <i class="fas fa-plus"></i> Сагсанд нэмэх
-                    </button>
-                </div>
-            </div>
-
-            <!-- Багц 3 -->
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl border border-amber-400/20">
-                            <i class="fas fa-video"></i>
-                        </div>
-                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">YouTube Vlog / Видео</h3>
-                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Урт хэмжээний бичлэг эвлүүлэх, өнгө засах, хадмал орчуулга оруулах.</p>
-                    <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-3" class="accent-red-500">
-                            <span>Яаралтай (24ц дотор) +10,000₮</span>
-                        </label>
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-3" class="accent-red-500">
-                            <span>Тусгай хадмал / 4K +10,000₮</span>
-                        </label>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-black text-amber-300 mb-3">80,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(3)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                        <i class="fas fa-plus"></i> Сагсанд нэмэх
-                    </button>
-                </div>
-            </div>
-
-            <!-- Багц 4 -->
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-xl border border-rose-400/20">
-                            <i class="fas fa-image"></i>
-                        </div>
-                        <span class="text-[11px] font-bold bg-amber-400/15 text-amber-300 px-2.5 py-1 rounded-full">3+1 & -2%</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Photo Edit / Thumbnail</h3>
-                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Анхаарал татахуйц YouTube thumbnail, постер болон зураг засвар.</p>
-                    <div class="space-y-2 mb-5 border-t border-zinc-800 pt-3">
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="urgent-4" class="accent-red-500">
-                            <span>Яаралтай (24ц дотор) +10,000₮</span>
-                        </label>
-                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-                            <input type="checkbox" id="sub-4" class="accent-red-500">
-                            <span>Тусгай хадмал / 4K +10,000₮</span>
-                        </label>
-                    </div>
-                </div>
-                <div>
-                    <div class="text-xl font-black text-amber-300 mb-3">20,000₮ <span class="text-xs font-normal text-zinc-400">-с эхэлнэ</span></div>
-                    <button onclick="addToCart(4)" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                        <i class="fas fa-plus"></i> Сагсанд нэмэх
-                    </button>
-                </div>
-            </div>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid"></div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-amber-400/20 bg-zinc-950/90 py-12 px-4 mt-16">
+    <footer class="border-t border-amber-400/25 bg-zinc-950/95 py-12 px-4 mt-14">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
-                    🎄 PIZI guugii edit
+                    🎄✨ PIZI guugii edit ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Хурдан шуурхай, чанартай эдит үйлчилгээ</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! 15 төрлийн эдит • 5% хямдрал • 3+1 бэлэг</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -284,7 +229,7 @@
                     <i class="fab fa-facebook"></i>
                     <span>Facebook хуудас</span>
                 </a>
-                <a href="tel:94429589" class="flex items-center gap-2 bg-zinc-900 border border-amber-400/30 px-5 py-2.5 rounded-full text-sm font-bold hover:border-amber-400 transition">
+                <a href="tel:94429589" class="flex items-center gap-2 bg-zinc-900 border border-amber-400/35 px-5 py-2.5 rounded-full text-sm font-bold hover:border-amber-400 transition">
                     <i class="fas fa-phone text-amber-400"></i>
                     <span>Утас: 94429589</span>
                 </a>
@@ -292,12 +237,12 @@
         </div>
     </footer>
 
-    <!-- Floating Controls: Music & Facebook -->
+    <!-- Floating Controls: Upbeat Music & Facebook -->
     <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-3 items-center">
         <button id="float-music-btn" onclick="toggleFestiveMusic()"
-                aria-label="Шинэ жилийн ая тоглуулах"
-                title="Шинэ жилийн ая асаах/унтраах"
-                class="w-12 h-12 bg-amber-500 hover:bg-amber-400 text-zinc-950 rounded-full flex items-center justify-center text-lg shadow-xl shadow-amber-500/40 transition transform hover:scale-105">
+                aria-label="Цоглог шинэ жилийн ая тоглуулах"
+                title="Цоглог ая асаах/унтраах"
+                class="w-12 h-12 bg-amber-400 hover:bg-amber-300 text-zinc-950 rounded-full flex items-center justify-center text-lg shadow-xl shadow-amber-400/40 transition transform hover:scale-105">
             <i id="float-music-icon" class="fas fa-music"></i>
         </button>
         <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -309,7 +254,7 @@
 
     <!-- Cart Drawer Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
-        <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-amber-400/20 p-6 overflow-y-auto">
+        <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-amber-400/25 p-6 overflow-y-auto">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
                 <h3 class="text-xl font-black flex items-center gap-2">
                     <i class="fas fa-gift text-red-500"></i> Таны сагс
@@ -319,9 +264,8 @@
                 </button>
             </div>
 
-            <!-- Promo progress hint -->
-            <div id="promo-banner" class="mb-3 bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
-                🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>2% хямдралтай</b>.
+            <div id="promo-banner" class="mb-3 bg-amber-500/10 border border-amber-400/35 rounded-xl p-3 text-xs text-amber-200">
+                🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.
             </div>
 
             <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto pr-1">
@@ -339,7 +283,7 @@
                         <span id="cart-free-discount">-0₮</span>
                     </div>
                     <div class="flex justify-between text-amber-300 font-semibold">
-                        <span>❄️ Шинэ жилийн 2% хямдрал:</span>
+                        <span>🎄 Шинэ жилийн 5% хямдрал:</span>
                         <span id="cart-percent-discount">-0₮</span>
                     </div>
                     <div class="flex justify-between items-center text-lg font-black border-t border-zinc-800 pt-2 mt-1">
@@ -415,17 +359,17 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const snowflakes = Array.from({ length: 65 }, () => ({
+        const snowflakes = Array.from({ length: 85 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 2.8 + 1,
-            d: Math.random() * 1 + 0.4,
-            drift: Math.random() * 0.6 - 0.3
+            r: Math.random() * 3.1 + 1,
+            d: Math.random() * 1.2 + 0.5,
+            drift: Math.random() * 0.7 - 0.35
         }));
 
         function drawSnow() {
             ctx.clearRect(0, 0, width, height);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.beginPath();
             for (const f of snowflakes) {
                 ctx.moveTo(f.x, f.y);
@@ -446,43 +390,66 @@
         }
         drawSnow();
 
-        /* --- Festive Chime Melody (Web Audio API) --- */
+        /* --- Energetic, Clear Upbeat Holiday Melody (Web Audio API) --- */
         let audioCtx = null;
         let isPlayingMusic = false;
         let melodyTimer = null;
-        let noteStep = 0;
+        let stepIndex = 0;
 
-        // Soft festive music-box melody (Jingle Bells & holiday chime notes in Hz)
-        const melody = [
-            { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
-            { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
-            { f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 }, { f: 587.33, d: 0.15 }, { f: 659.25, d: 0.7 },
-            { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.15 },
-            { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
-            { f: 659.25, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 587.33, d: 0.45 }, { f: 783.99, d: 0.55 }
+        // Crisp, joyful major-key holiday dance/chime loop with bass & bell sparkle
+        const upbeatGroove = [
+            { lead: 523.25, bell: 1046.50, bass: 130.81, d: 0.145 }, // C5
+            { lead: 659.25, bell: null,    bass: null,   d: 0.145 }, // E5
+            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.145 }, // G5
+            { lead: 1046.50,bell: null,    bass: null,   d: 0.145 }, // C6
+            { lead: 987.77, bell: null,    bass: 130.81, d: 0.145 }, // B5
+            { lead: 783.99, bell: 1567.98, bass: null,   d: 0.145 }, // G5
+            { lead: 880.00, bell: null,    bass: 220.00, d: 0.145 }, // A5
+            { lead: 783.99, bell: null,    bass: 196.00, d: 0.145 }, // G5
+
+            { lead: 698.46, bell: 1396.91, bass: 174.61, d: 0.145 }, // F5
+            { lead: 880.00, bell: null,    bass: null,   d: 0.145 }, // A5
+            { lead: 1046.50,bell: 2093.00, bass: 261.63, d: 0.145 }, // C6
+            { lead: 880.00, bell: null,    bass: null,   d: 0.145 }, // A5
+            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.16 },  // G5
+            { lead: 659.25, bell: null,    bass: 164.81, d: 0.16 },  // E5
+            { lead: 587.33, bell: null,    bass: 146.83, d: 0.16 },  // D5
+            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.22 }   // G5
         ];
 
-        function playNextNote() {
-            if (!isPlayingMusic || !audioCtx) return;
-            const note = melody[noteStep % melody.length];
+        function playNoteVoice(freq, type, duration, gainPeak) {
+            if (!freq || !audioCtx) return;
             const now = audioCtx.currentTime;
-
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(note.f, now);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + note.d + 0.25);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.09);
 
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now);
-            osc.stop(now + note.d + 0.28);
+            osc.stop(now + duration + 0.11);
+        }
 
-            noteStep++;
-            melodyTimer = setTimeout(playNextNote, (note.d + 0.14) * 1000);
+        function playGrooveStep() {
+            if (!isPlayingMusic || !audioCtx) return;
+            const step = upbeatGroove[stepIndex % upbeatGroove.length];
+
+            // Clear, bright lead + punchy low bass + sparkling high bell
+            playNoteVoice(step.lead, 'triangle', step.d, 0.13);
+            if (step.bass) {
+                playNoteVoice(step.bass, 'sine', step.d * 1.25, 0.12);
+            }
+            if (step.bell) {
+                playNoteVoice(step.bell, 'sine', step.d * 0.8, 0.05);
+            }
+
+            stepIndex++;
+            melodyTimer = setTimeout(playGrooveStep, step.d * 1000);
         }
 
         function updateMusicUI() {
@@ -491,11 +458,11 @@
             const floatBtn = document.getElementById('float-music-btn');
             if (isPlayingMusic) {
                 navIcon.className = 'fas fa-volume-up text-amber-300';
-                navLabel.innerText = 'Ая тоглож байна';
+                navLabel.innerText = 'Цоглог ая тоглож байна';
                 floatBtn.classList.add('music-playing');
             } else {
                 navIcon.className = 'fas fa-volume-mute';
-                navLabel.innerText = 'Ая асаах';
+                navLabel.innerText = 'Цоглог ая асаах';
                 floatBtn.classList.remove('music-playing');
             }
         }
@@ -509,29 +476,87 @@
             }
             isPlayingMusic = !isPlayingMusic;
             if (isPlayingMusic) {
-                playNextNote();
+                playGrooveStep();
             } else {
                 clearTimeout(melodyTimer);
             }
             updateMusicUI();
         }
 
-        // Auto-start festive music softly on first user interaction
-        function initAutoMusic() {
+        function startMusicOnInteract() {
             if (!isPlayingMusic) {
                 toggleFestiveMusic();
             }
-            document.removeEventListener('click', initAutoMusic);
+            document.removeEventListener('pointerdown', startMusicOnInteract);
         }
-        document.addEventListener('click', initAutoMusic, { once: true });
+        document.addEventListener('pointerdown', startMusicOnInteract, { once: true });
 
-        /* --- Cart & 3+1 + 2% Discount Logic --- */
+        /* --- 15 Editing Options with 5% Discount --- */
+        const DISCOUNT_RATE = 0.05;
+
         const services = [
-            { id: 1, title: "TikTok / Reels / Shorts", basePrice: 30000 },
-            { id: 2, title: "AMV / Gaming / Fan Edit", basePrice: 50000 },
-            { id: 3, title: "YouTube Vlog / Видео", basePrice: 80000 },
-            { id: 4, title: "Photo Edit / Thumbnail", basePrice: 20000 }
+            { id: 1,  title: "TikTok / Reels / Shorts",    desc: "Хэмнэлтэй, тренд шилжилт, текст болон дууны эффект бүхий богино бичлэг.", icon: "fas fa-mobile-alt",       badge: "bg-red-500/20 text-amber-300 border-amber-400/25",    basePrice: 30000 },
+            { id: 2,  title: "AMV / Gaming / Fan Edit",    desc: "Тусгай VFX эффект, 3D камер, beat sync бүхий галзуу эдит.",               icon: "fas fa-fire",             badge: "bg-emerald-500/20 text-emerald-300 border-emerald-400/25", basePrice: 50000 },
+            { id: 3,  title: "YouTube Vlog / Видео",       desc: "Урт хэмжээний бичлэг эвлүүлэх, өнгө засах, хадмал орчуулга оруулах.",   icon: "fas fa-video",            badge: "bg-amber-500/20 text-amber-300 border-amber-400/25",  basePrice: 80000 },
+            { id: 4,  title: "Photo Edit / Thumbnail",     desc: "Анхаарал татахуйц YouTube thumbnail, постер болон зураг засвар.",         icon: "fas fa-image",            badge: "bg-rose-500/20 text-rose-300 border-rose-400/25",      basePrice: 20000 },
+            { id: 5,  title: "Velocity / Beat Sync Edit",  desc: "Дууны цохилт дээр яг таарсан хурд удаашруулалт болон гэрэлтэлт.",      icon: "fas fa-bolt",             badge: "bg-purple-500/20 text-purple-300 border-purple-400/25",basePrice: 35000 },
+            { id: 6,  title: "Intro / Logo Animation",   desc: "Танай суваг эсвэл брэндийн логог хөдөлгөөнтэй болгож амилуулах.",      icon: "fas fa-wand-magic-sparkles", badge: "bg-cyan-500/20 text-cyan-300 border-cyan-400/25",    basePrice: 40000 },
+            { id: 7,  title: "Color Grading & Motion",   desc: "Кино маягийн өнгө тавилт, smooth transition болон динамик текст.",      icon: "fas fa-sliders-h",        badge: "bg-orange-500/20 text-orange-300 border-orange-400/25",basePrice: 45000 },
+            { id: 8,  title: "Poster / Story Design",    desc: "Шинэ жил, эвент, урамшуулал болон сошиал сторинд зориулсан дизайн.",    icon: "fas fa-palette",          badge: "bg-pink-500/20 text-pink-300 border-pink-400/25",      basePrice: 25000 },
+            { id: 9,  title: "3D Motion & VFX Edit",     desc: "Гал, оч, цас, 3D камер хөдөлгөөн болон тусгай визуал эффект.",           icon: "fas fa-cube",             badge: "bg-indigo-500/20 text-indigo-300 border-indigo-400/25",basePrice: 65000 },
+            { id: 10, title: "Lyrics / Typography Edit", desc: "Дууны үг болон хөдөлгөөнт текстийн цэвэрхэн, гоёмсог эвлүүлэг.",        icon: "fas fa-font",             badge: "bg-teal-500/20 text-teal-300 border-teal-400/25",      basePrice: 30000 },
+            { id: 11, title: "Podcast / Stream Clips",   desc: "Урт лайв болон подкастаас хамгийн сонирхолтой богино клипүүд бэлтгэх.", icon: "fas fa-microphone-alt",   badge: "bg-lime-500/20 text-lime-300 border-lime-400/25",      basePrice: 40000 },
+            { id: 12, title: "Trailer / Teaser Edit",    desc: "Төсөл, шинэ бүтээгдэхүүн эсвэл арга хэмжээний сэтгэл догдлом трейлер.", icon: "fas fa-film",             badge: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/25", basePrice: 70000 },
+            { id: 13, title: "Before / After Reveal",   desc: "Засварын өмнөх ба дараах харьцуулалт, хувирлын динамик видео.",        icon: "fas fa-exchange-alt",     badge: "bg-sky-500/20 text-sky-300 border-sky-400/25",        basePrice: 32000 },
+            { id: 14, title: "Album / Cover Art",        desc: "Дууны ковер, плейлист зураг болон уран бүтээлийн нүүр зураг.",          icon: "fas fa-compact-disc",     badge: "bg-yellow-500/20 text-yellow-300 border-yellow-400/25",basePrice: 28000 },
+            { id: 15, title: "Event Recap / Aftermovie", desc: "Шинэ жилийн цэнгүүн, уулзалт, эвентийн дурсамжит нэгтгэл бичлэг.",    icon: "fas fa-champagne-glasses",badge: "bg-red-500/20 text-emerald-300 border-emerald-400/25", basePrice: 85000 }
         ];
+
+        function getDiscountedPrice(price) {
+            return Math.round(price * (1 - DISCOUNT_RATE));
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = services.map(s => {
+                const promoPrice = getDiscountedPrice(s.basePrice);
+                const addonPromo = getDiscountedPrice(10000);
+                return `
+                    <div class="festive-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3.5">
+                                <div class="w-11 h-11 rounded-xl ${s.badge} flex items-center justify-center text-lg border">
+                                    <i class="${s.icon}"></i>
+                                </div>
+                                <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">-5% ХЯМДРАЛ</span>
+                            </div>
+                            <h3 class="text-base font-bold mb-1.5">${s.title}</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed mb-4">${s.desc}</p>
+                            <div class="space-y-2 mb-4 border-t border-zinc-800 pt-3">
+                                <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                                    <input type="checkbox" id="urgent-${s.id}" class="accent-red-500">
+                                    <span>Яаралтай (24ц) +10,000₮ <span class="text-emerald-300">(${addonPromo.toLocaleString()}₮)</span></span>
+                                </label>
+                                <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                                    <input type="checkbox" id="sub-${s.id}" class="accent-red-500">
+                                    <span>Хадмал / 4K +10,000₮ <span class="text-emerald-300">(${addonPromo.toLocaleString()}₮)</span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-zinc-400 line-through">Үндсэн: ${s.basePrice.toLocaleString()}₮</div>
+                            <div class="text-xl font-black text-amber-300 mb-3">
+                                ${promoPrice.toLocaleString()}₮ <span class="text-[11px] font-bold text-emerald-300">(-5% хямдарсан)</span>
+                            </div>
+                            <button onclick="addToCart(${s.id})" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fas fa-plus"></i> Сагсанд нэмэх
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        renderServices();
 
         let cart = [];
 
@@ -540,7 +565,7 @@
             let freeDiscount = 0;
             let freeItemIds = new Set();
 
-            // 3+1 Promo: for every 4 items, the cheapest 1 item in each group of 4 is free
+            // 3+1 Promo: for every 4 items, cheapest 1 item is free
             const freeCount = Math.floor(cart.length / 4);
             if (freeCount > 0) {
                 const sorted = [...cart].sort((a, b) => a.price - b.price);
@@ -551,7 +576,7 @@
             }
 
             const afterFree = subtotal - freeDiscount;
-            const percentDiscount = Math.round(afterFree * 0.02);
+            const percentDiscount = Math.round(afterFree * DISCOUNT_RATE);
             const finalTotal = afterFree - percentDiscount;
 
             return { subtotal, freeDiscount, freeItemIds, percentDiscount, finalTotal };
@@ -610,20 +635,21 @@
                 freeRowEl.classList.remove('flex');
                 percentDiscountEl.innerText = "-0₮";
                 cartTotalEl.innerText = "0₮";
-                promoBannerEl.innerHTML = `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>2% хямдралтай</b>.`;
+                promoBannerEl.innerHTML = `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
                 return;
             }
 
             const remainder = cart.length % 4;
             if (cart.length >= 4) {
-                promoBannerEl.innerHTML = `🎉 Баяр хүргэе! <b>3+1 урамшуулал</b> болон <b>2% хямдрал</b> хоёулаа идэвхэжлээ!`;
+                promoBannerEl.innerHTML = `🎉 Баяр хүргэе! <b>3+1 урамшуулал</b> болон <b>5% хямдрал</b> хоёулаа идэвхэжлээ!`;
             } else {
                 const needed = 4 - remainder;
-                promoBannerEl.innerHTML = `🎁 Дахиад <b>${needed}</b> үйлчилгээ нэмбэл 1 нь <b>ҮНЭГҮЙ (3+1)</b> болно! (2% хямдрал идэвхтэй)`;
+                promoBannerEl.innerHTML = `🎁 Дахиад <b>${needed}</b> үйлчилгээ нэмбэл 1 нь <b>ҮНЭГҮЙ (3+1)</b> болно! (5% хямдрал идэвхтэй)`;
             }
 
             cartItemsEl.innerHTML = cart.map(item => {
                 const isFree = freeItemIds.has(item.cartId);
+                const discountedItemPrice = getDiscountedPrice(item.price);
                 return `
                     <div class="bg-zinc-950 border ${isFree ? 'border-emerald-500/50' : 'border-zinc-800'} p-3.5 rounded-xl flex justify-between items-center">
                         <div>
@@ -632,8 +658,11 @@
                                 ${isFree ? `<span class="text-[10px] font-black bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">3+1 ҮНЭГҮЙ</span>` : ''}
                             </div>
                             ${item.addons.length ? `<p class="text-xs text-amber-300 mt-0.5">+ ${item.addons.join(', ')}</p>` : ''}
-                            <p class="text-xs font-bold mt-1 ${isFree ? 'text-emerald-400' : 'text-zinc-300'}">
-                                ${isFree ? `<span class="line-through text-zinc-500 mr-1">${item.price.toLocaleString()}₮</span> 0₮` : `${item.price.toLocaleString()}₮`}
+                            <p class="text-xs font-bold mt-1 ${isFree ? 'text-emerald-400' : 'text-amber-300'}">
+                                ${isFree
+                                    ? `<span class="line-through text-zinc-500 mr-1">${item.price.toLocaleString()}₮</span> 0₮`
+                                    : `${discountedItemPrice.toLocaleString()}₮ <span class="text-[10px] text-zinc-400 line-through">${item.price.toLocaleString()}₮</span>`
+                                }
                             </p>
                         </div>
                         <button onclick="removeFromCart(${item.cartId})" class="text-zinc-500 hover:text-red-400 p-2">
@@ -683,7 +712,10 @@
 
             let itemsText = cart.map((item, idx) => {
                 const isFree = freeItemIds.has(item.cartId);
-                const priceLabel = isFree ? `0₮ (3+1 ҮНЭГҮЙ - анхны үнэ ${item.price.toLocaleString()}₮)` : `${item.price.toLocaleString()}₮`;
+                const discountedItemPrice = getDiscountedPrice(item.price);
+                const priceLabel = isFree
+                    ? `0₮ (3+1 ҮНЭГҮЙ - үндсэн ${item.price.toLocaleString()}₮)`
+                    : `${discountedItemPrice.toLocaleString()}₮ (-5%, үндсэн ${item.price.toLocaleString()}₮)`;
                 return `${idx + 1}. ${item.title} ${item.addons.length ? '(' + item.addons.join(', ') + ')' : ''} - ${priceLabel}`;
             }).join('\n');
 
@@ -693,7 +725,7 @@
                             `--------------------------\n` +
                             `Үндсэн дүн: ${subtotal.toLocaleString()}₮\n` +
                             (freeDiscount > 0 ? `3+1 урамшуулал: -${freeDiscount.toLocaleString()}₮\n` : '') +
-                            `Шинэ жилийн 2% хямдрал: -${percentDiscount.toLocaleString()}₮\n` +
+                            `Шинэ жилийн 5% хямдрал: -${percentDiscount.toLocaleString()}₮\n` +
                             `Эцсийн төлөх дүн: ${finalTotal.toLocaleString()}₮\n` +
                             `Нэр/FB: ${name}\n` +
                             `Утас: ${phone}\n` +
