@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIZI guugii edit | Шинэ Жилийн 5% Хямдрал & 3+1 🎄✨</title>
 
-    <!-- Open Graph Meta Tags for Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="PIZI guugii edit | Шинэ Жилийн Тусгай Урамшуулал 🎄">
     <meta property="og:description" content="Шинэ жилийн 3+1 урамшуулал болон бүх захиалгад 5% хямдрал! 15 төрлийн видео ба зураг эдит үйлчилгээ.">
@@ -45,8 +44,6 @@
             pointer-events: none;
             z-index: 20;
         }
-
-        /* String Lights Garland */
         .garland {
             position: fixed;
             top: 64px;
@@ -84,7 +81,6 @@
             0% { opacity: 0.45; transform: scale(0.9); }
             100% { opacity: 1; transform: scale(1.15); }
         }
-
         @keyframes twinkle-star {
             0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
             50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
@@ -98,7 +94,10 @@
 
     <script>
         const FACEBOOK_URL = "https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr";
-        const YOUTUBE_VIDEO_ID = "j8gWUp0AbQc";
+        const KHAN_BANK_URL = "https://www.khanbank.com/";
+        const KHAN_ACCOUNT = "5420864630";
+        const KHAN_RECEIVER = "Уянга";
+        const KHAN_PURPOSE = "Edit1";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -141,11 +140,10 @@
         </div>
     </nav>
 
-    <!-- Hero Section with Holiday Decorations -->
+    <!-- Hero Section -->
     <section class="pt-36 pb-14 px-4 text-center relative overflow-hidden">
         <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[340px] bg-red-600/20 blur-[135px] rounded-full -z-10"></div>
 
-        <!-- Decorative Holiday Ornaments -->
         <div class="hidden md:flex justify-between max-w-5xl mx-auto px-6 pointer-events-none select-none mb-2">
             <span class="text-3xl twinkle">⭐</span>
             <span class="text-3xl twinkle" style="animation-delay: 0.6s;">❄️</span>
@@ -164,7 +162,6 @@
                 <b>15 төрлийн</b> видео болон зураг эдит үйлчилгээ. Бүх багцад <b>5% хямдрал</b> шууд тооцогдсон бөгөөд <b>3+1</b> урамшуулал үйлчилнэ!
             </p>
 
-            <!-- Promo Highlight Badges -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-8">
                 <div class="bg-red-950/65 border border-red-500/45 rounded-2xl p-3.5 flex items-center justify-center gap-3 shadow-lg shadow-red-950/40">
                     <span class="text-2xl">🎁</span>
@@ -197,7 +194,7 @@
         </div>
     </section>
 
-    <!-- Services Section (15 Options with 5% Discounted Price Shown on Every Card) -->
+    <!-- Services Section -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-10">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
@@ -230,7 +227,7 @@
         </div>
     </footer>
 
-    <!-- Visible Bottom-Left Mini YouTube Player (Works reliably on Mobile & Desktop) -->
+    <!-- Mini YouTube Player -->
     <div id="mini-music-box" class="fixed bottom-4 left-4 z-30 bg-zinc-950/95 border border-amber-400/50 rounded-2xl p-2.5 shadow-2xl shadow-black/80 max-w-[265px] w-[265px]">
         <div class="flex items-center justify-between mb-1.5 px-1">
             <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 truncate">
@@ -240,7 +237,7 @@
                 Жижигрүүлэх
             </button>
         </div>
-        <div id="mini-player-frame-wrap" class="rounded-xl overflow-hidden border border-zinc-800 bg-black">
+        <div id="mini-player-frame-wrap" class="rounded-xl overflow-hidden border border-zinc-800 bg-black transition-all duration-200">
             <iframe
                 id="yt-embed-iframe"
                 class="w-full h-[135px]"
@@ -251,12 +248,9 @@
                 allowfullscreen>
             </iframe>
         </div>
-        <p class="text-[10px] text-zinc-400 mt-1.5 px-1 leading-tight">
-            Дуу эхлэхгүй бол дээрх <b>Play (▶)</b> дээр нэг дарна уу.
-        </p>
     </div>
 
-    <!-- Floating Facebook Button (Bottom-Right) -->
+    <!-- Floating Facebook Button -->
     <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
        aria-label="Facebook руу орох"
        class="fixed bottom-4 right-4 z-30 w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
@@ -303,6 +297,32 @@
                     </div>
                 </div>
 
+                <!-- Khan Bank Logo Clickable Payment Card -->
+                <div class="bg-emerald-950/45 border border-emerald-500/45 rounded-xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
+                           title="Хаанбанк руу орох"
+                           class="flex items-center gap-2.5 group bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-400/40 px-3 py-2 rounded-xl transition">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-400 text-zinc-950 font-black text-base flex items-center justify-center shadow">
+                                К
+                            </span>
+                            <div class="text-left">
+                                <div class="text-xs font-black text-emerald-200 group-hover:underline">ХААН БАНК • ОРОХ</div>
+                                <div class="text-[10px] text-emerald-300/80">Лого дээр дарж нээнэ</div>
+                            </div>
+                        </a>
+                        <button type="button" onclick="copyKhanAccount()"
+                                class="text-[11px] bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-400/35 px-2.5 py-2 rounded-lg font-bold transition">
+                            <i class="fas fa-copy mr-1"></i> Данс хуулах
+                        </button>
+                    </div>
+                    <div class="text-xs text-zinc-200 space-y-1 bg-zinc-950/70 p-2.5 rounded-lg border border-zinc-800">
+                        <div>Данс: <b class="text-amber-300 font-mono">5420864630</b></div>
+                        <div>Хүлээн авагч: <b class="text-white">Уянга</b></div>
+                        <div>Гүйлгээний утга: <b class="text-emerald-300 font-mono">Edit1</b></div>
+                    </div>
+                </div>
+
                 <div class="space-y-2.5 bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
                     <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл</p>
                     <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
@@ -333,9 +353,19 @@
             </div>
             <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
             <p class="text-sm text-zinc-400">
-                Эхлээд <b class="text-white">Хуулах</b> товчийг дарж захиалгаа хуулна уу. Дараа нь <b class="text-blue-400">Facebook нээх</b> товчийг дарж ороод бичвэрээ буулгаад илгээгээрэй!
+                Захиалгаа хуулж аваад Хаанбанкны лого дээр дарж шилжүүлэг хийх эсвэл <b class="text-blue-400">Facebook нээх</b> товчоор илгээгээрэй.
             </p>
-            <textarea id="order-summary-text" readonly rows="7" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
+            <textarea id="order-summary-text" readonly rows="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
+
+            <!-- Clickable Khan Bank Logo in Modal -->
+            <div class="flex justify-center">
+                <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-400/40 px-4 py-2.5 rounded-xl text-xs font-black text-emerald-200 transition">
+                    <span class="w-6 h-6 rounded bg-emerald-400 text-zinc-950 flex items-center justify-center font-black">К</span>
+                    <span>Хаанбанк руу орох (5420864630)</span>
+                </a>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-2.5">
                 <button onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition">
                     <i class="fas fa-copy mr-1"></i> Хуулах
@@ -345,9 +375,6 @@
                     <i class="fab fa-facebook"></i> Facebook нээх
                 </a>
             </div>
-            <a href="tel:94429589" class="inline-flex items-center justify-center gap-1.5 text-xs text-zinc-300 hover:text-amber-300 pt-1">
-                <i class="fas fa-phone"></i> Эсвэл 94429589 дугаар руу залгах
-            </a>
             <div>
                 <button onclick="closeSuccessModal()" class="text-xs text-zinc-500 hover:text-white pt-1">Хаах</button>
             </div>
@@ -401,10 +428,8 @@
         }
         drawSnow();
 
-        /* --- Mini Player Show / Minimize Controls --- */
         function toggleMiniPlayer() {
-            const box = document.getElementById('mini-music-box');
-            box.classList.toggle('hidden');
+            document.getElementById('mini-music-box').classList.toggle('hidden');
         }
 
         function toggleMiniPlayerBody() {
@@ -417,6 +442,13 @@
                 wrap.style.height = '42px';
                 btn.innerText = 'Томруулах';
             }
+        }
+
+        function copyKhanAccount() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(KHAN_ACCOUNT).catch(() => {});
+            }
+            alert(`Хаанбанкны данс хуулагдлаа: ${KHAN_ACCOUNT} (Хүлээн авагч: ${KHAN_RECEIVER}, Утга: ${KHAN_PURPOSE})`);
         }
 
         /* --- 15 Editing Options with 5% Discount --- */
@@ -654,6 +686,8 @@
                             (freeDiscount > 0 ? `3+1 урамшуулал: -${freeDiscount.toLocaleString()}₮\n` : '') +
                             `Шинэ жилийн 5% хямдрал: -${percentDiscount.toLocaleString()}₮\n` +
                             `Эцсийн төлөх дүн: ${finalTotal.toLocaleString()}₮\n` +
+                            `Хаанбанк: ${KHAN_ACCOUNT} (${KHAN_RECEIVER})\n` +
+                            `Утга: ${KHAN_PURPOSE}\n` +
                             `Нэр/FB: ${name}\n` +
                             `Утас: ${phone}\n` +
                             `Материал линк: ${link}\n` +
@@ -673,7 +707,7 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(copyText.value).catch(() => {});
             }
-            alert("Захиалгын мэдээлэл хуулагдлаа! Одоо 'Facebook нээх' товчийг дарж ороод бичвэрээ буулгаад илгээгээрэй.");
+            alert("Захиалгын мэдээлэл хуулагдлаа! Хаанбанкны лого дээр дарж эсвэл Facebook нээж илгээгээрэй.");
         }
 
         function closeSuccessModal() {
