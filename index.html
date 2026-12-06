@@ -154,6 +154,13 @@
         .gift-float {
             animation: bounce-gift 1.8s infinite ease-in-out;
         }
+        @keyframes fadeSlideNews {
+            0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .news-slide-anim {
+            animation: fadeSlideNews 0.55s ease forwards;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white pb-24">
@@ -161,14 +168,14 @@
     <script>
         const FACEBOOK_URL = "https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr";
         const KHAN_BANK_URL = "https://www.khanbank.com/";
-        const KHAN_ACCOUNT = "5420864630";
-        const KHAN_RECEIVER = "Уянга";
+        const KHAN_ACCOUNT = "5022864630";
+        const KHAN_RECEIVER = "Лхавгасүрэн Уянга";
         const KHAN_PURPOSE = "Edit1";
         const COURSE_SCHEDULE_DAYS = "2, 4 дэх өдөр (Мягмар, Пүрэв)";
         const COURSE_SCHEDULE_TIME = "20:00 PM";
         const ADMIN_EMAIL = "piziguugiipiziguugii@gmail.com";
         const ADMIN_PASSWORD = "Gunchin1234@";
-        const STORAGE_KEY = "PIZI_GUUGII_EDIT_PRO_V3_STATE";
+        const STORAGE_KEY = "PIZI_GUUGII_EDIT_PRO_V4_STATE";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -230,7 +237,7 @@
     </nav>
 
     <!-- Decorated Pro Intro Menu & Hero -->
-    <header class="pt-32 pb-8 px-4 max-w-6xl mx-auto">
+    <header class="pt-32 pb-6 px-4 max-w-6xl mx-auto">
         <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
                 <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ХАДГАЛАГДДАГ ЧАТ • ДУУДЛАГА • БАРИМТ ❄️🔔✨</span>
@@ -274,6 +281,99 @@
             </div>
         </div>
     </header>
+
+    <!-- Auto-Rotating Trending / Viral News Showcase (With Artwork, No External Links) -->
+    <section id="trending-news-section" class="py-4 px-4 max-w-6xl mx-auto">
+        <div class="festive-card rounded-3xl p-5 sm:p-7 border-amber-400/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-black bg-red-600/25 text-red-200 border border-red-400/45 px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
+                        ШУУГИАНТАЙ МЭДЭЭ • АВТОМАТ СОЛИГДОНО
+                    </span>
+                    <span id="news-progress-label" class="text-[11px] font-bold text-amber-300">1 / 5</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="prevTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition" title="Өмнөх мэдээ">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" onclick="toggleNewsAutoPlay()" id="news-autoplay-btn" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                        ⏸ Автомат: Асаалттай
+                    </button>
+                    <button type="button" onclick="nextTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition" title="Дараагийн мэдээ">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="trending-news-card" class="news-slide-anim grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/85 border border-amber-400/25 rounded-2xl p-4 sm:p-5">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div id="trending-news-dots" class="flex items-center justify-center gap-2 pt-1"></div>
+        </div>
+    </section>
+
+    <!-- Fraud Warning Art + Notice ("сайт дагасан луйвраас болгоомжил!") -->
+    <section id="fraud-warning-section" class="py-4 px-4 max-w-6xl mx-auto">
+        <div class="rounded-3xl bg-gradient-to-r from-red-950/90 via-zinc-950/95 to-amber-950/85 border-2 border-red-500/60 p-5 sm:p-7 shadow-2xl">
+            <div class="flex flex-col items-center text-center space-y-4">
+                <!-- Custom Beautiful Fraud Warning Illustration -->
+                <div class="w-full max-w-md rounded-2xl overflow-hidden border border-amber-400/45 bg-zinc-950 shadow-xl p-2">
+                    <svg viewBox="0 0 640 240" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Луйвраас болгоомжил зураг">
+                        <defs>
+                            <linearGradient id="warnBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2a0814"/>
+                                <stop offset="50%" stop-color="#141322"/>
+                                <stop offset="100%" stop-color="#2c1906"/>
+                            </linearGradient>
+                            <linearGradient id="goldShield" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#ea580c"/>
+                            </linearGradient>
+                            <linearGradient id="alertBadge" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="640" height="240" rx="18" fill="url(#warnBg)"/>
+                        <circle cx="95" cy="52" r="36" fill="#ef4444" opacity="0.14"/>
+                        <circle cx="555" cy="190" r="46" fill="#facc15" opacity="0.12"/>
+                        <rect x="14" y="14" width="612" height="212" rx="14" fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+                        <!-- Shield Icon -->
+                        <path d="M120 46 L172 66 V118 C172 154 148 179 120 192 C92 179 68 154 68 118 V66 Z" fill="url(#goldShield)" stroke="#fffbeb" stroke-width="2.5"/>
+                        <path d="M120 62 L156 76 V116 C156 142 140 160 120 171 C100 160 84 142 84 116 V76 Z" fill="#18181b"/>
+                        <rect x="115" y="84" width="10" height="44" rx="5" fill="#fde047"/>
+                        <circle cx="120" cy="141" r="6" fill="#ef4444"/>
+
+                        <!-- Right Typography inside Artwork -->
+                        <rect x="210" y="54" width="230" height="28" rx="14" fill="url(#alertBadge)"/>
+                        <text x="325" y="73" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12" font-weight="900">АНХААРУУЛГА • ХАМГААЛАЛТ</text>
+
+                        <text x="210" y="122" fill="#fde047" font-family="Montserrat, sans-serif" font-size="30" font-weight="900">Луйвраас болгоомжил</text>
+                        <text x="210" y="152" fill="#e4e4e7" font-family="Montserrat, sans-serif" font-size="14" font-weight="600">Зөвхөн албан ёсны данс: 5022864630 • Уянга</text>
+                        <text x="210" y="176" fill="#fca5a5" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">Хуурамч хуудас, дуураймал дансанд мөнгө бүү шилжүүлээрэй!</text>
+
+                        <!-- Festive sparkles -->
+                        <text x="530" y="72" fill="#fde047" font-size="24">🛡️</text>
+                        <text x="545" y="128" fill="#fde047" font-size="22">⚠️</text>
+                        <text x="515" y="175" fill="#34d399" font-size="22">🔒</text>
+                    </svg>
+                </div>
+
+                <!-- Required Warning Line Directly Below Image -->
+                <div class="space-y-1.5">
+                    <p class="text-lg sm:text-2xl font-black text-amber-300 tracking-wide">
+                        сайт дагасан луйвраас болгоомжил!
+                    </p>
+                    <p class="text-xs sm:text-sm text-zinc-300 max-w-2xl mx-auto">
+                        Төлбөр шилжүүлэхдээ дансны дугаар <b class="text-amber-300 font-mono">5022864630</b>, хүлээн авагч <b class="text-white">Лхавгасүрэн Уянга</b>, гүйлгээний утга <b class="text-emerald-300 font-mono">Edit1</b> болохыг заавал шалгаарай.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- User Order History & Community Profiles Section -->
     <section id="user-orders-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
@@ -366,7 +466,7 @@
                 <div id="admin-active-group-chat" class="hidden"></div>
             </div>
 
-            <!-- Logged-in Users Directory (Click to open unified person modal) -->
+            <!-- Logged-in Users Directory -->
             <div class="bg-zinc-950/85 border border-purple-400/30 rounded-2xl p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h3 class="text-base font-black text-purple-200">👤 Хүмүүсийн хаяг (Товшоод хувийн мэдээлэл, цомог, баримт & чат бүгдийг нэг дор харна)</h3>
@@ -778,7 +878,7 @@
         <i class="fab fa-facebook"></i>
     </a>
 
-    <!-- Full-Screen Calling Modal inspired by IMG_2503.jpg -->
+    <!-- Full-Screen Calling Modal -->
     <div id="calling-screen-modal" class="fixed inset-0 z-[70] hidden flex-col justify-between call-screen-overlay p-5 text-white select-none">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -1071,8 +1171,8 @@
                         </button>
                     </div>
                     <div class="text-xs text-zinc-200 space-y-1 bg-zinc-950/70 p-2.5 rounded-lg border border-zinc-800">
-                        <div>Данс: <b class="text-amber-300 font-mono">5420864630</b></div>
-                        <div>Хүлээн авагч: <b class="text-white">Уянга</b></div>
+                        <div>Данс: <b class="text-amber-300 font-mono">5022864630</b></div>
+                        <div>Хүлээн авагч: <b class="text-white">Лхавгасүрэн Уянга</b></div>
                         <div>Гүйлгээний утга: <b class="text-emerald-300 font-mono">Edit1</b></div>
                     </div>
                 </div>
@@ -1151,7 +1251,7 @@
                 <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2.5 bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-400/40 px-4 py-2.5 rounded-xl text-xs font-black text-emerald-200 transition">
                     <span class="w-6 h-6 rounded bg-emerald-400 text-zinc-950 flex items-center justify-center font-black">К</span>
-                    <span>Хаанбанк руу орох (5420864630)</span>
+                    <span>Хаанбанк руу орох (5022864630)</span>
                 </a>
             </div>
 
@@ -1219,6 +1319,121 @@
             const btn = document.getElementById('min-toggle-btn');
             const isHidden = wrap.classList.toggle('hidden');
             btn.textContent = isHidden ? 'Дэлгэх' : 'Жижигрүүлэх';
+        }
+
+        /* Auto-Rotating Trending News Showcase (With Artwork, No Links) */
+        const trendingNewsItems = [
+            {
+                badge: "СПОРТ • ШУУГИАН",
+                date: "2026.12",
+                title: "Гавьяат тамирчин Э.Цэндбаатарын эргэн ирэлт ба шинэ төлөвлөгөө",
+                summary: "Мэргэжлийн боксын рингээс арвин туршлага, бүсүүдтэй эх орондоо эргэн ирсэн түүний талаар олон нийт идэвхтэй ярилцаж байна.",
+                tag: "Бокс & Олон нийт",
+                image: "https://news.mn/wp-content/uploads/2026/12/fgfgfg-2-810x500-1-530x330.jpg"
+            },
+            {
+                badge: "НИЙГЭМ • 12-Р САР",
+                date: "2026.12",
+                title: "Нийслэлийн дүүжин замын тээвэр ба 12 сарын шуурхай мэдээ",
+                summary: "Улаанбаатарын нийтийн тээврийн шинэ шийдэл, цас цэвэрлэгээ, өвлийн хүйтний цаг агаарын мэдээлэл анхаарлын төвд байна.",
+                tag: "Улаанбаатар • Тээвэр",
+                image: "https://assets.mnb.mn/media/2026/12/effb0f439469-7e32cb04b375-boomt.hero.card.webp"
+            },
+            {
+                badge: "СОЁЛ, СПОРТ • БӨРТЭ ЧОНО 2026",
+                date: "2026.12",
+                title: "“Бөртэ чоно 2026” наадмын нэр дэвшигчид тодорлоо",
+                summary: "Оны шилдэг тамирчид, баг, олон улсын тэмцээнээс медаль хүртсэн монгол тамирчдын амжилт шуугиан тарьж байна.",
+                tag: "Оны шилдгүүд",
+                image: "https://assets.mnb.mn/media/youtube/YmVv5uV6eCg.full.webp"
+            },
+            {
+                badge: "УРЛАГ, ТҮҮХ • 2026",
+                date: "2026.11–12",
+                title: "Монгол уран бүтээлчид мөсөн сийлбэрийн тэмцээнд тэргүүлэв",
+                summary: "Олон улсын мөсөн сийлбэрийн тэмцээнд амжилт гаргасан уран бүтээлчид болон өвлийн баярын соёлын мэдээллүүд түгээмэл байна.",
+                tag: "Мөсөн урлаг",
+                image: "https://i.ytimg.com/vi/5BYMb-8wn1M/maxresdefault.jpg"
+            },
+            {
+                badge: "ОНЦЛОХ • 2026.12",
+                date: "2026.12",
+                title: "Цахим залилангаас сэргийлэх аян ба олон улсын хамтын ажиллагаа",
+                summary: "Цахим луйвар, хуурамч холбоос болон данснаас сэргийлэх сэрэмжлүүлэг, олон улсын хамтын ажиллагааны онцлох мэдээллүүд.",
+                tag: "Аюулгүй байдал",
+                image: "https://www.shuud.mn/resource/shuud/image/2026/12/03/xouut2k3epjqwy73/%D0%9E%D0%AE%D0%A3%D0%A2%D0%9E%D0%9B%D0%93%D0%9E%D0%99%D0%9D%203%20%D0%98%D0%A5%20%D0%9D%D0%90%D0%AF%D0%94%D0%90%D0%90%D0%A0%20%D0%98%D0%A0%D0%93%D0%AD%D0%94%D0%98%D0%99%D0%9D%20%D0%A1%D0%90%D0%9D%D0%90%D0%9B%D0%AB%D0%93%20%D0%A5%D0%A3%D0%94%D0%90%D0%9B%D0%94%D0%90%D0%96%20%D0%90%D0%92%D0%90%D0%A5%20%D0%A3%D0%A3_b.jpg"
+            }
+        ];
+
+        let currentNewsIdx = 0;
+        let newsAutoPlay = true;
+        let newsTimerId = null;
+
+        function renderTrendingNews() {
+            const cardEl = document.getElementById('trending-news-card');
+            const progEl = document.getElementById('news-progress-label');
+            const dotsEl = document.getElementById('trending-news-dots');
+            if (!cardEl) return;
+
+            const item = trendingNewsItems[currentNewsIdx];
+            if (progEl) progEl.textContent = `${currentNewsIdx + 1} / ${trendingNewsItems.length}`;
+
+            cardEl.classList.remove('news-slide-anim');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('news-slide-anim');
+
+            cardEl.innerHTML = `
+                <div class="md:col-span-5 rounded-xl overflow-hidden border border-amber-400/30 bg-zinc-900 h-48 sm:h-56">
+                    <img src="${item.image}" alt="${item.title}"
+                         onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop'"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-7 space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                        <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full">${item.badge}</span>
+                        <span class="text-emerald-300">• ${item.tag}</span>
+                        <span class="text-zinc-500">• ${item.date}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${item.title}</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${item.summary}</p>
+                    <div class="pt-1 text-[11px] text-amber-200/80 font-semibold">
+                        ✨ Мэдээ 6 секунд тутамд автоматаар солигдоно
+                    </div>
+                </div>
+            `;
+
+            if (dotsEl) {
+                dotsEl.innerHTML = trendingNewsItems.map((_, idx) => {
+                    const active = idx === currentNewsIdx;
+                    return `<button type="button" onclick="selectNewsSlide(${idx})" aria-label="Мэдээ ${idx + 1}" class="h-2 rounded-full transition-all ${active ? 'w-7 bg-amber-400' : 'w-2 bg-zinc-600 hover:bg-zinc-400'}"></button>`;
+                }).join('');
+            }
+        }
+
+        function selectNewsSlide(idx) {
+            currentNewsIdx = ((idx % trendingNewsItems.length) + trendingNewsItems.length) % trendingNewsItems.length;
+            renderTrendingNews();
+        }
+        function nextTrendingNews() {
+            selectNewsSlide(currentNewsIdx + 1);
+        }
+        function prevTrendingNews() {
+            selectNewsSlide(currentNewsIdx - 1);
+        }
+        function startNewsAutoRotation() {
+            clearInterval(newsTimerId);
+            if (!newsAutoPlay) return;
+            newsTimerId = setInterval(() => {
+                nextTrendingNews();
+            }, 6000);
+        }
+        function toggleNewsAutoPlay() {
+            newsAutoPlay = !newsAutoPlay;
+            const btn = document.getElementById('news-autoplay-btn');
+            if (btn) {
+                btn.textContent = newsAutoPlay ? '⏸ Автомат: Асаалттай' : '▶ Автомат: Зогсоосон';
+            }
+            startNewsAutoRotation();
         }
 
         /* Snowfall */
@@ -2829,6 +3044,8 @@
         }
 
         loadStateFromStorage();
+        renderTrendingNews();
+        startNewsAutoRotation();
         renderServicesGrid();
         renderQuizQuestion();
         renderCart();
