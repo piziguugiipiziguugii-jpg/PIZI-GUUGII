@@ -7,7 +7,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="PIZI guugii edit | Pro Эдит Сургалт & Шинэ Жилийн Урамшуулал 🎄">
-    <meta property="og:description" content="Эдит сургалт (2, 4 дэх өдөр • 20:00 PM), эдит хайх search, нэвтрэх цэс, админ самбар, миний захиалгын түүх, 35 асуулт, 15 төрлийн эдит ба 5% хямдрал.">
+    <meta property="og:description" content="Эдит сургалт (2, 4 дэх өдөр • 20:00 PM), фото цомгоос бичлэг сонгох, эдит хайх search, нэвтрэх цэс, админ самбар, хэрэглэгчийн хаягтай танилцах, миний захиалгын түүх, 35 асуулт, 15 төрлийн эдит ба 5% хямдрал.">
     <meta property="og:site_name" content="PIZI guugii edit">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,6 +51,19 @@
             inset: 6px;
             border-radius: 20px;
             border: 1px dashed rgba(253, 224, 71, 0.28);
+            pointer-events: none;
+        }
+        .schedule-square-box {
+            background: linear-gradient(145deg, rgba(69, 10, 10, 0.72), rgba(15, 23, 42, 0.92), rgba(6, 78, 59, 0.72));
+            border: 2px solid rgba(250, 204, 21, 0.7);
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.2), inset 0 0 18px rgba(250, 204, 21, 0.08);
+            position: relative;
+        }
+        .schedule-square-box::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed rgba(253, 224, 71, 0.45);
             pointer-events: none;
         }
         .menu-pill {
@@ -201,7 +214,7 @@
     <header class="pt-32 pb-8 px-4 max-w-6xl mx-auto">
         <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • SEARCH • НЭВТРЭХ & АДМИН САМБАР ❄️🔔✨</span>
+                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ФОТО СОНГОЛТ • АДМИН & ХАЯГ ТАНИЛЦАХ ❄️🔔✨</span>
                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
@@ -217,7 +230,7 @@
                 Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. 15 эдитийн сонголтоос <b>Search</b>-ээр хайх, мөнгөн дүн сонгоход <b>Нэвтрэх / Бүртгүүлэх</b>, админ самбар болон захиалгын түүх харах боломжтой.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Захиалагч линк биш <b>Фото цомог</b> руугаа орж бичлэгээ сонгоно, мөн хүмүүсийн нэвтэрсэн хаяг руу орж танилцах боломжтой.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
@@ -243,13 +256,13 @@
         </div>
     </header>
 
-    <!-- User Order History Section (Visible when a standard user is logged in) -->
+    <!-- User Order History & Community Profiles Section (Visible when a standard user is logged in) -->
     <section id="user-orders-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
-        <div class="festive-card rounded-3xl p-6 sm:p-8 border-emerald-400/50">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
+        <div class="festive-card rounded-3xl p-6 sm:p-8 border-emerald-400/50 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
                     <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">
-                        🧾 МИНИЙ ЗАХИАЛГЫН ТҮҮХ
+                        🧾 МИНИЙ ЗАХИАЛГЫН ТҮҮХ & НЭВТЭРСЭН ХАЯГУУД
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-black mt-2">Таны Явуулсан Захиалгууд</h2>
                     <p id="user-history-subtitle" class="text-xs text-zinc-400 mt-1">Нэвтэрсэн хэрэглэгчийн захиалгын түүх</p>
@@ -265,18 +278,23 @@
             </div>
 
             <div id="user-orders-list" class="space-y-3.5"></div>
+
+            <div class="pt-4 border-t border-zinc-800">
+                <h3 class="text-base font-black text-amber-300 mb-3">👥 Нэвтэрсэн хаягуудтай танилцах</h3>
+                <div id="user-directory-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
         </div>
     </section>
 
     <!-- Admin Panel Section (Visible when Admin is logged in) -->
     <section id="admin-panel-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
-        <div class="festive-card rounded-3xl p-6 sm:p-8 border-purple-400/50">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
+        <div class="festive-card rounded-3xl p-6 sm:p-8 border-purple-400/50 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
                     <span class="text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-3 py-1 rounded-full">
                         🛡️ АДМИН САМБАР • НЭВТЭРСЭН
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Явуулсан Захиалгууд</h2>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Явуулсан Захиалгууд & Нэвтэрсэн Хаягууд</h2>
                     <p class="text-xs text-zinc-400 mt-1">Админ хаяг: <span class="text-amber-300 font-mono">piziguugiipiziguugii@gmail.com</span></p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -289,7 +307,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
                     <div class="text-xs text-zinc-400">Нийт ирсэн захиалга</div>
                     <div id="admin-total-orders" class="text-2xl font-black text-amber-300 mt-1">0</div>
@@ -304,12 +322,21 @@
                 </div>
             </div>
 
+            <!-- Logged-in Users Directory for Admin to Visit & Get to Know -->
+            <div class="bg-zinc-950/85 border border-purple-400/30 rounded-2xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-black text-purple-200">👤 Нэвтэрсэн хүмүүсийн хаяг руу орж танилцах</h3>
+                    <span id="admin-users-count" class="text-xs text-zinc-400">0 хаяг</span>
+                </div>
+                <div id="admin-users-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
             <!-- Admin Search & Status Filter Bar -->
-            <div class="bg-zinc-950/85 border border-zinc-800 rounded-2xl p-4 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div class="bg-zinc-950/85 border border-zinc-800 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div class="relative flex-1">
                     <i class="fas fa-search text-zinc-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="admin-search-input" oninput="renderAdminPanel()"
-                           placeholder="Нэр, утас, эдит багц эсвэл дугаараар хайх..."
+                           placeholder="Нэр, утас, эдит багц, бичлэгийн файл эсвэл дугаараар хайх..."
                            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5" id="admin-status-filters">
@@ -332,16 +359,37 @@
         </div>
     </section>
 
-    <!-- Edit Course Section (Эдит Сургалт • 2, 4 дэх өдөр • 20:00 PM) -->
+    <!-- Edit Course Section (Эдит Сургалт • Decorated Square Schedule Box) -->
     <section id="course-section" class="py-10 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-8">
+        <div class="text-center mb-6">
             <span class="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3.5 py-1 rounded-full">
                 🎓 ЭДИТ СУРГАЛТ • 2, 4 ДЭХ ӨДӨР • 20:00 PM
             </span>
             <h2 class="text-3xl md:text-4xl font-black mt-2 mb-2">✨ Pro Эдит Сургалтын Хөтөлбөр</h2>
             <p class="text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto">
-                Хичээлийн гариг <b>2, 4 дэх өдөр (Мягмар, Пүрэв)</b>, цагийн хуваарь <b>20:00 PM</b>. Багц сонгоход нэвтрэх цэс гарч ирж бүртгүүлээд сагсанд орно.
+                Хичээлийн хуваарь доорх чимэглэсэн дөрвөлжин хүрээнд байна. Багц сонгоход нэвтрэх цэс гарч ирж бүртгүүлээд сагсанд орно.
             </p>
+        </div>
+
+        <!-- Decorated Square Schedule Box -->
+        <div class="max-w-md mx-auto mb-8">
+            <div class="schedule-square-box rounded-2xl p-6 text-center space-y-2.5">
+                <div class="flex justify-center gap-3 text-lg twinkle">
+                    <span>🎄</span><span>✨</span><span>🔔</span><span>❄️</span><span>🎁</span>
+                </div>
+                <div class="text-[11px] font-black uppercase tracking-widest text-amber-300">
+                    СУРГАЛТЫН ХУВААРЬ
+                </div>
+                <div class="text-xl sm:text-2xl font-black text-white">
+                    2, 4 дэх өдөр <span class="text-amber-300">(Мягмар, Пүрэв)</span>
+                </div>
+                <div class="inline-block bg-red-600/35 border border-amber-400/50 text-amber-200 font-black text-base sm:text-lg px-4 py-1.5 rounded-xl">
+                    🕒 20:00 PM
+                </div>
+                <p class="text-xs text-emerald-300 font-semibold pt-1">
+                    Онлайнаар шууд • Бичлэг & Даалгавар хамт орно
+                </p>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
@@ -492,7 +540,7 @@
                     <div id="game-arena" class="relative h-56 rounded-xl bg-zinc-950/90 border border-amber-400/25 overflow-hidden select-none flex items-center justify-center">
                         <div id="game-overlay" class="text-center p-4 z-10">
                             <div class="text-3xl mb-2">🎄🎯</div>
-                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшушуулалтай!</p>
+                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшуулалтай!</p>
                             <button type="button" onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
                                 ▶ Тоглоом эхлүүлэх
                             </button>
@@ -610,7 +658,6 @@
             <p class="text-zinc-400 text-sm md:text-base">Мөнгөн дүн/багц сонгоход нэвтрэх цэс гарч ирнэ • Доорх хайлтаар хүссэн эдитээ хайна уу</p>
         </div>
 
-        <!-- Edit Options Search Bar -->
         <div class="max-w-2xl mx-auto mb-8">
             <div class="bg-zinc-950/90 border border-amber-400/40 rounded-2xl p-2.5 flex items-center gap-2 shadow-lg">
                 <i class="fas fa-search text-amber-300 text-sm ml-2.5"></i>
@@ -646,7 +693,7 @@
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     🎄✨ PIZI guugii edit PRO ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Search & Админ самбар • 15 эдит</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Фото сонголт & Админ самбар • 15 эдит</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -754,7 +801,54 @@
         </div>
     </div>
 
-    <!-- Cart Drawer Modal -->
+    <!-- User Account / Profile Introspection Modal -->
+    <div id="user-profile-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-purple-400/50 rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-2.5 py-0.5 rounded-full">
+                        ХЭРЭГЛЭГЧИЙН ХАЯГ • ТАНИЛЦАХ
+                    </span>
+                    <h3 id="profile-modal-name" class="text-xl font-black mt-1">Хэрэглэгч</h3>
+                </div>
+                <button type="button" onclick="closeUserProfileModal()" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 space-y-2 text-xs">
+                <div class="flex justify-between gap-2">
+                    <span class="text-zinc-400">Имэйл / Хаяг:</span>
+                    <span id="profile-modal-email" class="text-amber-300 font-mono font-bold break-all"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-zinc-400">Нэвтэрсэн суваг:</span>
+                    <span id="profile-modal-provider" class="text-emerald-300 font-bold"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-zinc-400">Утас:</span>
+                    <span id="profile-modal-phone" class="text-white font-semibold"></span>
+                </div>
+                <div class="pt-1 border-t border-zinc-800/80">
+                    <span class="text-zinc-400 block mb-1">Танилцуулга / Тэмдэглэл:</span>
+                    <p id="profile-modal-bio" class="text-zinc-200 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-black text-amber-300 uppercase mb-2">Тухайн хаягийн захиалга ба сонгосон бичлэгүүд</h4>
+                <div id="profile-modal-orders" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeUserProfileModal()" class="bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-xs px-5 py-2.5 rounded-xl transition">
+                    Хаах
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer Modal (Photo Gallery Picker Instead of Link) -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
         <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-amber-400/25 p-6 overflow-y-auto">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
@@ -828,10 +922,27 @@
                 </div>
 
                 <div class="space-y-2.5 bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
-                    <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл</p>
+                    <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл & Фото цомгоос бичлэг сонгох</p>
                     <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
                     <input type="tel" id="cust-phone" placeholder="Холбоо барих утас" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
-                    <input type="url" id="cust-link" placeholder="Бичлэг/Зургийн линк (Drive, г.м)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+
+                    <!-- Photo / Gallery Picker for Video -->
+                    <div class="bg-zinc-900 border border-dashed border-amber-400/50 rounded-xl p-3 space-y-2">
+                        <label for="cust-media-file" class="flex items-center justify-between cursor-pointer gap-2">
+                            <span class="text-xs font-bold text-amber-200 flex items-center gap-2">
+                                <i class="fas fa-photo-film text-amber-300 text-base"></i>
+                                <span>Фото / Галерейгаас бичлэг сонгох</span>
+                            </span>
+                            <span class="text-[11px] bg-amber-400 text-zinc-950 font-black px-2.5 py-1 rounded-lg shrink-0">
+                                Фото нээх
+                            </span>
+                        </label>
+                        <input type="file" id="cust-media-file" accept="video/*,image/*" multiple onchange="handleMediaFileChange(event)" class="hidden">
+                        <div id="selected-media-info" class="text-[11px] text-zinc-400">
+                            Одоогоор бичлэг сонгоогүй байна (Фото цомгоос видео эсвэл зураг сонгоно уу).
+                        </div>
+                    </div>
+
                     <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
@@ -894,6 +1005,11 @@
         function discountedPrice(price) {
             return Math.round(price * 0.95);
         }
+        function formatFileSize(bytes) {
+            if (!bytes) return '0 KB';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
 
         function copyKhanAccount() {
             const info = `Данс: ${KHAN_ACCOUNT}\nХүлээн авагч: ${KHAN_RECEIVER}\nУтга: ${KHAN_PURPOSE}`;
@@ -954,6 +1070,24 @@
         let pendingItemSelection = null;
         let authActionMode = 'login';
         let adminStatusFilter = 'all';
+        let selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
+
+        let knownUsers = [
+            {
+                name: "Бат-Эрдэнэ",
+                email: "baterdene@gmail.com",
+                provider: "Google",
+                phone: "99112233",
+                bio: "Шинэ жилийн болон TikTok богино бичлэгүүдэд дуртай, эдит хийлгэдэг суралцагч."
+            },
+            {
+                name: "Сарнай",
+                email: "sarnai@gmail.com",
+                provider: "Facebook",
+                phone: "88004455",
+                bio: "2, 4 дэх өдрийн 20:00 PM сургалтад суралцаж буй гишүүн."
+            }
+        ];
 
         let submittedOrders = [
             {
@@ -961,7 +1095,7 @@
                 customer: "Бат-Эрдэнэ",
                 userEmail: "baterdene@gmail.com",
                 phone: "99112233",
-                link: "https://drive.google.com/example-video",
+                mediaFiles: "new_year_clip.mp4 (24.5 MB)",
                 items: "2. Шинэ жилийн баярын Pro эдит x1",
                 total: 93100,
                 note: "Шинэ жилийн гэрэл, дуу гоё тааруулж өгөөрэй",
@@ -973,7 +1107,7 @@
                 customer: "Сарнай",
                 userEmail: "sarnai@gmail.com",
                 phone: "88004455",
-                link: "https://drive.google.com/example-course",
+                mediaFiles: "keyframe_practice.mp4 (18.2 MB)",
                 items: "Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM) x1",
                 total: 228000,
                 note: "2, 4 дэх өдрийн 20:00 PM цагийн сургалтад орно",
@@ -981,6 +1115,106 @@
                 createdAt: "Өнөөдөр • 19:05"
             }
         ];
+
+        function handleMediaFileChange(event) {
+            const files = Array.from(event.target.files || []);
+            const infoEl = document.getElementById('selected-media-info');
+            if (files.length === 0) {
+                selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
+                infoEl.textContent = "Одоогоор бичлэг сонгоогүй байна (Фото цомгоос видео эсвэл зураг сонгоно уу).";
+                return;
+            }
+            selectedMediaFilesSummary = files.map(f => `${f.name} (${formatFileSize(f.size)})`).join(', ');
+            infoEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Сонгогдсон (${files.length}):</span> <span class="text-white">${selectedMediaFilesSummary}</span>`;
+        }
+
+        function registerOrUpdateKnownUser(userObj, phone = "") {
+            if (!userObj || userObj.isAdmin) return;
+            const existing = knownUsers.find(u => u.email.toLowerCase() === userObj.email.toLowerCase());
+            if (existing) {
+                existing.name = userObj.name || existing.name;
+                existing.provider = userObj.provider || existing.provider;
+                if (phone) existing.phone = phone;
+            } else {
+                knownUsers.unshift({
+                    name: userObj.name,
+                    email: userObj.email,
+                    provider: userObj.provider || "Хаяг",
+                    phone: phone || "Тодорхойгүй",
+                    bio: `${userObj.provider || "Хаяг"}-ээр нэвтэрсэн хэрэглэгч.`
+                });
+            }
+        }
+
+        function openUserProfileModal(email) {
+            const user = knownUsers.find(u => u.email.toLowerCase() === email.toLowerCase()) || {
+                name: email,
+                email,
+                provider: "Хаяг",
+                phone: "Тодорхойгүй",
+                bio: "Нэвтэрсэн хэрэглэгчийн хаяг."
+            };
+            const userOrders = submittedOrders.filter(o =>
+                (o.userEmail && o.userEmail.toLowerCase() === user.email.toLowerCase()) ||
+                (o.customer && o.customer.toLowerCase() === user.name.toLowerCase())
+            );
+
+            document.getElementById('profile-modal-name').textContent = user.name;
+            document.getElementById('profile-modal-email').textContent = user.email;
+            document.getElementById('profile-modal-provider').textContent = user.provider;
+            document.getElementById('profile-modal-phone').textContent = user.phone || "Тодорхойгүй";
+            document.getElementById('profile-modal-bio').textContent = user.bio || "Мэдээлэл оруулаагүй.";
+
+            const ordersEl = document.getElementById('profile-modal-orders');
+            if (userOrders.length === 0) {
+                ordersEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-zinc-400">Энэ хаягаас илгээсэн захиалга одоогоор алга.</div>';
+            } else {
+                ordersEl.innerHTML = userOrders.map(o => `
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-1">
+                        <div class="flex justify-between font-bold text-white">
+                            <span>${o.id} • ${o.status}</span>
+                            <span class="text-amber-300">${formatPrice(o.total)}</span>
+                        </div>
+                        <div class="text-emerald-300">${o.items}</div>
+                        <div class="text-zinc-400">Фото/Бичлэг: <span class="text-zinc-200">${o.mediaFiles || 'Сонгоогүй'}</span></div>
+                    </div>
+                `).join('');
+            }
+
+            const modal = document.getElementById('user-profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeUserProfileModal() {
+            const modal = document.getElementById('user-profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderUserDirectoryCards(containerId) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = knownUsers.map(u => {
+                const safeEmail = u.email.replace(/'/g, "\\'");
+                return `
+                    <div class="bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-black text-white">${u.name}</span>
+                                <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">${u.provider}</span>
+                            </div>
+                            <div class="text-xs text-amber-300 font-mono mt-1 break-all">${u.email}</div>
+                            <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2">${u.bio}</p>
+                        </div>
+                        <button type="button" onclick="openUserProfileModal('${safeEmail}')"
+                                class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs font-black py-2 rounded-xl transition">
+                            Хаяг руу орж танилцах →
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
 
         function setAuthActionMode(mode) {
             authActionMode = mode;
@@ -1015,6 +1249,7 @@
                     document.getElementById('user-history-subtitle').textContent =
                         `Нэвтэрсэн: ${currentUser.name} (${currentUser.email})`;
                     renderUserOrders();
+                    renderUserDirectoryCards('user-directory-list');
                 }
             } else {
                 label.textContent = "Нэвтрэх";
@@ -1047,7 +1282,7 @@
                             <span class="text-xs text-zinc-500">${ord.createdAt}</span>
                         </div>
                         <div class="text-xs sm:text-sm font-bold text-white">${ord.items}</div>
-                        <div class="text-xs text-zinc-400">Материал: <span class="text-blue-300 break-all">${ord.link}</span></div>
+                        <div class="text-xs text-zinc-400">Фото/Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
                         <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span></div>
                     </div>
                     <div class="text-left sm:text-right shrink-0">
@@ -1086,6 +1321,7 @@
 
         function completeLoginFlow(userObj) {
             currentUser = userObj;
+            registerOrUpdateKnownUser(userObj);
             const custNameEl = document.getElementById('cust-name');
             if (custNameEl && !custNameEl.value.trim()) {
                 custNameEl.value = userObj.name;
@@ -1187,7 +1423,7 @@
                 customer: "Шинэ захиалагч",
                 userEmail: "guest@user.mn",
                 phone: "94429589",
-                link: "https://drive.google.com/sample-edit",
+                mediaFiles: "gallery_video_01.mp4 (31.0 MB)",
                 items: "1. TikTok / Reels Pro хурдан эдит x1",
                 total: 80750,
                 note: "Шинэ жилийн про эффект",
@@ -1223,6 +1459,10 @@
             document.getElementById('admin-pending-orders').textContent = String(pendingOrders);
             document.getElementById('admin-total-amount').textContent = formatPrice(totalAmount);
 
+            const usersCountEl = document.getElementById('admin-users-count');
+            if (usersCountEl) usersCountEl.textContent = `${knownUsers.length} нэвтэрсэн хаяг`;
+            renderUserDirectoryCards('admin-users-list');
+
             const searchInput = document.getElementById('admin-search-input');
             const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
@@ -1230,7 +1470,7 @@
                 const matchesStatus = adminStatusFilter === 'all' || ord.status === adminStatusFilter;
                 if (!matchesStatus) return false;
                 if (!query) return true;
-                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.userEmail || ''}`.toLowerCase();
+                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.userEmail || ''}`.toLowerCase();
                 return haystack.includes(query);
             });
 
@@ -1239,32 +1479,38 @@
                 return;
             }
 
-            listEl.innerHTML = filteredOrders.map(ord => `
-                <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
-                            <span class="text-sm font-black text-white">${ord.customer}</span>
-                            <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
-                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.status === 'Баталгаажсан' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">${ord.status}</span>
+            listEl.innerHTML = filteredOrders.map(ord => {
+                const safeEmail = (ord.userEmail || ord.customer || '').replace(/'/g, "\\'");
+                return `
+                    <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
+                                <span class="text-sm font-black text-white">${ord.customer}</span>
+                                <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.status === 'Баталгаажсан' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">${ord.status}</span>
+                            </div>
+                            <div class="text-xs text-emerald-300 font-semibold whitespace-pre-line">${ord.items}</div>
+                            <div class="text-xs text-zinc-400">Фото/Бичлэг: <span class="text-amber-200 font-semibold">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
+                            <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
                         </div>
-                        <div class="text-xs text-emerald-300 font-semibold whitespace-pre-line">${ord.items}</div>
-                        <div class="text-xs text-zinc-400">Материал: <span class="text-blue-300 underline break-all">${ord.link}</span></div>
-                        <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
-                    </div>
-                    <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
-                        <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="toggleOrderStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                Төлөв солих
-                            </button>
-                            <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                Устгах
-                            </button>
+                        <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
+                            <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="openUserProfileModal('${safeEmail}')" class="bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                    Хаяг танилцах
+                                </button>
+                                <button type="button" onclick="toggleOrderStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                    Төлөв солих
+                                </button>
+                                <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                    Устгах
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function selectAmountAndPromptLogin(name, price) {
@@ -1814,8 +2060,19 @@
             }
             const name = document.getElementById('cust-name').value.trim() || (currentUser ? currentUser.name : 'Тодорхойгүй');
             const phone = document.getElementById('cust-phone').value.trim() || 'Тодорхойгүй';
-            const link = document.getElementById('cust-link').value.trim() || 'Холбоос оруулаагүй';
             const note = document.getElementById('cust-note').value.trim() || 'Байхгүй';
+
+            if (currentUser && !currentUser.isAdmin) {
+                registerOrUpdateKnownUser(currentUser, phone);
+            } else if (name !== 'Тодорхойгүй') {
+                const pseudoEmail = `${name.toLowerCase().replace(/\s+/g, '.')}@user.mn`;
+                registerOrUpdateKnownUser({
+                    name,
+                    email: pseudoEmail,
+                    provider: 'Захиалгын хаяг',
+                    isAdmin: false
+                }, phone);
+            }
 
             const { subtotal, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total } = calculateTotals();
             const lines = cart.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n');
@@ -1823,9 +2080,9 @@
             submittedOrders.unshift({
                 id: `ORD-${submittedOrders.length + 101}`,
                 customer: name,
-                userEmail: currentUser ? currentUser.email : '',
+                userEmail: currentUser ? currentUser.email : `${name.toLowerCase().replace(/\s+/g, '.')}@user.mn`,
                 phone,
-                link,
+                mediaFiles: selectedMediaFilesSummary,
                 items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
                 total,
                 note,
@@ -1845,7 +2102,7 @@
 Захиалагч: ${name}
 Утас: ${phone}
 Сургалтын хуваарь: ${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}
-Материал линк: ${link}
+Фото/Бичлэг: ${selectedMediaFilesSummary}
 
 Сонгосон зүйлс:
 ${lines}
