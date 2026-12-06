@@ -92,20 +92,13 @@
         .twinkle {
             animation: twinkle-star 2.2s infinite ease-in-out;
         }
-
-        @keyframes pulse-music {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
-        .music-playing {
-            animation: pulse-music 0.75s infinite ease-in-out;
-        }
     </style>
 </head>
-<body class="antialiased selection:bg-red-600 selection:text-white">
+<body class="antialiased selection:bg-red-600 selection:text-white pb-24">
 
     <script>
         const FACEBOOK_URL = "https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr";
+        const YOUTUBE_VIDEO_ID = "j8gWUp0AbQc";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -129,10 +122,10 @@
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
-                <button id="nav-music-btn" onclick="toggleFestiveMusic()"
+                <button onclick="toggleMiniPlayer()"
                         class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
-                    <i id="nav-music-icon" class="fas fa-volume-mute"></i>
-                    <span class="hidden sm:inline" id="nav-music-label">Цоглог ая асаах</span>
+                    <i class="fas fa-music"></i>
+                    <span class="hidden sm:inline">Дуу тоглуулагч</span>
                 </button>
                 <a id="nav-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
@@ -237,20 +230,38 @@
         </div>
     </footer>
 
-    <!-- Floating Controls: Upbeat Music & Facebook -->
-    <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-3 items-center">
-        <button id="float-music-btn" onclick="toggleFestiveMusic()"
-                aria-label="Цоглог шинэ жилийн ая тоглуулах"
-                title="Цоглог ая асаах/унтраах"
-                class="w-12 h-12 bg-amber-400 hover:bg-amber-300 text-zinc-950 rounded-full flex items-center justify-center text-lg shadow-xl shadow-amber-400/40 transition transform hover:scale-105">
-            <i id="float-music-icon" class="fas fa-music"></i>
-        </button>
-        <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
-           aria-label="Facebook руу орох"
-           class="w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
-            <i class="fab fa-facebook"></i>
-        </a>
+    <!-- Visible Bottom-Left Mini YouTube Player (Works reliably on Mobile & Desktop) -->
+    <div id="mini-music-box" class="fixed bottom-4 left-4 z-30 bg-zinc-950/95 border border-amber-400/50 rounded-2xl p-2.5 shadow-2xl shadow-black/80 max-w-[265px] w-[265px]">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+            <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 truncate">
+                <span>🎵</span> Christmas Playlist
+            </span>
+            <button onclick="toggleMiniPlayerBody()" id="min-toggle-btn" class="text-[11px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
+                Жижигрүүлэх
+            </button>
+        </div>
+        <div id="mini-player-frame-wrap" class="rounded-xl overflow-hidden border border-zinc-800 bg-black">
+            <iframe
+                id="yt-embed-iframe"
+                class="w-full h-[135px]"
+                src="https://www.youtube.com/embed/j8gWUp0AbQc?autoplay=1&mute=0&loop=1&playlist=j8gWUp0AbQc&playsinline=1&rel=0"
+                title="Christmas Songs Playlist"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <p class="text-[10px] text-zinc-400 mt-1.5 px-1 leading-tight">
+            Дуу эхлэхгүй бол дээрх <b>Play (▶)</b> дээр нэг дарна уу.
+        </p>
     </div>
+
+    <!-- Floating Facebook Button (Bottom-Right) -->
+    <a id="floating-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+       aria-label="Facebook руу орох"
+       class="fixed bottom-4 right-4 z-30 w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-2xl shadow-xl shadow-blue-600/40 transition transform hover:scale-105">
+        <i class="fab fa-facebook"></i>
+    </a>
 
     <!-- Cart Drawer Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
@@ -390,106 +401,23 @@
         }
         drawSnow();
 
-        /* --- Energetic, Clear Upbeat Holiday Melody (Web Audio API) --- */
-        let audioCtx = null;
-        let isPlayingMusic = false;
-        let melodyTimer = null;
-        let stepIndex = 0;
-
-        // Crisp, joyful major-key holiday dance/chime loop with bass & bell sparkle
-        const upbeatGroove = [
-            { lead: 523.25, bell: 1046.50, bass: 130.81, d: 0.145 }, // C5
-            { lead: 659.25, bell: null,    bass: null,   d: 0.145 }, // E5
-            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.145 }, // G5
-            { lead: 1046.50,bell: null,    bass: null,   d: 0.145 }, // C6
-            { lead: 987.77, bell: null,    bass: 130.81, d: 0.145 }, // B5
-            { lead: 783.99, bell: 1567.98, bass: null,   d: 0.145 }, // G5
-            { lead: 880.00, bell: null,    bass: 220.00, d: 0.145 }, // A5
-            { lead: 783.99, bell: null,    bass: 196.00, d: 0.145 }, // G5
-
-            { lead: 698.46, bell: 1396.91, bass: 174.61, d: 0.145 }, // F5
-            { lead: 880.00, bell: null,    bass: null,   d: 0.145 }, // A5
-            { lead: 1046.50,bell: 2093.00, bass: 261.63, d: 0.145 }, // C6
-            { lead: 880.00, bell: null,    bass: null,   d: 0.145 }, // A5
-            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.16 },  // G5
-            { lead: 659.25, bell: null,    bass: 164.81, d: 0.16 },  // E5
-            { lead: 587.33, bell: null,    bass: 146.83, d: 0.16 },  // D5
-            { lead: 783.99, bell: 1567.98, bass: 196.00, d: 0.22 }   // G5
-        ];
-
-        function playNoteVoice(freq, type, duration, gainPeak) {
-            if (!freq || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.09);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + duration + 0.11);
+        /* --- Mini Player Show / Minimize Controls --- */
+        function toggleMiniPlayer() {
+            const box = document.getElementById('mini-music-box');
+            box.classList.toggle('hidden');
         }
 
-        function playGrooveStep() {
-            if (!isPlayingMusic || !audioCtx) return;
-            const step = upbeatGroove[stepIndex % upbeatGroove.length];
-
-            // Clear, bright lead + punchy low bass + sparkling high bell
-            playNoteVoice(step.lead, 'triangle', step.d, 0.13);
-            if (step.bass) {
-                playNoteVoice(step.bass, 'sine', step.d * 1.25, 0.12);
-            }
-            if (step.bell) {
-                playNoteVoice(step.bell, 'sine', step.d * 0.8, 0.05);
-            }
-
-            stepIndex++;
-            melodyTimer = setTimeout(playGrooveStep, step.d * 1000);
-        }
-
-        function updateMusicUI() {
-            const navIcon = document.getElementById('nav-music-icon');
-            const navLabel = document.getElementById('nav-music-label');
-            const floatBtn = document.getElementById('float-music-btn');
-            if (isPlayingMusic) {
-                navIcon.className = 'fas fa-volume-up text-amber-300';
-                navLabel.innerText = 'Цоглог ая тоглож байна';
-                floatBtn.classList.add('music-playing');
+        function toggleMiniPlayerBody() {
+            const wrap = document.getElementById('mini-player-frame-wrap');
+            const btn = document.getElementById('min-toggle-btn');
+            if (wrap.style.height === '42px') {
+                wrap.style.height = '135px';
+                btn.innerText = 'Жижигрүүлэх';
             } else {
-                navIcon.className = 'fas fa-volume-mute';
-                navLabel.innerText = 'Цоглог ая асаах';
-                floatBtn.classList.remove('music-playing');
+                wrap.style.height = '42px';
+                btn.innerText = 'Томруулах';
             }
         }
-
-        function toggleFestiveMusic() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            isPlayingMusic = !isPlayingMusic;
-            if (isPlayingMusic) {
-                playGrooveStep();
-            } else {
-                clearTimeout(melodyTimer);
-            }
-            updateMusicUI();
-        }
-
-        function startMusicOnInteract() {
-            if (!isPlayingMusic) {
-                toggleFestiveMusic();
-            }
-            document.removeEventListener('pointerdown', startMusicOnInteract);
-        }
-        document.addEventListener('pointerdown', startMusicOnInteract, { once: true });
 
         /* --- 15 Editing Options with 5% Discount --- */
         const DISCOUNT_RATE = 0.05;
@@ -565,7 +493,6 @@
             let freeDiscount = 0;
             let freeItemIds = new Set();
 
-            // 3+1 Promo: for every 4 items, cheapest 1 item is free
             const freeCount = Math.floor(cart.length / 4);
             if (freeCount > 0) {
                 const sorted = [...cart].sort((a, b) => a.price - b.price);
