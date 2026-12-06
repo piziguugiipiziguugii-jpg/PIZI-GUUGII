@@ -5,11 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIZI guugii edit | 50 Pro TikTok Эдит & Шууд Төлбөр Тооцоо 🎄✨</title>
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="PIZI guugii edit | 50 Pro TikTok Эдит & Шинэ Жилийн Урамшуулал 🎄">
-    <meta property="og:description" content="50 Pro TikTok эдит шууд үзэх, сонгосон бичлэгийн төрөл ба төлбөр шууд гарах, тоглоом, бэлэг задлах, 35 асуулттай тест, 15 төрлийн эдит ба 5% хямдрал.">
-    <meta property="og:site_name" content="PIZI guugii edit">
-
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -158,7 +153,7 @@
                     <span>🎬</span>
                     <span>15 Эдит</span>
                 </a>
-                <button onclick="toggleMiniPlayer()"
+                <button type="button" onclick="toggleMiniPlayer()"
                         class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 px-3 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition">
                     <i class="fas fa-music"></i>
                     <span class="hidden sm:inline">Дуу</span>
@@ -168,7 +163,7 @@
                     <i class="fab fa-facebook"></i>
                     <span>Facebook</span>
                 </a>
-                <button onclick="toggleCart()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/30">
+                <button type="button" onclick="toggleCart()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg shadow-red-600/30">
                     <i class="fas fa-gift"></i>
                     <span>Сагс</span>
                     <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -199,7 +194,6 @@
                 50 бичлэгийг сайт дотор шууд үзээд сонгоход <b>ямар төрлийнх болох</b> болон <b>төлбөр нь шууд гарч ирнэ</b>. Мөн <b>35 асуулттай тест</b>, тоглоом & бэлэг, <b>15 төрлийн эдит</b>, <b>5% хямдрал</b> ба <b>3+1</b> урамшуулалтай.
             </p>
 
-            <!-- Decorated Menu Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
                 <a href="#live-stage" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-200">
                     <span>📺</span> <span>Шууд Үзэх</span>
@@ -216,7 +210,7 @@
                 <a href="#services" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-emerald-200">
                     <span>🎅</span> <span>15 Эдит Багц</span>
                 </a>
-                <button onclick="toggleCart(true)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-300">
+                <button type="button" onclick="toggleCart(true)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-2 text-xs font-bold text-amber-300">
                     <span>🎁</span> <span>Сагс & Төлбөр</span>
                 </button>
             </div>
@@ -227,7 +221,6 @@
     <section id="live-stage" class="py-8 px-4 max-w-6xl mx-auto">
         <div class="festive-card rounded-3xl p-5 sm:p-7">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left: Direct Player -->
                 <div class="lg:col-span-7 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] font-black bg-red-600/30 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full">
@@ -239,7 +232,7 @@
                     </div>
 
                     <h2 id="active-video-title" class="text-lg sm:text-2xl font-black text-white leading-snug">
-                        #01 • Smooth Velocity + Flash & Shake TikTok Tutorial
+                        #01 • Smooth Velocity + Flash & Shake
                     </h2>
 
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-amber-400/30 shadow-2xl">
@@ -258,13 +251,12 @@
                         <div class="text-xs text-zinc-300">
                             Бичлэгээ үзэж дууссан бол дарж <b class="text-amber-300">төрөл ба төлбөрөө</b> шууд харна уу:
                         </div>
-                        <button onclick="selectCurrentPlayingVideo()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+                        <button type="button" onclick="selectCurrentPlayingVideo()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
                             ✓ Энэ бичлэгийг сонгох & Төлбөр харах
                         </button>
                     </div>
                 </div>
 
-                <!-- Right: Instant Type & Payment Breakdown for Picked Video -->
                 <div class="lg:col-span-5 bg-zinc-950/90 border border-amber-400/35 rounded-2xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                         <h3 class="text-base sm:text-lg font-black text-amber-300">💳 Сонгосон Бичлэгийн Төрөл & Төлбөр</h3>
@@ -278,7 +270,7 @@
                         </div>
                         <div class="flex justify-between items-center bg-zinc-900/90 border border-zinc-800 rounded-xl p-3">
                             <span class="text-zinc-400">Ямар төрлийнх вэ:</span>
-                            <span id="picked-v-type" class="font-black text-emerald-300 text-right">Flash, Shake & Zoom Pro Эдит</span>
+                            <span id="picked-v-type" class="font-black text-emerald-300 text-right">Flash, Shake & Zoom Эдит</span>
                         </div>
                         <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
                             <div class="flex justify-between text-zinc-400">
@@ -295,15 +287,15 @@
                             </div>
                         </div>
                         <div id="picked-v-status" class="text-xs text-emerald-300 bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-2.5 text-center font-semibold">
-                            "Энэ бичлэгийг сонгох" дарахад төрөл болон төлбөр энд шинэчлэгдэж, сагсанд нэмэгдэнэ.
+                            "Сонгох" дарахад төрөл ба төлбөр энд гарч, сагсанд нэмэгдэнэ.
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button onclick="selectCurrentPlayingVideo()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs py-3 rounded-xl transition">
+                        <button type="button" onclick="selectCurrentPlayingVideo()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs py-3 rounded-xl transition">
                             ✓ Сонгох & Нэмэх
                         </button>
-                        <button onclick="toggleCart(true)" class="bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-400/30 font-bold text-xs py-3 rounded-xl transition">
+                        <button type="button" onclick="toggleCart(true)" class="bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-400/30 font-bold text-xs py-3 rounded-xl transition">
                             🎁 Сагс нээх
                         </button>
                     </div>
@@ -340,12 +332,12 @@
             </div>
 
             <div class="flex flex-wrap gap-2 pt-1 text-xs">
-                <button onclick="setBatchRange(0, 50, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-black bg-amber-400 text-zinc-950">Бүх 50</button>
-                <button onclick="setBatchRange(0, 10, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">01–10</button>
-                <button onclick="setBatchRange(10, 20, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">11–20</button>
-                <button onclick="setBatchRange(20, 30, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">21–30</button>
-                <button onclick="setBatchRange(30, 40, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">31–40</button>
-                <button onclick="setBatchRange(40, 50, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">41–50</button>
+                <button type="button" onclick="setBatchRange(0, 50, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-black bg-amber-400 text-zinc-950">Бүх 50</button>
+                <button type="button" onclick="setBatchRange(0, 10, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">01–10</button>
+                <button type="button" onclick="setBatchRange(10, 20, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">11–20</button>
+                <button type="button" onclick="setBatchRange(20, 30, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">21–30</button>
+                <button type="button" onclick="setBatchRange(30, 40, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">31–40</button>
+                <button type="button" onclick="setBatchRange(40, 50, this)" class="batch-btn px-3.5 py-1.5 rounded-xl font-bold bg-zinc-900 border border-zinc-700 text-zinc-200">41–50</button>
             </div>
         </div>
 
@@ -368,7 +360,7 @@
                     <div id="active-bonus-text" class="text-sm font-black text-white">Одоогоор тоглоом/бэлгийн урамшуулал хожоогүй байна.</div>
                 </div>
             </div>
-            <button onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+            <button type="button" onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
                 Сагс харах
             </button>
         </div>
@@ -389,7 +381,7 @@
                         <div id="game-overlay" class="text-center p-4 z-10">
                             <div class="text-3xl mb-2">🎄🎯</div>
                             <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшуулалтай!</p>
-                            <button onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
+                            <button type="button" onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
                                 ▶ Тоглоом эхлүүлэх
                             </button>
                         </div>
@@ -414,15 +406,15 @@
                     <p class="text-xs text-zinc-400 mb-5">Доорх 3 бэлгийн хайрцгаас нэгийг сонгож дараад доторх урамшууллаа аваарай.</p>
 
                     <div class="grid grid-cols-3 gap-3 my-4" id="gift-boxes">
-                        <button onclick="openGiftBox(0)" id="gift-btn-0" class="gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-red-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition">
+                        <button type="button" onclick="openGiftBox(0)" id="gift-btn-0" class="gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-red-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition">
                             <span class="text-4xl">🎁</span>
                             <span class="text-xs font-black text-amber-200">Бэлэг #1</span>
                         </button>
-                        <button onclick="openGiftBox(1)" id="gift-btn-1" class="gift-float bg-gradient-to-b from-emerald-600/30 to-zinc-900 hover:border-amber-300 border-2 border-emerald-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.25s;">
+                        <button type="button" onclick="openGiftBox(1)" id="gift-btn-1" class="gift-float bg-gradient-to-b from-emerald-600/30 to-zinc-900 hover:border-amber-300 border-2 border-emerald-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.25s;">
                             <span class="text-4xl">🎀</span>
                             <span class="text-xs font-black text-amber-200">Бэлэг #2</span>
                         </button>
-                        <button onclick="openGiftBox(2)" id="gift-btn-2" class="gift-float bg-gradient-to-b from-amber-500/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.5s;">
+                        <button type="button" onclick="openGiftBox(2)" id="gift-btn-2" class="gift-float bg-gradient-to-b from-amber-500/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.5s;">
                             <span class="text-4xl">🛍️</span>
                             <span class="text-xs font-black text-amber-200">Бэлэг #3</span>
                         </button>
@@ -435,7 +427,7 @@
 
                 <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
                     <span>Бэлэгт: <b>+5% нэмэлт хямдрал</b> эсвэл <b>5,000₮ бэлгийн эрх</b></span>
-                    <button onclick="resetGiftBoxes()" class="text-amber-300 hover:underline font-semibold">Дахин сонгох</button>
+                    <button type="button" onclick="resetGiftBoxes()" class="text-amber-300 hover:underline font-semibold">Дахин сонгох</button>
                 </div>
             </div>
         </div>
@@ -464,7 +456,7 @@
                     </span>
                     <span id="q-counter" class="text-zinc-400 font-semibold">Асуулт 1 / 35</span>
                 </div>
-                <button onclick="jumpToRandomQuestion()" class="text-amber-300 hover:underline font-bold">
+                <button type="button" onclick="jumpToRandomQuestion()" class="text-amber-300 hover:underline font-bold">
                     🎲 Санамсаргүй асуулт
                 </button>
             </div>
@@ -476,13 +468,13 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <button onclick="prevQuestion()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
+                <button type="button" onclick="prevQuestion()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
                     ← Өмнөх
                 </button>
                 <div class="text-xs text-zinc-400 text-center">
                     <b>25+</b> зөв хариулбал сагсанд <b>+5% нэмэлт хямдрал</b> хожно!
                 </div>
-                <button onclick="nextQuestion()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
+                <button type="button" onclick="nextQuestion()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
                     Дараагийнх →
                 </button>
             </div>
@@ -494,7 +486,7 @@
 
             <div id="quiz-bonus-status" class="mt-5 bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-200 flex items-center justify-between gap-2">
                 <span id="quiz-bonus-msg">Тест бөглөж 25+ оноо авбал +5% нэмэлт хямдрал идэвхжинэ.</span>
-                <button onclick="toggleCart(true)" class="bg-amber-400 text-zinc-950 font-black px-3 py-1.5 rounded-lg shrink-0">Сагс</button>
+                <button type="button" onclick="toggleCart(true)" class="bg-amber-400 text-zinc-950 font-black px-3 py-1.5 rounded-lg shrink-0">Сагс</button>
             </div>
         </div>
     </section>
@@ -538,7 +530,7 @@
             <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 truncate">
                 <span>🎵</span> Christmas Playlist
             </span>
-            <button onclick="toggleMiniPlayerBody()" id="min-toggle-btn" class="text-[11px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
+            <button type="button" onclick="toggleMiniPlayerBody()" id="min-toggle-btn" class="text-[11px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
                 Жижигрүүлэх
             </button>
         </div>
@@ -569,7 +561,7 @@
                 <h3 class="text-xl font-black flex items-center gap-2">
                     <i class="fas fa-gift text-red-500"></i> Таны сагс
                 </h3>
-                <button onclick="toggleCart()" class="text-zinc-400 hover:text-white text-xl">
+                <button type="button" onclick="toggleCart()" class="text-zinc-400 hover:text-white text-xl">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -644,7 +636,7 @@
                     <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <button onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-red-600/30">
+                <button type="button" onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-red-600/30">
                     🎄 Захиалга баталгаажуулах
                 </button>
                 <div class="flex justify-center gap-4 text-xs text-zinc-400">
@@ -679,7 +671,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2.5">
-                <button onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition">
+                <button type="button" onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition">
                     <i class="fas fa-copy mr-1"></i> Хуулах
                 </button>
                 <a id="modal-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -687,7 +679,7 @@
                     <i class="fab fa-facebook"></i> Facebook нээх
                 </a>
             </div>
-            <button onclick="closeSuccessModal()" class="text-xs text-zinc-400 hover:text-white underline">Хаах</button>
+            <button type="button" onclick="closeSuccessModal()" class="text-xs text-zinc-400 hover:text-white underline">Хаах</button>
         </div>
     </div>
 
@@ -890,10 +882,10 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button onclick="playVideoInStage('${v.id}', true)" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-[11px] py-2 rounded-lg transition">
+                        <button type="button" onclick="playVideoInStage('${v.id}', true)" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-[11px] py-2 rounded-lg transition">
                             ▶ Шууд үзэх
                         </button>
-                        <button onclick="pickVideoAndAddToCart('${v.id}')" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-[11px] py-2 rounded-lg transition">
+                        <button type="button" onclick="pickVideoAndAddToCart('${v.id}')" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-[11px] py-2 rounded-lg transition">
                             ✓ Сонгох
                         </button>
                     </div>
@@ -943,7 +935,7 @@
                             <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
                             <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
                         </div>
-                        <button onclick="addToCart('${s.id}. ${s.name.replace(/'/g, "\\'")}', ${s.price})"
+                        <button type="button" onclick="addToCart('${s.id}. ${s.name.replace(/'/g, "\\'")}', ${s.price})"
                                 class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
                             + Сагслах
                         </button>
@@ -992,6 +984,7 @@
             spawnInterval = setInterval(() => {
                 if (gameTimeLeft <= 0) return;
                 const item = document.createElement('button');
+                item.type = 'button';
                 const icons = ['🎁', '⭐', '🎄'];
                 item.textContent = icons[Math.floor(Math.random() * icons.length)];
                 item.className = 'target-item absolute text-2xl sm:text-3xl cursor-pointer select-none transition transform hover:scale-125 z-10';
@@ -1103,7 +1096,7 @@
             { cat: "Ерөнхий мэдлэг", q: "Хүний биеийн хамгийн том эрхтэн аль нь вэ?", opts: ["Элэг", "Зүрх", "Арьс", "Уушги"], ans: 2 },
             { cat: "Ерөнхий мэдлэг", q: "Япон улсын мөнгөн тэмдэгт юу вэ?", opts: ["Вон", "Юань", "Иен", "Баат"], ans: 2 },
             { cat: "Ерөнхий мэдлэг", q: "Нэг жилд хэдэн сар байдаг вэ?", opts: ["10", "11", "12", "13"], ans: 2 },
-            { cat: "Ерөнхий мэдлэг", q: "Эверестийн оргил ямар уулын системд оршдог вэ?", opts: ["Альп", "Гималай", "Алтайн нуруу", "Алтайн нуруу"], ans: 1 },
+            { cat: "Ерөнхий мэдлэг", q: "Эверестийн оргил ямар уулын системд оршдог вэ?", opts: ["Альп", "Гималай", "Алтайн нуруу", "Кавказ"], ans: 1 },
             { cat: "Ерөнхий мэдлэг", q: "Хөгжмийн үндсэн хэдэн нот байдаг вэ?", opts: ["5", "6", "7", "8"], ans: 2 },
             { cat: "Ерөнхий мэдлэг", q: "Өмнөд туйлд оршдог тив аль нь вэ?", opts: ["Австрали", "Антарктид", "Өмнөд Америк", "Африк"], ans: 1 },
             { cat: "Ерөнхий мэдлэг", q: "Улаан ба цэнхэр өнгийг холиход ямар өнгө үүсдэг вэ?", opts: ["Ногоон", "Нил ягаан / Ягаан", "Улбар шар", "Бор"], ans: 1 },
@@ -1137,7 +1130,7 @@
                     else cls = "bg-zinc-900/50 border-zinc-800 text-zinc-500";
                 }
                 return `
-                    <button onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3.5 text-xs sm:text-sm transition flex items-center gap-2.5 ${cls}">
+                    <button type="button" onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3.5 text-xs sm:text-sm transition flex items-center gap-2.5 ${cls}">
                         <span class="w-6 h-6 rounded-lg bg-zinc-950/80 border border-current/30 flex items-center justify-center font-black text-xs shrink-0">${optionLetters[idx]}</span>
                         <span>${optText}</span>
                     </button>
@@ -1175,7 +1168,7 @@
                         : "bg-red-600/30 border-red-400 text-red-200 font-bold";
                 }
                 if (i === currentQIndex) btnCls += " ring-2 ring-amber-300 text-white";
-                return `<button onclick="goToQuestion(${i})" class="py-1.5 rounded-lg border text-[11px] font-mono transition ${btnCls}">${i + 1}</button>`;
+                return `<button type="button" onclick="goToQuestion(${i})" class="py-1.5 rounded-lg border text-[11px] font-mono transition ${btnCls}">${i + 1}</button>`;
             }).join('');
 
             renderCart();
@@ -1294,9 +1287,9 @@
                             <p class="text-amber-300 text-xs font-semibold mt-0.5">Үндсэн: ${formatPrice(item.price)} • 5% хямдарсан: ${formatPrice(discountedPrice(item.price))}</p>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">-</button>
+                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">-</button>
                             <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">+</button>
+                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">+</button>
                         </div>
                     </div>
                 `).join('');
