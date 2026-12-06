@@ -11,63 +11,87 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at top, #38091d 0%, #09090b 52%, #031a12 100%);
+            background: radial-gradient(circle at top, #430a24 0%, #09090b 50%, #031f16 100%);
             color: #ffffff;
             scroll-behavior: smooth;
             overflow-x: hidden;
         }
         .festive-glow {
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.75), 0 0 38px rgba(239, 68, 68, 0.55), 0 0 54px rgba(16, 185, 129, 0.25);
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.8), 0 0 40px rgba(239, 68, 68, 0.58), 0 0 60px rgba(16, 185, 129, 0.35);
         }
         .festive-card {
-            background: linear-gradient(160deg, rgba(28, 25, 33, 0.92), rgba(15, 16, 22, 0.94));
+            background: linear-gradient(160deg, rgba(32, 24, 42, 0.94), rgba(14, 15, 24, 0.95));
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(250, 204, 21, 0.34);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(250, 204, 21, 0.38);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5);
             transition: all 0.28s ease;
         }
         .festive-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 0 28px rgba(239, 68, 68, 0.32), 0 0 18px rgba(250, 204, 21, 0.32);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.34), 0 0 20px rgba(250, 204, 21, 0.34);
             border-color: #fde047;
         }
         .pro-festive-border {
             position: relative;
-            background: linear-gradient(135deg, rgba(127, 29, 29, 0.56), rgba(18, 18, 24, 0.95), rgba(6, 78, 59, 0.56));
-            border: 1.5px solid rgba(250, 204, 21, 0.65);
-            box-shadow: 0 0 40px rgba(250, 204, 21, 0.18), 0 0 70px rgba(239, 68, 68, 0.14), inset 0 0 28px rgba(250, 204, 21, 0.08);
+            background: linear-gradient(135deg, rgba(136, 19, 55, 0.62), rgba(17, 17, 26, 0.96), rgba(6, 78, 59, 0.62));
+            border: 1.5px solid rgba(250, 204, 21, 0.72);
+            box-shadow: 0 0 45px rgba(250, 204, 21, 0.2), 0 0 75px rgba(239, 68, 68, 0.16), inset 0 0 30px rgba(250, 204, 21, 0.1);
         }
         .pro-festive-border::after {
             content: '';
             position: absolute;
             inset: 6px;
             border-radius: 20px;
-            border: 1px dashed rgba(253, 224, 71, 0.28);
+            border: 1px dashed rgba(253, 224, 71, 0.35);
             pointer-events: none;
         }
         .schedule-square-box {
-            background: linear-gradient(145deg, rgba(69, 10, 10, 0.72), rgba(15, 23, 42, 0.92), rgba(6, 78, 59, 0.72));
-            border: 2px solid rgba(250, 204, 21, 0.7);
-            box-shadow: 0 0 24px rgba(250, 204, 21, 0.2), inset 0 0 18px rgba(250, 204, 21, 0.08);
+            background: linear-gradient(145deg, rgba(88, 12, 34, 0.78), rgba(15, 23, 42, 0.94), rgba(6, 78, 59, 0.78));
+            border: 2px solid rgba(250, 204, 21, 0.78);
+            box-shadow: 0 0 26px rgba(250, 204, 21, 0.24), inset 0 0 20px rgba(250, 204, 21, 0.1);
             position: relative;
         }
         .schedule-square-box::before {
             content: '';
             position: absolute;
             inset: 5px;
-            border: 1px dashed rgba(253, 224, 71, 0.45);
+            border: 1px dashed rgba(253, 224, 71, 0.5);
             pointer-events: none;
         }
         .menu-pill {
-            background: rgba(9, 9, 13, 0.82);
-            border: 1px solid rgba(250, 204, 21, 0.38);
+            background: rgba(11, 11, 18, 0.85);
+            border: 1px solid rgba(250, 204, 21, 0.42);
             transition: all 0.22s ease;
         }
         .menu-pill:hover {
             border-color: #fde047;
-            background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(16, 185, 129, 0.22));
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(16, 185, 129, 0.25));
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.22);
+            box-shadow: 0 8px 22px rgba(250, 204, 21, 0.25);
+        }
+        /* Messenger Style Chat Shell inspired by IMG_2502 */
+        .msgr-shell {
+            background: linear-gradient(180deg, #1b1730 0%, #141224 55%, #19162b 100%);
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        }
+        .msgr-topbar {
+            background: rgba(24, 20, 44, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .msgr-bubble-in {
+            background: #2b2744;
+            color: #f4f4f6;
+            border-radius: 18px 18px 18px 5px;
+        }
+        .msgr-bubble-out {
+            background: linear-gradient(135deg, #0084ff, #7c3aed);
+            color: #ffffff;
+            border-radius: 18px 18px 5px 18px;
+        }
+        .msgr-inputbar {
+            background: #231f3b;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
         #snow-canvas {
             position: fixed;
@@ -206,7 +230,7 @@
     <header class="pt-32 pb-8 px-4 max-w-6xl mx-auto">
         <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ТӨЛБӨРИЙН ТӨЛӨВ • ФОТО ШУУД СОНГОЛТ • ЧАТ ❄️🔔✨</span>
+                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • MESSENGER ЧАТ • ТӨЛБӨРИЙН БАРИМТ • БИЧЛЭГ ТОГЛУУЛАГЧ ❄️🔔✨</span>
                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
@@ -222,7 +246,7 @@
                 Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Төлбөр шилжүүлсэн болон шилжүүлээгүй хүмүүсийг ялгаж харах, фото цомгоос бичлэг сонгох, царайтай/царайгүй ярих, зураг/бичлэг явуулах, групп нээх бүгд бэлэн.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Хувийн болон групп чат Messenger загвараар ажиллана, төлбөр шилжүүлсэн баримтын зургийг явуулна, бичлэгийг яг зөвөөр нь шууд харж тоглуулна.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
@@ -272,7 +296,7 @@
             <div id="user-orders-list" class="space-y-3.5"></div>
 
             <div class="pt-4 border-t border-zinc-800">
-                <h3 class="text-base font-black text-amber-300 mb-3">👥 Нэвтэрсэн хаягууд & Зургийн цомогтой танилцах</h3>
+                <h3 class="text-base font-black text-amber-300 mb-3">👥 Нэвтэрсэн хаягууд & Хувийн Messenger чат</h3>
                 <div id="user-directory-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
             </div>
         </div>
@@ -286,7 +310,7 @@
                     <span class="text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-3 py-1 rounded-full">
                         🛡️ АДМИН САМБАР • НЭВТЭРСЭН
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Захиалга, Төлбөр, Групп & Хувийн Чат</h2>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Захиалга, Баримт, Групп & Messenger Чат</h2>
                     <p class="text-xs text-zinc-400 mt-1">Админ хаяг: <span class="text-amber-300 font-mono">piziguugiipiziguugii@gmail.com</span></p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -318,10 +342,10 @@
                 </div>
             </div>
 
-            <!-- Admin Create Group Box -->
+            <!-- Admin Create Group Box + Messenger Group Chat -->
             <div class="bg-zinc-950/90 border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base font-black text-amber-300">👥 Админ самбараар групп нээх</h3>
+                    <h3 class="text-base font-black text-amber-300">👥 Админ самбараар групп нээх & Группийн Messenger чат</h3>
                     <span id="admin-groups-count" class="text-xs text-zinc-400">0 групп</span>
                 </div>
                 <form onsubmit="createAdminGroup(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -336,9 +360,10 @@
                     </button>
                 </form>
                 <div id="admin-groups-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <div id="admin-active-group-chat" class="hidden"></div>
             </div>
 
-            <!-- Logged-in Users Directory for Admin to Visit, View Photo Album & DM -->
+            <!-- Logged-in Users Directory for Admin to Visit, View Photo Album & Messenger DM -->
             <div class="bg-zinc-950/85 border border-purple-400/30 rounded-2xl p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h3 class="text-base font-black text-purple-200">👤 Нэвтэрсэн хүмүүсийн хаяг & Зургийн цомогтой танилцах</h3>
@@ -704,7 +729,7 @@
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     🎄✨ PIZI guugii edit PRO ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Төлбөр хяналт & Чат • 15 эдит</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Messenger чат & Баримт • 15 эдит</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -812,13 +837,13 @@
         </div>
     </div>
 
-    <!-- User Account, Photo Album, Call (Face / Voice) & Direct Private Chat Modal -->
+    <!-- User Account, Photo Album, Messenger DM, Face/Voice Call & Media Modal -->
     <div id="user-profile-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-purple-400/50 rounded-3xl max-w-2xl w-full p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+        <div class="bg-zinc-900 border border-purple-400/50 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                 <div>
                     <span class="text-[11px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-2.5 py-0.5 rounded-full">
-                        ХЭРЭГЛЭГЧИЙН ХАЯГ • ЯРИХ • ЗУРАГ & БИЧЛЭГ ЧАТ
+                        ХЭРЭГЛЭГЧИЙН ХАЯГ • MESSENGER ЧАТ • ЯРИА
                     </span>
                     <h3 id="profile-modal-name" class="text-xl font-black mt-1">Хэрэглэгч</h3>
                 </div>
@@ -852,28 +877,39 @@
             </div>
 
             <div class="space-y-2">
-                <h4 class="text-xs font-black text-amber-300 uppercase">🎬 Захиалга ба явуулсан бичлэгүүд</h4>
+                <h4 class="text-xs font-black text-amber-300 uppercase">🎬 Захиалга, баримт & явуулсан бичлэгүүд</h4>
                 <div id="profile-modal-orders" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <div class="bg-zinc-950/95 border border-emerald-400/35 rounded-2xl p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h4 class="text-xs font-black text-emerald-300 uppercase">
-                        💬 Апп доторх хувийн чат (<span id="dm-partner-name" class="text-white"></span>)
-                    </h4>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="toggleCallSession(true)"
-                                class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                            📹 Царай харж ярих
+            <!-- Messenger Style Private Chat (IMG_2502 inspired) -->
+            <div class="msgr-shell rounded-3xl overflow-hidden">
+                <div class="msgr-topbar px-4 py-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="relative shrink-0">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500 to-purple-600 flex items-center justify-center font-black text-sm">
+                                💬
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-900 absolute bottom-0 right-0"></span>
+                        </div>
+                        <div class="min-w-0">
+                            <div id="dm-partner-name" class="text-xs sm:text-sm font-black text-white truncate">Харилцагч</div>
+                            <div class="text-[11px] text-emerald-400 font-semibold">Active now • Царайтай/царайгүй яриа</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="toggleCallSession(false)" title="Царайгүй дуут яриа"
+                                class="w-8 h-8 rounded-full bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 flex items-center justify-center text-xs transition">
+                            <i class="fas fa-phone"></i>
                         </button>
-                        <button type="button" onclick="toggleCallSession(false)"
-                                class="bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                            🎙️ Царайгүй ярих
+                        <button type="button" onclick="toggleCallSession(true)" title="Царай харж видео яриа"
+                                class="w-8 h-8 rounded-full bg-sky-500/30 hover:bg-sky-500/50 text-sky-200 flex items-center justify-center text-xs transition">
+                            <i class="fas fa-video"></i>
                         </button>
                     </div>
                 </div>
 
-                <div id="dm-call-box" class="hidden bg-zinc-900 border border-amber-400/40 rounded-xl p-3 space-y-2">
+                <!-- Active Call / Face vs No-Face Box -->
+                <div id="dm-call-box" class="hidden bg-zinc-950/90 border-b border-purple-500/30 p-3 space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <span id="dm-call-mode-label" class="font-black text-amber-300">Яриа холбогдсон</span>
                         <button type="button" onclick="stopCallSession()" class="bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
@@ -881,32 +917,43 @@
                         </button>
                     </div>
                     <video id="dm-local-video" autoplay playsinline muted class="hidden w-full max-h-44 rounded-lg bg-black border border-zinc-700"></video>
-                    <div id="dm-audio-only-banner" class="hidden bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-center text-xs text-emerald-300 font-semibold">
+                    <div id="dm-audio-only-banner" class="hidden bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-center text-xs text-emerald-300 font-semibold">
                         🎙️ Царайгүй дуут яриа идэвхтэй — камер унтраалттай, микрофоноор ярьж болно.
                     </div>
                 </div>
 
-                <div id="dm-messages-list" class="max-h-56 overflow-y-auto space-y-2.5 bg-zinc-900/80 border border-zinc-800 rounded-xl p-3 text-xs"></div>
+                <!-- Messenger Message Thread -->
+                <div id="dm-messages-list" class="max-h-64 overflow-y-auto p-3.5 space-y-3 text-xs"></div>
 
-                <form onsubmit="sendPrivateMessage(event)" class="space-y-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" id="dm-message-input" placeholder="Зурвас бичих эсвэл ярьж оруулах..."
-                               class="flex-1 min-w-[180px] bg-zinc-900 border border-zinc-700 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
-                        <button type="button" onclick="toggleVoiceDictation()" id="dm-voice-btn"
-                                title="Ярьж бичих"
-                                class="bg-purple-600/30 hover:bg-purple-600/45 text-purple-200 border border-purple-400/40 font-bold text-xs px-3 py-2 rounded-xl transition shrink-0">
-                            <i class="fas fa-microphone"></i> Ярих
+                <!-- Messenger Bottom Bar (+, Camera, Photo, Mic, Aa, Emoji) -->
+                <form onsubmit="sendPrivateMessage(event)" class="msgr-inputbar p-2.5 space-y-2">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="sendQuickEmoji('😜')" title="Эможи явуулах"
+                                class="w-8 h-8 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center text-base shrink-0 transition">
+                            😜
                         </button>
-                        <label for="dm-media-input"
-                               class="cursor-pointer bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 font-bold text-xs px-3 py-2 rounded-xl transition shrink-0">
-                            <i class="fas fa-photo-film"></i> Фото/Бичлэг
-                        </label>
-                        <input type="file" id="dm-media-input" accept="image/*,video/*" capture="environment" onchange="handleChatMediaSelect(event)" class="hidden">
-                        <button type="submit" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm px-4 py-2 rounded-xl transition shrink-0">
-                            Илгээх
+                        <button type="button" onclick="triggerChatPicker('image/*')" title="Фото руу шууд орох"
+                                class="w-8 h-8 rounded-full hover:bg-white/10 text-sky-300 flex items-center justify-center text-sm shrink-0 transition">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button type="button" onclick="triggerChatPicker('video/*')" title="Бичлэг явуулах"
+                                class="w-8 h-8 rounded-full hover:bg-white/10 text-emerald-300 flex items-center justify-center text-sm shrink-0 transition">
+                            <i class="fas fa-film"></i>
+                        </button>
+                        <button type="button" onclick="toggleVoiceDictation()" id="dm-voice-btn" title="Ярьж бичих"
+                                class="w-8 h-8 rounded-full hover:bg-white/10 text-purple-300 flex items-center justify-center text-sm shrink-0 transition">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input type="file" id="dm-media-input" accept="image/*,video/*" onchange="handleChatMediaSelect(event)" class="hidden">
+
+                        <input type="text" id="dm-message-input" placeholder="Aa"
+                               class="flex-1 min-w-[110px] bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-400 focus:outline-none">
+
+                        <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 hover:opacity-95 text-white font-black text-xs px-3.5 py-2 rounded-full transition shrink-0">
+                            <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
-                    <div id="dm-attached-preview-bar" class="hidden items-center justify-between bg-zinc-900 border border-amber-400/30 rounded-xl px-3 py-2 text-xs">
+                    <div id="dm-attached-preview-bar" class="hidden items-center justify-between bg-zinc-900 border border-amber-400/30 rounded-xl px-3 py-1.5 text-xs">
                         <span id="dm-attached-name" class="text-amber-200 font-semibold truncate"></span>
                         <button type="button" onclick="clearChatAttachment()" class="text-red-300 hover:underline text-[11px] ml-2 shrink-0">Болих</button>
                     </div>
@@ -921,7 +968,7 @@
         </div>
     </div>
 
-    <!-- Cart Drawer Modal (Direct Photo / Gallery Picker Instead of Link) -->
+    <!-- Cart Drawer Modal (Direct Photo Picker for Video + Payment Receipt Photo Menu) -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden justify-end">
         <div class="bg-zinc-900 w-full max-w-md h-full flex flex-col border-l border-amber-400/25 p-6 overflow-y-auto">
             <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-4">
@@ -995,26 +1042,46 @@
                 </div>
 
                 <div class="space-y-2.5 bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
-                    <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл & Фото руу шууд орж бичлэг сонгох</p>
+                    <p class="text-xs font-bold text-zinc-400 uppercase">Захиалагчийн мэдээлэл, бичлэг & баримт</p>
                     <input type="text" id="cust-name" placeholder="Таны нэр эсвэл FB хаяг" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
                     <input type="tel" id="cust-phone" placeholder="Холбоо барих утас" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
 
+                    <!-- Direct Photo Gallery Video Picker -->
                     <div class="bg-zinc-900 border border-dashed border-amber-400/50 rounded-xl p-3 space-y-2">
                         <button type="button" onclick="openPhotoGalleryDirect()"
                                 class="w-full flex items-center justify-between cursor-pointer gap-2 text-left">
                             <span class="text-xs font-bold text-amber-200 flex items-center gap-2">
-                                <i class="fas fa-photo-film text-amber-300 text-base"></i>
+                                <i class="fas fa-film text-amber-300 text-base"></i>
                                 <span>Фото руу шууд орж бичлэг сонгох</span>
                             </span>
                             <span class="text-[11px] bg-amber-400 text-zinc-950 font-black px-2.5 py-1 rounded-lg shrink-0">
                                 Фото нээх
                             </span>
                         </button>
-                        <input type="file" id="cust-media-file" accept="video/*,image/*" capture="environment" multiple onchange="handleMediaFileChange(event)" class="hidden">
+                        <input type="file" id="cust-media-file" accept="video/*,image/*" multiple onchange="handleMediaFileChange(event)" class="hidden">
                         <div id="selected-media-info" class="text-[11px] text-zinc-400">
                             Одоогоор бичлэг сонгоогүй байна (Фото цомгоос видео эсвэл зураг сонгоно уу).
                         </div>
-                        <video id="cart-video-preview" controls class="hidden w-full max-h-40 rounded-lg bg-black border border-zinc-700"></video>
+                        <video id="cart-video-preview" controls playsinline preload="metadata" class="hidden w-full max-h-44 rounded-lg bg-black border border-zinc-700"></video>
+                    </div>
+
+                    <!-- Payment Receipt Photo Menu -->
+                    <div class="bg-zinc-900 border border-dashed border-emerald-400/50 rounded-xl p-3 space-y-2">
+                        <button type="button" onclick="openReceiptPhotoPicker()"
+                                class="w-full flex items-center justify-between cursor-pointer gap-2 text-left">
+                            <span class="text-xs font-bold text-emerald-200 flex items-center gap-2">
+                                <i class="fas fa-receipt text-emerald-300 text-base"></i>
+                                <span>Төлбөр шилжүүлсэн баримтын зураг явуулах</span>
+                            </span>
+                            <span class="text-[11px] bg-emerald-400 text-zinc-950 font-black px-2.5 py-1 rounded-lg shrink-0">
+                                Баримт сонгох
+                            </span>
+                        </button>
+                        <input type="file" id="cust-receipt-file" accept="image/*" onchange="handleReceiptFileChange(event)" class="hidden">
+                        <div id="selected-receipt-info" class="text-[11px] text-zinc-400">
+                            Төлбөр шилжүүлсэн баримтын зураг хавсаргаагүй байна.
+                        </div>
+                        <img id="cart-receipt-preview" alt="Төлбөрийн баримт" class="hidden w-full max-h-44 object-contain rounded-lg bg-black border border-zinc-700">
                     </div>
 
                     <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
@@ -1042,7 +1109,7 @@
             </div>
             <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
             <p class="text-sm text-zinc-400">
-                Захиалга болон бичлэг таны түүх ба <b class="text-purple-300">Админ самбар</b>-т бүртгэгдлээ.
+                Захиалга, бичлэг болон төлбөрийн баримт таны түүх ба <b class="text-purple-300">Админ самбар</b>-т бүртгэгдлээ.
             </p>
             <textarea id="order-summary-text" readonly rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
 
@@ -1089,6 +1156,10 @@
             const input = document.getElementById('cust-media-file');
             if (input) input.click();
         }
+        function openReceiptPhotoPicker() {
+            const input = document.getElementById('cust-receipt-file');
+            if (input) input.click();
+        }
 
         function copyKhanAccount() {
             const info = `Данс: ${KHAN_ACCOUNT}\nХүлээн авагч: ${KHAN_RECEIVER}\nУтга: ${KHAN_PURPOSE}`;
@@ -1115,7 +1186,7 @@
             w = canvas.width = window.innerWidth;
             h = canvas.height = window.innerHeight;
         });
-        const snowflakes = Array.from({ length: 75 }, () => ({
+        const snowflakes = Array.from({ length: 85 }, () => ({
             x: Math.random() * w,
             y: Math.random() * h,
             r: Math.random() * 3 + 1,
@@ -1124,7 +1195,7 @@
         }));
         function drawSnow() {
             ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
             ctx.beginPath();
             for (const f of snowflakes) {
                 ctx.moveTo(f.x, f.y);
@@ -1148,35 +1219,41 @@
         let currentUser = null;
         let pendingItemSelection = null;
         let authActionMode = 'login';
-        let adminStatusFilter = 'all'; // 'all' | 'paid' | 'unpaid'
+        let adminStatusFilter = 'all';
 
         let selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
         let selectedVideoPreviewUrl = "";
         let selectedAlbumPhotos = [];
+        let selectedReceiptSummary = "Баримтын зураг хавсаргаагүй";
+        let selectedReceiptUrl = "";
+
         let activeChatUserEmail = null;
+        let activeGroupChatId = null;
 
         let chatAttachment = null;
         let activeCallStream = null;
         let speechRecognitionInstance = null;
-
-        const DEMO_SAMPLE_VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
 
         let adminGroups = [
             {
                 id: "GRP-1",
                 name: "2,4-р өдөр • 20:00 PM Эдит Сургалт",
                 desc: "Мягмар, Пүрэв гаригийн 20:00 PM цагийн суралцагчдын групп",
-                members: ["Сарнай", "Бат-Эрдэнэ", "Тэмүүлэн"]
+                members: ["Сарнай", "Бат-Эрдэнэ", "Тэмүүлэн"],
+                messages: [
+                    { sender: "Мишээл", text: "😜 14 😜", time: "8:12 PM", incoming: true, reaction: "😜" },
+                    { sender: "Админ (PIZI guugii)", text: "2, 4 дэх өдрийн 20:00 PM хичээлийн даалгавар болон бичлэгээ энд явуулаарай ✨", time: "8:15 PM", incoming: false }
+                ]
             }
         ];
 
         let privateChats = {
             "baterdene@gmail.com": [
-                { sender: "Бат-Эрдэнэ", text: "Сайн байна уу, шинэ жилийн бичлэгээ фото цомгоос сонгоод явууллаа.", time: "18:12" },
-                { sender: "Админ (PIZI guugii)", text: "Сайн байна уу Бат-Эрдэнэ! Бичлэгийг нь хүлээж авлаа, эдитэлж эхэллээ.", time: "18:15" }
+                { sender: "Бат-Эрдэнэ", text: "Сайн байна уу, шинэ жилийн бичлэгээ фото цомгоос сонгоод явууллаа.", time: "18:12", incoming: true },
+                { sender: "Админ (PIZI guugii)", text: "Сайн байна уу Бат-Эрдэнэ! Бичлэгийг нь хүлээж авлаа, эдитэлж эхэллээ.", time: "18:15", incoming: false }
             ],
             "sarnai@gmail.com": [
-                { sender: "Сарнай", text: "2, 4 дэх өдрийн 20:00 PM сургалтын холбоос хэзээ орох вэ?", time: "19:08" }
+                { sender: "Сарнай", text: "2, 4 дэх өдрийн 20:00 PM сургалтын холбоос хэзээ орох вэ?", time: "19:08", incoming: true }
             ]
         };
 
@@ -1213,7 +1290,9 @@
                 userEmail: "baterdene@gmail.com",
                 phone: "99112233",
                 mediaFiles: "new_year_clip.mp4 (24.5 MB)",
-                videoUrl: DEMO_SAMPLE_VIDEO,
+                videoUrl: "",
+                receiptSummary: "khanbank_receipt_101.jpg (420.0 KB)",
+                receiptUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop",
                 items: "2. Шинэ жилийн баярын Pro эдит x1",
                 total: 93100,
                 note: "Шинэ жилийн гэрэл, дуу гоё тааруулж өгөөрэй",
@@ -1226,7 +1305,9 @@
                 userEmail: "sarnai@gmail.com",
                 phone: "88004455",
                 mediaFiles: "keyframe_practice.mp4 (18.2 MB)",
-                videoUrl: DEMO_SAMPLE_VIDEO,
+                videoUrl: "",
+                receiptSummary: "Баримтын зураг хавсаргаагүй",
+                receiptUrl: "",
                 items: "Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM) x1",
                 total: 228000,
                 note: "2, 4 дэх өдрийн 20:00 PM цагийн сургалтад орно",
@@ -1246,26 +1327,56 @@
                 selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
                 infoEl.textContent = "Одоогоор бичлэг сонгоогүй байна (Фото цомгоос видео эсвэл зураг сонгоно уу).";
                 previewVideo.classList.add('hidden');
-                previewVideo.src = "";
+                previewVideo.removeAttribute('src');
+                previewVideo.load();
                 return;
             }
 
             selectedMediaFilesSummary = files.map(f => `${f.name} (${formatFileSize(f.size)})`).join(', ');
             infoEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Сонгогдсон (${files.length}):</span> <span class="text-white">${selectedMediaFilesSummary}</span>`;
 
-            const firstVideo = files.find(f => f.type && f.type.startsWith('video/'));
+            const firstVideo = files.find(f => (f.type && f.type.startsWith('video/')) || /\.(mp4|mov|webm|mkv|m4v|3gp|avi)$/i.test(f.name));
             if (firstVideo) {
                 selectedVideoPreviewUrl = URL.createObjectURL(firstVideo);
                 previewVideo.src = selectedVideoPreviewUrl;
                 previewVideo.classList.remove('hidden');
+                previewVideo.load();
             } else {
                 previewVideo.classList.add('hidden');
+                previewVideo.removeAttribute('src');
+                previewVideo.load();
             }
 
-            const imageFiles = files.filter(f => f.type && f.type.startsWith('image/'));
+            const imageFiles = files.filter(f => (f.type && f.type.startsWith('image/')) || /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
             for (const imgFile of imageFiles) {
                 selectedAlbumPhotos.push(URL.createObjectURL(imgFile));
             }
+        }
+
+        function handleReceiptFileChange(event) {
+            const file = (event.target.files && event.target.files[0]) || null;
+            const infoEl = document.getElementById('selected-receipt-info');
+            const imgEl = document.getElementById('cart-receipt-preview');
+            if (!file) {
+                selectedReceiptSummary = "Баримтын зураг хавсаргаагүй";
+                selectedReceiptUrl = "";
+                infoEl.textContent = "Төлбөр шилжүүлсэн баримтын зураг хавсаргаагүй байна.";
+                imgEl.classList.add('hidden');
+                imgEl.removeAttribute('src');
+                return;
+            }
+            selectedReceiptSummary = `${file.name} (${formatFileSize(file.size)})`;
+            selectedReceiptUrl = URL.createObjectURL(file);
+            infoEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Баримт сонгогдсон:</span> <span class="text-white">${selectedReceiptSummary}</span>`;
+            imgEl.src = selectedReceiptUrl;
+            imgEl.classList.remove('hidden');
+        }
+
+        function triggerChatPicker(acceptMime) {
+            const input = document.getElementById('dm-media-input');
+            if (!input) return;
+            input.setAttribute('accept', acceptMime);
+            input.click();
         }
 
         function handleChatMediaSelect(event) {
@@ -1276,7 +1387,8 @@
                 clearChatAttachment();
                 return;
             }
-            const kind = file.type && file.type.startsWith('video/') ? 'video' : 'image';
+            const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|mov|webm|mkv|m4v|3gp|avi)$/i.test(file.name);
+            const kind = isVideo ? 'video' : 'image';
             chatAttachment = {
                 kind,
                 url: URL.createObjectURL(file),
@@ -1290,7 +1402,10 @@
         function clearChatAttachment() {
             chatAttachment = null;
             const input = document.getElementById('dm-media-input');
-            if (input) input.value = "";
+            if (input) {
+                input.value = "";
+                input.setAttribute('accept', 'image/*,video/*');
+            }
             const bar = document.getElementById('dm-attached-preview-bar');
             if (bar) {
                 bar.classList.add('hidden');
@@ -1309,20 +1424,20 @@
             if (speechRecognitionInstance) {
                 speechRecognitionInstance.stop();
                 speechRecognitionInstance = null;
-                btn.innerHTML = '<i class="fas fa-microphone"></i> Ярих';
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
                 return;
             }
             const rec = new SpeechRecognition();
             rec.lang = 'mn-MN';
             rec.interimResults = false;
-            btn.innerHTML = '<i class="fas fa-stop text-red-400"></i> Сонсож байна...';
+            btn.innerHTML = '<i class="fas fa-stop text-red-400"></i>';
             rec.onresult = (ev) => {
                 const spoken = ev.results[0][0].transcript;
                 input.value = input.value ? `${input.value} ${spoken}` : spoken;
             };
             rec.onend = () => {
                 speechRecognitionInstance = null;
-                btn.innerHTML = '<i class="fas fa-microphone"></i> Ярих';
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
             };
             speechRecognitionInstance = rec;
             rec.start();
@@ -1376,6 +1491,7 @@
             }
         }
 
+        /* Group Creation + Messenger Group Chat */
         function createAdminGroup(e) {
             e.preventDefault();
             const nameEl = document.getElementById('new-group-name');
@@ -1389,22 +1505,97 @@
                 ? membersEl.value.split(',').map(m => m.trim()).filter(Boolean)
                 : ["Админ"];
 
-            adminGroups.unshift({
+            const newGrp = {
                 id: `GRP-${adminGroups.length + 1}`,
                 name,
                 desc,
-                members
-            });
+                members,
+                messages: [
+                    { sender: "Админ (PIZI guugii)", text: `"${name}" групп нээгдлээ!`, time: "Одоо", incoming: false }
+                ]
+            };
+            adminGroups.unshift(newGrp);
+            activeGroupChatId = newGrp.id;
 
             nameEl.value = "";
             descEl.value = "";
             membersEl.value = "";
             renderAdminGroups();
+            renderActiveGroupChat();
         }
 
         function deleteAdminGroup(groupId) {
             adminGroups = adminGroups.filter(g => g.id !== groupId);
+            if (activeGroupChatId === groupId) {
+                activeGroupChatId = adminGroups.length > 0 ? adminGroups[0].id : null;
+            }
             renderAdminGroups();
+            renderActiveGroupChat();
+        }
+
+        function openGroupChat(groupId) {
+            activeGroupChatId = groupId;
+            renderActiveGroupChat();
+        }
+
+        function sendGroupChatMessage(e) {
+            e.preventDefault();
+            if (!activeGroupChatId) return;
+            const grp = adminGroups.find(g => g.id === activeGroupChatId);
+            if (!grp) return;
+            const input = document.getElementById('grp-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const senderLabel = currentUser
+                ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name)
+                : "Админ";
+            const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
+            grp.messages.push({ sender: senderLabel, text, time: nowStr, incoming: false });
+            input.value = "";
+            renderActiveGroupChat();
+        }
+
+        function renderActiveGroupChat() {
+            const box = document.getElementById('admin-active-group-chat');
+            if (!box) return;
+            const grp = adminGroups.find(g => g.id === activeGroupChatId);
+            if (!grp) {
+                box.classList.add('hidden');
+                box.innerHTML = "";
+                return;
+            }
+            box.classList.remove('hidden');
+            const msgsHtml = (grp.messages || []).map(m => `
+                <div class="flex flex-col ${m.incoming ? 'items-start' : 'items-end'}">
+                    <span class="text-[10px] text-zinc-400 mb-0.5 px-1">${m.sender} • ${m.time}</span>
+                    <div class="${m.incoming ? 'msgr-bubble-in' : 'msgr-bubble-out'} px-3.5 py-2 max-w-[82%] text-xs">
+                        ${m.text}
+                    </div>
+                </div>
+            `).join('');
+
+            box.innerHTML = `
+                <div class="msgr-shell rounded-2xl overflow-hidden mt-3">
+                    <div class="msgr-topbar px-4 py-2.5 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs sm:text-sm font-black text-white">${grp.name}</div>
+                            <div class="text-[10px] text-emerald-400">${grp.members.length} members • Active now</div>
+                        </div>
+                        <button type="button" onclick="activeGroupChatId = null; renderActiveGroupChat();" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-white/5">
+                            Хаах
+                        </button>
+                    </div>
+                    <div class="max-h-48 overflow-y-auto p-3 space-y-2.5">${msgsHtml}</div>
+                    <form onsubmit="sendGroupChatMessage(event)" class="msgr-inputbar p-2.5 flex items-center gap-2">
+                        <input type="text" id="grp-chat-input" placeholder="Aa • Групп рүү бичих..."
+                               class="flex-1 bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none">
+                        <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full">
+                            Илгээх
+                        </button>
+                    </form>
+                </div>
+            `;
         }
 
         function renderAdminGroups() {
@@ -1415,6 +1606,7 @@
 
             if (adminGroups.length === 0) {
                 listEl.innerHTML = '<div class="text-xs text-zinc-500">Одоогоор нээсэн групп алга байна.</div>';
+                renderActiveGroupChat();
                 return;
             }
 
@@ -1428,8 +1620,12 @@
                         <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
                         <div class="text-[11px] text-amber-200 mt-2">Гишүүд: ${g.members.join(', ')}</div>
                     </div>
+                    <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
+                        💬 Группийн чат нээх
+                    </button>
                 </div>
             `).join('');
+            renderActiveGroupChat();
         }
 
         function registerOrUpdateKnownUser(userObj, phone = "") {
@@ -1456,7 +1652,7 @@
             }
             if (!privateChats[userObj.email]) {
                 privateChats[userObj.email] = [
-                    { sender: "Систем", text: `${userObj.name} хаягтай хувийн чат нээгдлээ.`, time: "Одоо" }
+                    { sender: "Систем", text: `${userObj.name} хаягтай хувийн Messenger чат нээгдлээ.`, time: "Одоо", incoming: true }
                 ];
             }
         }
@@ -1514,7 +1710,9 @@
                         </div>
                         <div class="text-emerald-300">${o.items}</div>
                         <div class="text-zinc-400">Явуулсан бичлэг: <span class="text-amber-200 font-semibold">${o.mediaFiles || 'Сонгоогүй'}</span></div>
-                        ${o.videoUrl ? `<video src="${o.videoUrl}" controls class="w-full max-h-48 rounded-lg bg-black border border-zinc-800"></video>` : ''}
+                        ${o.videoUrl ? `<video src="${o.videoUrl}" controls playsinline preload="metadata" class="w-full max-h-48 rounded-lg bg-black border border-zinc-800"></video>` : ''}
+                        <div class="text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200 font-semibold">${o.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                        ${o.receiptUrl ? `<img src="${o.receiptUrl}" alt="Баримт" class="max-h-44 rounded-lg border border-zinc-800">` : ''}
                     </div>
                 `).join('');
             }
@@ -1531,21 +1729,27 @@
             if (!listEl || !activeChatUserEmail) return;
             const msgs = privateChats[activeChatUserEmail] || [];
             if (msgs.length === 0) {
-                listEl.innerHTML = '<div class="text-zinc-500 text-center py-4">Чат эхлүүлэхээр зурвас бичнэ үү.</div>';
+                listEl.innerHTML = '<div class="text-zinc-500 text-center py-4">Aa • Чат эхлүүлэхээр зурвас бичнэ үү.</div>';
                 return;
             }
             listEl.innerHTML = msgs.map(m => `
-                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 space-y-1.5">
-                    <div class="flex justify-between items-center text-[10px] text-zinc-400">
-                        <span class="font-bold text-amber-300">${m.sender}</span>
-                        <span>${m.time}</span>
+                <div class="flex flex-col ${m.incoming ? 'items-start' : 'items-end'} space-y-1">
+                    <span class="text-[10px] text-zinc-400 px-1">${m.sender} • ${m.time}</span>
+                    <div class="${m.incoming ? 'msgr-bubble-in' : 'msgr-bubble-out'} px-3.5 py-2.5 max-w-[85%] space-y-1.5">
+                        ${m.text ? `<div>${m.text}</div>` : ''}
+                        ${m.mediaKind === 'image' && m.mediaUrl ? `<img src="${m.mediaUrl}" alt="${m.mediaName || 'Зураг'}" class="max-h-48 rounded-xl border border-white/15">` : ''}
+                        ${m.mediaKind === 'video' && m.mediaUrl ? `<video src="${m.mediaUrl}" controls playsinline preload="metadata" class="w-full max-h-52 rounded-xl bg-black border border-white/15"></video>` : ''}
                     </div>
-                    ${m.text ? `<div class="text-zinc-100">${m.text}</div>` : ''}
-                    ${m.mediaKind === 'image' && m.mediaUrl ? `<img src="${m.mediaUrl}" alt="${m.mediaName || 'Зураг'}" class="max-h-44 rounded-lg border border-zinc-700">` : ''}
-                    ${m.mediaKind === 'video' && m.mediaUrl ? `<video src="${m.mediaUrl}" controls class="w-full max-h-48 rounded-lg bg-black border border-zinc-700"></video>` : ''}
                 </div>
             `).join('');
             listEl.scrollTop = listEl.scrollHeight;
+        }
+
+        function sendQuickEmoji(emoji) {
+            const input = document.getElementById('dm-message-input');
+            if (!input) return;
+            input.value = input.value ? `${input.value} ${emoji}` : emoji;
+            input.focus();
         }
 
         function sendPrivateMessage(e) {
@@ -1569,7 +1773,8 @@
                 mediaKind: chatAttachment ? chatAttachment.kind : null,
                 mediaUrl: chatAttachment ? chatAttachment.url : null,
                 mediaName: chatAttachment ? chatAttachment.name : null,
-                time: nowStr
+                time: nowStr,
+                incoming: false
             });
 
             input.value = "";
@@ -1601,7 +1806,7 @@
                         </div>
                         <button type="button" onclick="openUserProfileModal('${safeEmail}')"
                                 class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs font-black py-2 rounded-xl transition">
-                            Хаяг, Цомог & Хувийн Чат →
+                            Хаяг, Цомог & Messenger Чат →
                         </button>
                     </div>
                 `;
@@ -1678,7 +1883,9 @@
                     </div>
                     <div class="text-xs sm:text-sm font-bold text-white">${ord.items}</div>
                     <div class="text-xs text-zinc-400">Фото/Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
-                    ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls class="w-full max-w-md max-h-48 rounded-xl bg-black border border-zinc-800"></video>` : ''}
+                    ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-md max-h-48 rounded-xl bg-black border border-zinc-800"></video>` : ''}
+                    <div class="text-xs text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                    ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримт" class="max-h-44 rounded-xl border border-zinc-800">` : ''}
                     <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span></div>
                 </div>
             `).join('');
@@ -1816,7 +2023,9 @@
                 userEmail: "guest@user.mn",
                 phone: "94429589",
                 mediaFiles: "gallery_video_01.mp4 (31.0 MB)",
-                videoUrl: DEMO_SAMPLE_VIDEO,
+                videoUrl: "",
+                receiptSummary: "receipt_sample.jpg (310.0 KB)",
+                receiptUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop",
                 items: "1. TikTok / Reels Pro хурдан эдит x1",
                 total: 80750,
                 note: "Шинэ жилийн про эффект",
@@ -1865,7 +2074,7 @@
                 if (adminStatusFilter === 'paid' && !ord.paid) return false;
                 if (adminStatusFilter === 'unpaid' && ord.paid) return false;
                 if (!query) return true;
-                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.userEmail || ''}`.toLowerCase();
+                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.receiptSummary || ''} ${ord.userEmail || ''}`.toLowerCase();
                 return haystack.includes(query);
             });
 
@@ -1887,7 +2096,9 @@
                             </div>
                             <div class="text-xs text-emerald-300 font-semibold">${ord.items}</div>
                             <div class="text-xs text-zinc-400">Явуулсан бичлэг: <span class="text-amber-200 font-semibold">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
-                            ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls class="w-full max-w-sm max-h-44 rounded-xl bg-black border border-zinc-800"></video>` : ''}
+                            ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-sm max-h-44 rounded-xl bg-black border border-zinc-800"></video>` : ''}
+                            <div class="text-xs text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200 font-semibold">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                            ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримт" class="max-h-40 rounded-xl border border-zinc-800">` : ''}
                             <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
                         </div>
                         <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
@@ -2480,11 +2691,13 @@
                 userEmail,
                 phone,
                 mediaFiles: selectedMediaFilesSummary,
-                videoUrl: selectedVideoPreviewUrl || DEMO_SAMPLE_VIDEO,
+                videoUrl: selectedVideoPreviewUrl || "",
+                receiptSummary: selectedReceiptSummary,
+                receiptUrl: selectedReceiptUrl || "",
                 items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
                 total,
                 note,
-                paid: false,
+                paid: Boolean(selectedReceiptUrl),
                 createdAt: "Дөнгөж сая"
             });
             renderAdminPanel();
@@ -2501,6 +2714,7 @@
 Утас: ${phone}
 Сургалтын хуваарь: ${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}
 Фото/Бичлэг: ${selectedMediaFilesSummary}
+Төлбөрийн баримт: ${selectedReceiptSummary}
 
 Сонгосон зүйлс:
 ${lines}
