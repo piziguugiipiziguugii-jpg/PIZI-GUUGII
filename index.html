@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Pro Эдит Сургалт (2, 4-р өдөр • 20:00 PM) & Админ Самбар 🎄✨</title>
+    <title>PIZI guugii edit | Pro Эдит Сургалт & 100 Шуугиантай Мэдээ 🎄✨</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -37,26 +37,11 @@
             border: 1.5px solid rgba(250, 204, 21, 0.72);
             box-shadow: 0 0 45px rgba(250, 204, 21, 0.2), 0 0 75px rgba(239, 68, 68, 0.16), inset 0 0 30px rgba(250, 204, 21, 0.1);
         }
-        .pro-festive-border::after {
-            content: '';
-            position: absolute;
-            inset: 6px;
-            border-radius: 20px;
-            border: 1px dashed rgba(253, 224, 71, 0.35);
-            pointer-events: none;
-        }
         .schedule-square-box {
             background: linear-gradient(145deg, rgba(88, 12, 34, 0.78), rgba(15, 23, 42, 0.94), rgba(6, 78, 59, 0.78));
             border: 2px solid rgba(250, 204, 21, 0.78);
             box-shadow: 0 0 26px rgba(250, 204, 21, 0.24), inset 0 0 20px rgba(250, 204, 21, 0.1);
             position: relative;
-        }
-        .schedule-square-box::before {
-            content: '';
-            position: absolute;
-            inset: 5px;
-            border: 1px dashed rgba(253, 224, 71, 0.5);
-            pointer-events: none;
         }
         .menu-pill {
             background: rgba(11, 11, 18, 0.85);
@@ -161,6 +146,13 @@
         .news-slide-anim {
             animation: fadeSlideNews 0.55s ease forwards;
         }
+        @keyframes wishGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(250, 204, 21, 0.35), 0 0 32px rgba(16, 185, 129, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.8), 0 0 48px rgba(236, 72, 153, 0.45); }
+        }
+        .wish-completed-glow {
+            animation: wishGlow 2.4s infinite ease-in-out;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-red-600 selection:text-white pb-24">
@@ -175,7 +167,7 @@
         const COURSE_SCHEDULE_TIME = "20:00 PM";
         const ADMIN_EMAIL = "piziguugiipiziguugii@gmail.com";
         const ADMIN_PASSWORD = "Gunchin1234@";
-        const STORAGE_KEY = "PIZI_GUUGII_EDIT_PRO_V4_STATE";
+        const STORAGE_KEY = "PIZI_GUUGII_EDIT_PRO_V5_STATE";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -227,7 +219,7 @@
                     <span>Дуу</span>
                 </button>
 
-                <button type="button" onclick="toggleCart(true)" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-lg shadow-red-600/35">
+                <button type="button" onclick="openCartWithReminder()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-lg shadow-red-600/35">
                     <i class="fas fa-gift"></i>
                     <span>Сагс</span>
                     <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -240,7 +232,7 @@
     <header class="pt-32 pb-6 px-4 max-w-6xl mx-auto">
         <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • ХАДГАЛАГДДАГ ЧАТ • ДУУДЛАГА • БАРИМТ ❄️🔔✨</span>
+                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • 100 МЭДЭЭ • ХҮСЛИЙН САМБАР • ГРУПП ЧАТ ❄️🔔✨</span>
                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
@@ -256,21 +248,18 @@
                 Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Чат болон захиалга хадгалагдана, хүний бүх мэдээлэл нэг дор харагдана, дуудлагын дэлгэцтэй, төлбөрийн баримтын зураг болон бичлэгээ явуулна.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Эдит хийлгэх тусам хүслийн самбар өнгөөр гялалзан биелж, 7 шатлалын эрхүүд нээгдэнэ.
             </p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 <a href="#course-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
                     <span>🎓</span> <span>Эдит Сургалт</span>
                 </a>
                 <a href="#services" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-200">
                     <span>🔍</span> <span>15 Эдит & Search</span>
                 </a>
-                <a href="#play-zone" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
-                    <span>🎮</span> <span>Тоглоом & Бэлэг</span>
-                </a>
-                <a href="#aha-quiz" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-200">
-                    <span>📝</span> <span>35 Асуулт</span>
+                <a href="#trending-news-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-red-200">
+                    <span>📰</span> <span>100 Шуугиан Мэдээ</span>
                 </a>
                 <button type="button" onclick="openAuthModal(null)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-300">
                     <span>🔐</span> <span>Нэвтрэх</span>
@@ -282,35 +271,79 @@
         </div>
     </header>
 
-    <!-- Auto-Rotating Trending / Viral News Showcase (With Artwork, No External Links) -->
+    <!-- Auto-Rotating 3-Item Feature Box: Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг -->
+    <section id="rotating-hub-section" class="py-4 px-4 max-w-6xl mx-auto">
+        <div class="festive-card rounded-3xl p-5 sm:p-7 border-amber-400/55 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3 py-1 rounded-full">
+                        ✨ АВТОМАТ ЭРГЭХ ЦЭС • ДАРЖ ОРНО
+                    </span>
+                    <span id="hub-slide-counter" class="text-[11px] font-bold text-emerald-300">1 / 3</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="prevHubSlide()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" onclick="toggleHubAutoPlay()" id="hub-autoplay-btn" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                        ⏸ Автомат: Асаалттай
+                    </button>
+                    <button type="button" onclick="nextHubSlide()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Single auto-rotating square/card that ONLY opens its dedicated modal when clicked -->
+            <div id="rotating-hub-card" onclick="openCurrentHubSlideModal()"
+                 class="news-slide-anim cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/90 hover:bg-zinc-900/95 border-2 border-amber-400/40 hover:border-amber-300 rounded-2xl p-4 sm:p-5 transition">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div id="rotating-hub-dots" class="flex items-center justify-center gap-2 pt-1"></div>
+        </div>
+    </section>
+
+    <!-- Auto-Rotating 100 Viral News Showcase (Foreign Cinema/Arts, Marvel, Mongolian & Trending News) -->
     <section id="trending-news-section" class="py-4 px-4 max-w-6xl mx-auto">
         <div class="festive-card rounded-3xl p-5 sm:p-7 border-amber-400/50 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-black bg-red-600/25 text-red-200 border border-red-400/45 px-3 py-1 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
-                        ШУУГИАНТАЙ МЭДЭЭ • АВТОМАТ СОЛИГДОНО
+                        100 ШУУГИАНТАЙ МЭДЭЭ • АВТОМАТ СОЛИГДОНО
                     </span>
-                    <span id="news-progress-label" class="text-[11px] font-bold text-amber-300">1 / 5</span>
+                    <span id="news-progress-label" class="text-[11px] font-bold text-amber-300">1 / 100</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="prevTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition" title="Өмнөх мэдээ">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="prevTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
                         <i class="fas fa-chevron-left"></i>
                     </button>
                     <button type="button" onclick="toggleNewsAutoPlay()" id="news-autoplay-btn" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-xs font-bold px-3 py-1.5 rounded-lg transition">
                         ⏸ Автомат: Асаалттай
                     </button>
-                    <button type="button" onclick="nextTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition" title="Дараагийн мэдээ">
+                    <button type="button" onclick="nextTrendingNews()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/80 border border-zinc-800 rounded-xl p-2.5">
+                <div class="flex flex-wrap gap-1.5" id="news-cat-pills">
+                    <button type="button" data-ncat="all" onclick="setNewsCategoryFilter('all')" class="ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-zinc-950">Бүгд (100)</button>
+                    <button type="button" data-ncat="marvel" onclick="setNewsCategoryFilter('marvel')" class="ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-red-200 border border-zinc-700">Marvel</button>
+                    <button type="button" data-ncat="cinema" onclick="setNewsCategoryFilter('cinema')" class="ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-amber-200 border border-zinc-700">Гадаадын кино & Урлаг</button>
+                    <button type="button" data-ncat="mongolia" onclick="setNewsCategoryFilter('mongolia')" class="ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-emerald-200 border border-zinc-700">Монгол мэдээ</button>
+                </div>
+                <input type="text" id="news-search-input" oninput="handleNewsSearch()" placeholder="100 мэдээнээс хайх..."
+                       class="bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-lg px-3 py-1 text-xs text-white focus:outline-none w-full sm:w-48">
             </div>
 
             <div id="trending-news-card" class="news-slide-anim grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/85 border border-amber-400/25 rounded-2xl p-4 sm:p-5">
                 <!-- Rendered via JS -->
             </div>
 
-            <div id="trending-news-dots" class="flex items-center justify-center gap-2 pt-1"></div>
+            <div id="trending-news-dots" class="flex items-center justify-center gap-1.5 pt-1 flex-wrap"></div>
         </div>
     </section>
 
@@ -318,7 +351,6 @@
     <section id="fraud-warning-section" class="py-4 px-4 max-w-6xl mx-auto">
         <div class="rounded-3xl bg-gradient-to-r from-red-950/90 via-zinc-950/95 to-amber-950/85 border-2 border-red-500/60 p-5 sm:p-7 shadow-2xl">
             <div class="flex flex-col items-center text-center space-y-4">
-                <!-- Custom Beautiful Fraud Warning Illustration -->
                 <div class="w-full max-w-md rounded-2xl overflow-hidden border border-amber-400/45 bg-zinc-950 shadow-xl p-2">
                     <svg viewBox="0 0 640 240" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Луйвраас болгоомжил зураг">
                         <defs>
@@ -341,13 +373,11 @@
                         <circle cx="555" cy="190" r="46" fill="#facc15" opacity="0.12"/>
                         <rect x="14" y="14" width="612" height="212" rx="14" fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
 
-                        <!-- Shield Icon -->
                         <path d="M120 46 L172 66 V118 C172 154 148 179 120 192 C92 179 68 154 68 118 V66 Z" fill="url(#goldShield)" stroke="#fffbeb" stroke-width="2.5"/>
                         <path d="M120 62 L156 76 V116 C156 142 140 160 120 171 C100 160 84 142 84 116 V76 Z" fill="#18181b"/>
                         <rect x="115" y="84" width="10" height="44" rx="5" fill="#fde047"/>
                         <circle cx="120" cy="141" r="6" fill="#ef4444"/>
 
-                        <!-- Right Typography inside Artwork -->
                         <rect x="210" y="54" width="230" height="28" rx="14" fill="url(#alertBadge)"/>
                         <text x="325" y="73" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="12" font-weight="900">АНХААРУУЛГА • ХАМГААЛАЛТ</text>
 
@@ -355,14 +385,12 @@
                         <text x="210" y="152" fill="#e4e4e7" font-family="Montserrat, sans-serif" font-size="14" font-weight="600">Зөвхөн албан ёсны данс: 5022864630 • Уянга</text>
                         <text x="210" y="176" fill="#fca5a5" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">Хуурамч хуудас, дуураймал дансанд мөнгө бүү шилжүүлээрэй!</text>
 
-                        <!-- Festive sparkles -->
                         <text x="530" y="72" fill="#fde047" font-size="24">🛡️</text>
                         <text x="545" y="128" fill="#fde047" font-size="22">⚠️</text>
                         <text x="515" y="175" fill="#34d399" font-size="22">🔒</text>
                     </svg>
                 </div>
 
-                <!-- Required Warning Line Directly Below Image -->
                 <div class="space-y-1.5">
                     <p class="text-lg sm:text-2xl font-black text-amber-300 tracking-wide">
                         сайт дагасан луйвраас болгоомжил!
@@ -375,19 +403,19 @@
         </div>
     </section>
 
-    <!-- User Order History & Community Profiles Section -->
+    <!-- User Order History & Group Chat Hub (No 1-on-1 DM, Group Chat Only) -->
     <section id="user-orders-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
         <div class="festive-card rounded-3xl p-6 sm:p-8 border-emerald-400/50 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
                     <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">
-                        🧾 МИНИЙ ЗАХИАЛГЫН ТҮҮХ & ХАЯГУУД
+                        🧾 МИНИЙ ЗАХИАЛГЫН ТҮҮХ & ГРУПП ЧАТ
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-black mt-2">Таны Явуулсан Захиалгууд</h2>
                     <p id="user-history-subtitle" class="text-xs text-zinc-400 mt-1">Нэвтэрсэн хэрэглэгчийн захиалгын түүх</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-black px-3.5 py-2 rounded-xl transition">
+                    <button type="button" onclick="openCartWithReminder()" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-black px-3.5 py-2 rounded-xl transition">
                         + Шинэ захиалга
                     </button>
                     <button type="button" onclick="logoutCurrentUser()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 text-xs font-bold px-3.5 py-2 rounded-xl transition">
@@ -398,9 +426,10 @@
 
             <div id="user-orders-list" class="space-y-3.5"></div>
 
-            <div class="pt-4 border-t border-zinc-800">
-                <h3 class="text-base font-black text-amber-300 mb-3">👥 Харилцагчид (Товшоод мэдээлэл, баримт, бичлэг & чат харна)</h3>
-                <div id="user-directory-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            <div class="pt-4 border-t border-zinc-800 space-y-3">
+                <h3 class="text-base font-black text-amber-300">👥 Групп чат (Хувийн 1-ээр-1 чат байхгүй • Зөвхөн групп дээр чатлаж, үндсэн товчнууд ажиллана)</h3>
+                <div id="user-groups-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                <div id="user-active-group-chat" class="hidden"></div>
             </div>
         </div>
     </section>
@@ -413,7 +442,7 @@
                     <span class="text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-3 py-1 rounded-full">
                         🛡️ АДМИН САМБАР • НЭВТЭРСЭН
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Захиалга, Баримт, Групп & Хадгалагддаг Чат</h2>
+                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Хүмүүсийн Захиалга, Жинхэнэ Баримт & Групп Чат</h2>
                     <p class="text-xs text-zinc-400 mt-1">Админ хаяг: <span class="text-amber-300 font-mono">piziguugiipiziguugii@gmail.com</span></p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -432,11 +461,11 @@
                     <div id="admin-total-orders" class="text-2xl font-black text-amber-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-emerald-500/30 rounded-2xl p-4">
-                    <div class="text-xs text-emerald-300">Төлбөр шилжүүлсэн</div>
+                    <div class="text-xs text-emerald-300">Хаанбанк төлбөр баталгаажсан</div>
                     <div id="admin-paid-orders" class="text-2xl font-black text-emerald-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-red-500/30 rounded-2xl p-4">
-                    <div class="text-xs text-red-300">Төлбөр шилжүүлээгүй</div>
+                    <div class="text-xs text-red-300">Төлбөр шалгах / дутуу</div>
                     <div id="admin-unpaid-orders" class="text-2xl font-black text-red-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
@@ -445,10 +474,10 @@
                 </div>
             </div>
 
-            <!-- Admin Create Group Box + Saved Messenger Group Chat -->
+            <!-- Admin Create Group Box + Saved Messenger Group Chat with Full Controls -->
             <div class="bg-zinc-950/90 border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base font-black text-amber-300">👥 Админ самбараар групп нээх & Хадгалагддаг Групп чат</h3>
+                    <h3 class="text-base font-black text-amber-300">👥 Групп нээх & Группийн чат (Үндсэн товчнуудтай)</h3>
                     <span id="admin-groups-count" class="text-xs text-zinc-400">0 групп</span>
                 </div>
                 <form onsubmit="createAdminGroup(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -466,15 +495,6 @@
                 <div id="admin-active-group-chat" class="hidden"></div>
             </div>
 
-            <!-- Logged-in Users Directory -->
-            <div class="bg-zinc-950/85 border border-purple-400/30 rounded-2xl p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h3 class="text-base font-black text-purple-200">👤 Хүмүүсийн хаяг (Товшоод хувийн мэдээлэл, цомог, баримт & чат бүгдийг нэг дор харна)</h3>
-                    <span id="admin-users-count" class="text-xs text-zinc-400">0 хаяг</span>
-                </div>
-                <div id="admin-users-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-            </div>
-
             <!-- Admin Search & Payment Status Filter Bar -->
             <div class="bg-zinc-950/85 border border-zinc-800 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div class="relative flex-1">
@@ -490,11 +510,11 @@
                     </button>
                     <button type="button" data-status="paid" onclick="setAdminStatusFilter('paid')"
                             class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-emerald-200 border border-zinc-700 transition">
-                        ✓ Төлбөр шилжүүлсэн
+                        ✓ Төлбөр баталгаажсан
                     </button>
                     <button type="button" data-status="unpaid" onclick="setAdminStatusFilter('unpaid')"
                             class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-red-200 border border-zinc-700 transition">
-                        ✕ Төлбөр шилжүүлээгүй
+                        ✕ Төлбөр дутуу / шалгах
                     </button>
                 </div>
             </div>
@@ -644,157 +664,11 @@
         </div>
     </section>
 
-    <!-- Game & Gift Box Zone -->
-    <section id="play-zone" class="py-10 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-8">
-            <h2 class="text-3xl md:text-4xl font-black mb-2">🎁 Тоглоом Ялах & Бэлэг Задлах</h2>
-            <p class="text-zinc-400 text-sm">Хожсон урамшуулал таны сагсанд автоматаар холбогдоно</p>
-        </div>
-
-        <div id="active-bonus-banner" class="mb-6 bg-emerald-950/60 border border-emerald-400/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <span class="text-2xl">🏆</span>
-                <div>
-                    <div class="text-xs font-bold text-emerald-300 uppercase">Тоглоом / Бэлгийн хожсон урамшуулал</div>
-                    <div id="active-bonus-text" class="text-sm font-black text-white">Одоогоор тоглоом/бэлгийн урамшуулал хожоогүй байна.</div>
-                </div>
-            </div>
-            <button type="button" onclick="toggleCart(true)" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 rounded-xl transition shrink-0">
-                Сагс харах
-            </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-black bg-red-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
-                            🎯 МИНИ ТОГЛООМ
-                        </span>
-                        <span id="game-timer" class="text-xs font-mono font-bold text-emerald-300">Хугацаа: 12с</span>
-                    </div>
-                    <h3 class="text-xl font-black mb-1">12 секундэд 8 бэлэг/од дарж ЯЛ!</h3>
-                    <p class="text-xs text-zinc-400 mb-4">Хайрцаг дотор гарч ирэх 🎁 болон ⭐ дээр хурдан дарж 8 оноо авбал <b>+5% нэмэлт хямдралын эрх</b> хожно.</p>
-
-                    <div id="game-arena" class="relative h-56 rounded-xl bg-zinc-950/90 border border-amber-400/25 overflow-hidden select-none flex items-center justify-center">
-                        <div id="game-overlay" class="text-center p-4 z-10">
-                            <div class="text-3xl mb-2">🎄🎯</div>
-                            <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал урамшуулалтай!</p>
-                            <button type="button" onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
-                                ▶ Тоглоом эхлүүлэх
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs">
-                    <span>Оноо: <b id="game-score" class="text-amber-300 text-sm">0</b> / 8</span>
-                    <span class="text-zinc-400">Шагнал: <b>+5% Нэмэлт хямдрал</b></span>
-                </div>
-            </div>
-
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
-                            🎀 БЭЛЭГ ЗАДЛАХ
-                        </span>
-                        <span class="text-xs text-amber-300 font-bold">1 бэлэг сонгоно</span>
-                    </div>
-                    <h3 class="text-xl font-black mb-1">Шинэ жилийн бэлгээ задал!</h3>
-                    <p class="text-xs text-zinc-400 mb-5">Доорх 3 бэлгийн хайрцгаас нэгийг сонгож дараад доторх урамшууллаа аваарай.</p>
-
-                    <div class="grid grid-cols-3 gap-3 my-4" id="gift-boxes">
-                        <button type="button" onclick="openGiftBox(0)" id="gift-btn-0" class="gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-red-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition">
-                            <span class="text-4xl">🎁</span>
-                            <span class="text-xs font-black text-amber-200">Бэлэг #1</span>
-                        </button>
-                        <button type="button" onclick="openGiftBox(1)" id="gift-btn-1" class="gift-float bg-gradient-to-b from-emerald-600/30 to-zinc-900 hover:border-amber-300 border-2 border-emerald-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.25s;">
-                            <span class="text-4xl">🎀</span>
-                            <span class="text-xs font-black text-amber-200">Бэлэг #2</span>
-                        </button>
-                        <button type="button" onclick="openGiftBox(2)" id="gift-btn-2" class="gift-float bg-gradient-to-b from-amber-500/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 transition" style="animation-delay: 0.5s;">
-                            <span class="text-4xl">🛍️</span>
-                            <span class="text-xs font-black text-amber-200">Бэлэг #3</span>
-                        </button>
-                    </div>
-
-                    <div id="gift-result-box" class="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 text-center text-xs text-zinc-300">
-                        Хайрцаг дээр дарж урамшууллаа нээгээрэй.
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-400">
-                    <span>Бэлэгт: <b>+5% нэмэлт хямдрал</b> эсвэл <b>20,000₮ бэлгийн эрх</b></span>
-                    <button type="button" onclick="resetGiftBoxes()" class="text-amber-300 hover:underline font-semibold">Дахин сонгох</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 35 Questions Interactive Quiz (А, Б, В, Г) -->
-    <section id="aha-quiz" class="py-12 px-4 max-w-4xl mx-auto">
-        <div class="festive-card rounded-3xl p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 mb-6">
-                <div>
-                    <span class="text-xs font-black bg-red-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full">
-                        🎓 АХА МАЯГИЙН ТЕСТ • 35 АСУУЛТ
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-black mt-2">Монголын түүх, Математик & Мэдлэг</h2>
-                </div>
-                <div class="text-right bg-zinc-950/90 border border-zinc-800 px-4 py-2.5 rounded-2xl">
-                    <div class="text-[11px] text-zinc-400">Оноо</div>
-                    <div class="text-lg font-black text-amber-300"><span id="quiz-score">0</span> / 35</div>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs">
-                <div class="flex items-center gap-2">
-                    <span id="q-category-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full font-bold">
-                        Ангилал
-                    </span>
-                    <span id="q-counter" class="text-zinc-400 font-semibold">Асуулт 1 / 35</span>
-                </div>
-                <button type="button" onclick="jumpToRandomQuestion()" class="text-amber-300 hover:underline font-bold">
-                    🎲 Санамсаргүй асуулт
-                </button>
-            </div>
-
-            <div id="quiz-question-card" class="bg-zinc-950/85 border border-amber-400/20 rounded-2xl p-5 sm:p-6 mb-5">
-                <h3 id="q-text" class="text-lg sm:text-xl font-bold leading-snug mb-5">Асуулт ачааллаж байна...</h3>
-                <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onclick="prevQuestion()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
-                    ← Өмнөх
-                </button>
-                <div class="text-xs text-zinc-400 text-center">
-                    <b>25+</b> зөв хариулбал сагсанд <b>+5% нэмэлт хямдрал</b> хожно!
-                </div>
-                <button type="button" onclick="nextQuestion()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">
-                    Дараагийнх →
-                </button>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-zinc-800">
-                <div class="text-[11px] text-zinc-400 mb-2.5 font-semibold">Асуултын дугаар сонгох (1–35):</div>
-                <div id="q-number-grid" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
-            </div>
-
-            <div id="quiz-bonus-status" class="mt-5 bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 text-xs text-emerald-200 flex items-center justify-between gap-2">
-                <span id="quiz-bonus-msg">Тест бөглөж 25+ оноо авбал +5% нэмэлт хямдрал идэвхжинэ.</span>
-                <button type="button" onclick="toggleCart(true)" class="bg-amber-400 text-zinc-950 font-black px-3 py-1.5 rounded-lg shrink-0">Сагс</button>
-            </div>
-        </div>
-    </section>
-
     <!-- Services Section (15 Options with Search Filter & 5% Discount Shown on Every Card) -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-6">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Мөнгөн дүн/багц сонгоход нэвтрэх цэс гарч ирнэ • Доорх хайлтаар хүссэн эдитээ хайна уу</p>
+            <p class="text-zinc-400 text-sm md:text-base">Мөнгөн дүн/багц сонгоход нэвтрэх цэс гарч ирнэ • Эдит хийлгэх тусам хүслийн самбар өнгөөр гялалзан биелнэ!</p>
         </div>
 
         <div class="max-w-2xl mx-auto mb-8">
@@ -832,7 +706,7 @@
                 <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
                     🎄✨ PIZI guugii edit PRO ❄️🎁
                 </h3>
-                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Сургалт (2,4-р өдөр • 20:00 PM) • Хадгалагддаг чат & Calling дэлгэц • 15 эдит</p>
+                <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Данс: 5022864630 • Лхавгасүрэн Уянга • Утга: Edit1</p>
             </div>
             <div class="flex flex-wrap justify-center items-center gap-3">
                 <a id="footer-fb-link" href="https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
@@ -878,6 +752,199 @@
         <i class="fab fa-facebook"></i>
     </a>
 
+    <!-- MODAL 1: Хүслийн самбар (7 Steps Glowing & Unlocking as Edits are Ordered) -->
+    <div id="wishlist-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-amber-400/60 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/45 px-2.5 py-0.5 rounded-full">
+                        🌟 ХҮСЛИЙН САМБАР • ЭДИТ ХИЙЛГЭХ ТУСАМ ГЯЛАЛЗАНА
+                    </span>
+                    <h3 class="text-2xl font-black mt-1 bg-gradient-to-r from-amber-300 via-pink-400 to-emerald-300 bg-clip-text text-transparent">
+                        7 Шатлалын Хүслийн Жагсаалт
+                    </h3>
+                </div>
+                <button type="button" onclick="closeModalById('wishlist-modal')" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Artwork inside Wish Board Modal -->
+            <div class="rounded-2xl overflow-hidden border border-amber-400/35 bg-zinc-950 p-2">
+                <svg viewBox="0 0 640 150" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="wishBannerBg" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#3b0764"/>
+                            <stop offset="50%" stop-color="#831843"/>
+                            <stop offset="100%" stop-color="#065f46"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="640" height="150" rx="14" fill="url(#wishBannerBg)"/>
+                    <text x="320" y="62" text-anchor="middle" fill="#fde047" font-family="Montserrat, sans-serif" font-size="24" font-weight="900">✨ ЭДИТ ХИЙЛГЭХ ТУСАМ ХҮСЭЛ БИЕЛНЭ ✨</text>
+                    <text id="wish-svg-progress" x="320" y="96" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="15" font-weight="700">Биелсэн эдитийн даалгавар: 0 / 7 шат</text>
+                    <text x="320" y="124" text-anchor="middle" fill="#a7f3d0" font-family="Montserrat, sans-serif" font-size="12" font-weight="700">7-р шат: Эдит сургалтын 5 сарын эрх 🎓</text>
+                </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-3.5 text-xs">
+                <div>
+                    Хийлгэсэн / баталгаажсан эдитийн тоо: <b id="wish-completed-count" class="text-amber-300 text-base">0</b>
+                </div>
+                <button type="button" onclick="simulateEditCompletedForWish()" class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:opacity-90 text-zinc-950 font-black px-3.5 py-2 rounded-xl transition">
+                    + Эдит биелүүлж шат ахих (Турших)
+                </button>
+            </div>
+
+            <div id="wishlist-steps-list" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Тоглоомууд (Accessed Only by Clicking) -->
+    <div id="games-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-emerald-400/60 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 px-2.5 py-0.5 rounded-full">
+                        🎮 ТОГЛООМУУД • ЗӨВХӨН ДАРЖ ОРДОГ ЦЭС
+                    </span>
+                    <h3 class="text-2xl font-black mt-1">12 Секундэд 8 Бэлэг/Од Дарж Ял!</h3>
+                </div>
+                <button type="button" onclick="closeModalById('games-modal')" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+                <span>Оноо: <b id="game-score" class="text-amber-300 text-sm">0</b> / 8</span>
+                <span id="game-timer" class="font-mono font-bold text-emerald-300">Хугацаа: 12с</span>
+                <span class="text-amber-200 font-bold">Шагнал: +5% хямдрал</span>
+            </div>
+
+            <div id="game-arena" class="relative h-60 rounded-2xl bg-zinc-950 border border-amber-400/30 overflow-hidden select-none flex items-center justify-center">
+                <div id="game-overlay" class="text-center p-4 z-10">
+                    <div class="text-3xl mb-2">🎄🎯</div>
+                    <p id="game-status-msg" class="text-sm font-bold text-zinc-200 mb-3">Бэлэн үү? 8 оноо авбал +5% нэмэлт хямдрал хожно!</p>
+                    <button type="button" onclick="startStarGame()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs px-5 py-2.5 rounded-full transition shadow-lg">
+                        ▶ Тоглоом эхлүүлэх
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Асуулт Мэдлэг & Бэлэг (Accessed Only by Clicking) -->
+    <div id="quiz-gift-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-red-400/60 rounded-3xl max-w-3xl w-full p-5 sm:p-7 space-y-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-black bg-red-500/20 text-amber-300 border border-amber-400/45 px-2.5 py-0.5 rounded-full">
+                        🎁 АСУУЛТ МЭДЛЭГ & БЭЛЭГ ЗАДЛАХ
+                    </span>
+                    <h3 class="text-2xl font-black mt-1">35 Асуултын Тест & Шинэ Жилийн Бэлэг</h3>
+                </div>
+                <button type="button" onclick="closeModalById('quiz-gift-modal')" class="text-zinc-400 hover:text-white text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Gift Box Sub-section -->
+            <div class="bg-zinc-950/85 border border-amber-400/30 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-black text-amber-300">🎀 3 Бэлгийн Хайрцгаас Нэгийг Задал</h4>
+                    <button type="button" onclick="resetGiftBoxes()" class="text-xs text-amber-300 hover:underline font-bold">Дахин сонгох</button>
+                </div>
+                <div class="grid grid-cols-3 gap-3" id="gift-boxes">
+                    <button type="button" onclick="openGiftBox(0)" id="gift-btn-0" class="gift-float bg-gradient-to-b from-red-600/30 to-zinc-900 hover:border-amber-300 border-2 border-red-400/50 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 transition">
+                        <span class="text-3xl">🎁</span>
+                        <span class="text-xs font-black text-amber-200">Бэлэг #1</span>
+                    </button>
+                    <button type="button" onclick="openGiftBox(1)" id="gift-btn-1" class="gift-float bg-gradient-to-b from-emerald-600/30 to-zinc-900 hover:border-amber-300 border-2 border-emerald-400/50 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 transition" style="animation-delay: 0.25s;">
+                        <span class="text-3xl">🎀</span>
+                        <span class="text-xs font-black text-amber-200">Бэлэг #2</span>
+                    </button>
+                    <button type="button" onclick="openGiftBox(2)" id="gift-btn-2" class="gift-float bg-gradient-to-b from-amber-500/30 to-zinc-900 hover:border-amber-300 border-2 border-amber-400/50 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-1.5 transition" style="animation-delay: 0.5s;">
+                        <span class="text-3xl">🛍️</span>
+                        <span class="text-xs font-black text-amber-200">Бэлэг #3</span>
+                    </button>
+                </div>
+                <div id="gift-result-box" class="bg-zinc-900 border border-zinc-800 rounded-xl p-2.5 text-center text-xs text-zinc-300">
+                    Хайрцаг дээр дарж урамшууллаа нээгээрэй.
+                </div>
+            </div>
+
+            <!-- 35 Quiz Sub-section -->
+            <div class="bg-zinc-950/85 border border-emerald-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span id="q-category-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full font-bold text-xs">Ангилал</span>
+                        <span id="q-counter" class="text-zinc-400 font-semibold text-xs ml-2">Асуулт 1 / 35</span>
+                    </div>
+                    <div class="text-xs font-black text-amber-300">Оноо: <span id="quiz-score">0</span> / 35</div>
+                </div>
+
+                <h4 id="q-text" class="text-base sm:text-lg font-bold leading-snug">Асуулт ачааллаж байна...</h4>
+                <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                <div id="q-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="prevQuestion()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs px-4 py-2 rounded-xl">← Өмнөх</button>
+                    <button type="button" onclick="jumpToRandomQuestion()" class="text-amber-300 hover:underline font-bold text-xs">🎲 Санамсаргүй асуулт</button>
+                    <button type="button" onclick="nextQuestion()" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold text-xs px-4 py-2 rounded-xl">Дараагийнх →</button>
+                </div>
+
+                <div id="q-number-grid" class="grid grid-cols-7 sm:grid-cols-10 gap-1.5 pt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Сагс руу ороход автоматаар нээгддэг сануулга (Half-filled front phone art + 2 choices: Ойлголоо / Хүлээн зөвшөөрөхгүй) -->
+    <div id="cart-reminder-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-amber-400/65 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="mx-auto w-36 rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-950 p-2">
+                <!-- Half-filled front phone illustration -->
+                <svg viewBox="0 0 180 260" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="halfFillGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#10b981"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="180" height="260" rx="16" fill="#09090b"/>
+                    <!-- Phone outer bezel -->
+                    <rect x="34" y="16" width="112" height="228" rx="22" fill="#18181b" stroke="#fde047" stroke-width="3"/>
+                    <!-- Speaker & front camera -->
+                    <rect x="74" y="25" width="32" height="4" rx="2" fill="#52525b"/>
+                    <circle cx="114" cy="27" r="2.5" fill="#38bdf8"/>
+                    <!-- Screen background -->
+                    <rect x="42" y="38" width="96" height="192" rx="14" fill="#0f172a"/>
+                    <!-- Half-filled progress/fill inside phone screen -->
+                    <rect x="42" y="134" width="96" height="96" rx="12" fill="url(#halfFillGrad)" opacity="0.85"/>
+                    <line x1="42" y1="134" x2="138" y2="134" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+                    <text x="90" y="92" text-anchor="middle" fill="#fde047" font-family="Montserrat, sans-serif" font-size="13" font-weight="900">50% ДҮҮРЭН</text>
+                    <text x="90" y="112" text-anchor="middle" fill="#e4e4e7" font-family="Montserrat, sans-serif" font-size="10" font-weight="700">МЭДЭЭЛЭЛ</text>
+                    <text x="90" y="186" text-anchor="middle" fill="#09090b" font-family="Montserrat, sans-serif" font-size="11" font-weight="900">ҮНЭН ЗӨВ</text>
+                    <text x="90" y="202" text-anchor="middle" fill="#09090b" font-family="Montserrat, sans-serif" font-size="11" font-weight="900">ОРУУЛААРАЙ</text>
+                </svg>
+            </div>
+
+            <h3 class="text-xl font-black text-amber-300">Мэдээлэл шалгах сануулга</h3>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                Захиалга өгөхдөө нэр, холбоо барих утас, бичлэг болон Хаанбанкны төлбөрийн баримтын зургийг <b>зөв үнэн</b> оруулахыг анхаарна уу. Данс: <b class="text-amber-300 font-mono">5022864630</b> (Лхавгасүрэн Уянга, утга: <b class="text-emerald-300 font-mono">Edit1</b>).
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="acceptCartReminderAndOpen()"
+                        class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl transition">
+                    Ойлголоо
+                </button>
+                <button type="button" onclick="rejectCartReminder()"
+                        class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/50 font-black text-xs sm:text-sm py-3 px-4 rounded-xl transition">
+                    Хүлээн зөвшөөрөхгүй
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Full-Screen Calling Modal -->
     <div id="calling-screen-modal" class="fixed inset-0 z-[70] hidden flex-col justify-between call-screen-overlay p-5 text-white select-none">
         <div class="flex items-center justify-between">
@@ -885,32 +952,21 @@
                 <button type="button" onclick="stopCallSession(true)" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-base">
                     <i class="fas fa-arrow-left"></i>
                 </button>
-                <span id="call-top-name" class="text-sm sm:text-base font-bold">Лхагвасүрэн Уянга</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleCallSession(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm" title="Дуут горим">
-                    <i class="fas fa-user-plus"></i>
-                </button>
-                <button type="button" onclick="stopCallSession(true)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm" title="Цэс">
-                    <i class="fas fa-ellipsis-h"></i>
-                </button>
+                <span id="call-top-name" class="text-sm sm:text-base font-bold">Эдит Групп Дуудлага</span>
             </div>
         </div>
 
         <div class="flex flex-col items-center justify-center text-center my-auto space-y-3">
             <video id="dm-local-video" autoplay playsinline muted class="hidden w-56 h-56 sm:w-64 sm:h-64 object-cover rounded-full bg-black border-2 border-white/25 shadow-2xl"></video>
-            <div id="call-avatar-circle" class="w-28 h-28 rounded-full overflow-hidden border-2 border-white/20 bg-zinc-800 shadow-2xl flex items-center justify-center">
-                <img id="call-avatar-img" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=300&auto=format&fit=crop" alt="Avatar" class="w-full h-full object-cover">
+            <div id="call-avatar-circle" class="w-28 h-28 rounded-full overflow-hidden border-2 border-white/20 bg-zinc-800 shadow-2xl flex items-center justify-center text-4xl">
+                👥
             </div>
-            <h2 id="call-center-name" class="text-2xl sm:text-3xl font-bold tracking-tight">Лхагвасүрэн Уянга</h2>
+            <h2 id="call-center-name" class="text-2xl sm:text-3xl font-bold tracking-tight">Эдит Групп</h2>
             <p id="call-status-label" class="text-sm text-zinc-300 font-medium animate-pulse">Calling...</p>
-            <p class="text-[11px] text-zinc-400 max-w-xs">
-                Энэ цонх апп доторх дуудлагын дэлгэц юм. Өөр хүний утас бодит дуудлагаар дуугаргахын тулд сервер/push холболт шаардлагатай.
-            </p>
         </div>
 
         <div class="flex items-center justify-center gap-4 sm:gap-6 pb-4">
-            <button type="button" id="call-cam-btn" onclick="toggleCallCamera()" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg transition" title="Камер асаах/унтраах">
+            <button type="button" id="call-cam-btn" onclick="toggleCallCamera()" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg transition" title="Камер">
                 <i class="fas fa-video-slash"></i>
             </button>
             <button type="button" id="call-mic-btn" onclick="toggleCallMic()" class="w-12 h-12 rounded-full bg-white text-zinc-950 flex items-center justify-center text-lg transition shadow-lg" title="Микрофон">
@@ -960,12 +1016,6 @@
                 </button>
             </div>
 
-            <div class="flex items-center gap-2 text-[11px] text-zinc-500">
-                <span class="flex-1 h-px bg-zinc-800"></span>
-                <span>ЭСВЭЛ БҮРТГҮҮЛЭХ / АДМИН ЭРХ</span>
-                <span class="flex-1 h-px bg-zinc-800"></span>
-            </div>
-
             <form onsubmit="submitAuthForm(event)" class="space-y-3">
                 <input type="text" id="auth-fullname" placeholder="Нэр (шинээр бүртгүүлэх бол заавал биш)"
                        class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
@@ -987,120 +1037,6 @@
             </form>
 
             <p id="auth-error-msg" class="text-xs text-red-400 hidden"></p>
-        </div>
-    </div>
-
-    <!-- Unified Person Hub Modal -->
-    <div id="user-profile-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-purple-400/50 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-5 max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <div>
-                    <span class="text-[11px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-2.5 py-0.5 rounded-full">
-                        ХҮНИЙ БҮХ МЭДЭЭЛЭЛ НЭГ ДОР • ХАДГАЛАГДДАГ ЧАТ
-                    </span>
-                    <h3 id="profile-modal-name" class="text-xl font-black mt-1">Хэрэглэгч</h3>
-                </div>
-                <button type="button" onclick="closeUserProfileModal()" class="text-zinc-400 hover:text-white text-xl">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 space-y-2 text-xs">
-                <div class="flex justify-between gap-2">
-                    <span class="text-zinc-400">Имэйл / Хаяг:</span>
-                    <span id="profile-modal-email" class="text-amber-300 font-mono font-bold break-all"></span>
-                </div>
-                <div class="flex justify-between gap-2">
-                    <span class="text-zinc-400">Нэвтэрсэн суваг:</span>
-                    <span id="profile-modal-provider" class="text-emerald-300 font-bold"></span>
-                </div>
-                <div class="flex justify-between gap-2">
-                    <span class="text-zinc-400">Утас:</span>
-                    <span id="profile-modal-phone" class="text-white font-semibold"></span>
-                </div>
-                <div class="pt-1 border-t border-zinc-800/80">
-                    <span class="text-zinc-400 block mb-1">Хэн болох / Танилцуулга:</span>
-                    <p id="profile-modal-bio" class="text-zinc-200 leading-relaxed"></p>
-                </div>
-            </div>
-
-            <div class="space-y-2">
-                <h4 class="text-xs font-black text-emerald-300 uppercase">🖼️ Зургийн цомог</h4>
-                <div id="profile-modal-album" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-            </div>
-
-            <div class="space-y-2">
-                <h4 class="text-xs font-black text-amber-300 uppercase">🎬 Захиалга, бичлэг & төлбөрийн баримт</h4>
-                <div id="profile-modal-orders" class="space-y-2.5 text-xs"></div>
-            </div>
-
-            <div class="msgr-shell rounded-3xl overflow-hidden">
-                <div class="msgr-topbar px-4 py-3 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="relative shrink-0">
-                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500 to-purple-600 flex items-center justify-center font-black text-sm">
-                                💬
-                            </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-900 absolute bottom-0 right-0"></span>
-                        </div>
-                        <div class="min-w-0">
-                            <div id="dm-partner-name" class="text-xs sm:text-sm font-black text-white truncate">Харилцагч</div>
-                            <div class="text-[11px] text-emerald-400 font-semibold">Active now • Хадгалагдана</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="toggleCallSession(false)" title="Дуудлага (Calling...)"
-                                class="w-8 h-8 rounded-full bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 flex items-center justify-center text-xs transition">
-                            <i class="fas fa-phone"></i>
-                        </button>
-                        <button type="button" onclick="toggleCallSession(true)" title="Царай харж ярих"
-                                class="w-8 h-8 rounded-full bg-sky-500/30 hover:bg-sky-500/50 text-sky-200 flex items-center justify-center text-xs transition">
-                            <i class="fas fa-video"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="dm-messages-list" class="max-h-64 overflow-y-auto p-3.5 space-y-3 text-xs"></div>
-
-                <form onsubmit="sendPrivateMessage(event)" class="msgr-inputbar p-2.5 space-y-2">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="sendQuickEmoji('😜')" title="Эможи явуулах"
-                                class="w-8 h-8 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center text-base shrink-0 transition">
-                            😜
-                        </button>
-                        <button type="button" onclick="triggerChatPicker('image/*')" title="Фото руу шууд орох"
-                                class="w-8 h-8 rounded-full hover:bg-white/10 text-sky-300 flex items-center justify-center text-sm shrink-0 transition">
-                            <i class="fas fa-image"></i>
-                        </button>
-                        <button type="button" onclick="triggerChatPicker('video/*')" title="Бичлэг явуулах"
-                                class="w-8 h-8 rounded-full hover:bg-white/10 text-emerald-300 flex items-center justify-center text-sm shrink-0 transition">
-                            <i class="fas fa-film"></i>
-                        </button>
-                        <button type="button" onclick="toggleVoiceDictation()" id="dm-voice-btn" title="Ярьж бичих"
-                                class="w-8 h-8 rounded-full hover:bg-white/10 text-purple-300 flex items-center justify-center text-sm shrink-0 transition">
-                            <i class="fas fa-microphone"></i>
-                        </button>
-                        <input type="file" id="dm-media-input" accept="image/*,video/*" onchange="handleChatMediaSelect(event)" class="hidden">
-
-                        <input type="text" id="dm-message-input" placeholder="Aa"
-                               class="flex-1 min-w-[110px] bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-400 focus:outline-none">
-
-                        <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 hover:opacity-95 text-white font-black text-xs px-3.5 py-2 rounded-full transition shrink-0">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </div>
-                    <div id="dm-attached-preview-bar" class="hidden items-center justify-between bg-zinc-900 border border-amber-400/30 rounded-xl px-3 py-1.5 text-xs">
-                        <span id="dm-attached-name" class="text-amber-200 font-semibold truncate"></span>
-                        <button type="button" onclick="clearChatAttachment()" class="text-red-300 hover:underline text-[11px] ml-2 shrink-0">Болих</button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="pt-1 flex justify-end">
-                <button type="button" onclick="closeUserProfileModal()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition">
-                    Хаах
-                </button>
-            </div>
         </div>
     </div>
 
@@ -1152,6 +1088,7 @@
                     </div>
                 </div>
 
+                <!-- Khan Bank Official Payment & Verification Box -->
                 <div class="bg-emerald-950/45 border border-emerald-500/45 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
@@ -1200,7 +1137,8 @@
                         <video id="cart-video-preview" controls playsinline preload="metadata" class="hidden w-full max-h-44 rounded-lg bg-black border border-zinc-700"></video>
                     </div>
 
-                    <div class="bg-zinc-900 border border-dashed border-emerald-400/50 rounded-xl p-3 space-y-2">
+                    <!-- Real Receipt Image Upload + KhanBank Transfer Confirmation Checkbox -->
+                    <div class="bg-zinc-900 border border-dashed border-emerald-400/50 rounded-xl p-3 space-y-2.5">
                         <button type="button" onclick="openReceiptPhotoPicker()"
                                 class="w-full flex items-center justify-between cursor-pointer gap-2 text-left">
                             <span class="text-xs font-bold text-emerald-200 flex items-center gap-2">
@@ -1215,7 +1153,12 @@
                         <div id="selected-receipt-info" class="text-[11px] text-zinc-400">
                             Төлбөр шилжүүлсэн баримтын зураг хавсаргаагүй байна.
                         </div>
-                        <img id="cart-receipt-preview" alt="Төлбөрийн баримт" class="hidden w-full max-h-44 object-contain rounded-lg bg-black border border-zinc-700">
+                        <img id="cart-receipt-preview" alt="Төлбөрийн баримт" class="hidden w-full max-h-48 object-contain rounded-lg bg-black border border-emerald-400/40">
+
+                        <label class="flex items-start gap-2 pt-1 text-[11px] text-emerald-200 cursor-pointer select-none">
+                            <input type="checkbox" id="khan-transfer-confirmed" class="mt-0.5 rounded accent-emerald-400">
+                            <span>Хаанбанкны <b>5022864630</b> дансанд (хүлээн авагч: <b>Лхавгасүрэн Уянга</b>, утга: <b>Edit1</b>) төлбөр шилжүүлснээ баталгаажуулж байна.</span>
+                        </label>
                     </div>
 
                     <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
@@ -1235,25 +1178,21 @@
         </div>
     </div>
 
-    <!-- Order Confirmation Modal -->
+    <!-- Order Confirmation Modal (Shows Real Receipt Image, Not a Link) -->
     <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-amber-400/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4">
-            <div class="w-16 h-16 bg-red-600/20 text-amber-300 rounded-full flex items-center justify-center mx-auto text-3xl">
+        <div class="bg-zinc-900 border border-amber-400/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="w-14 h-14 bg-red-600/20 text-amber-300 rounded-full flex items-center justify-center mx-auto text-3xl">
                 🎄
             </div>
             <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
-            <p class="text-sm text-zinc-400">
-                Захиалга, бичлэг болон төлбөрийн баримт таны түүх ба <b class="text-purple-300">Админ самбар</b>-т хадгалагдлаа.
-            </p>
-            <textarea id="order-summary-text" readonly rows="9" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
+            <p id="success-khan-status" class="text-xs font-bold text-emerald-300"></p>
 
-            <div class="flex justify-center">
-                <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2.5 bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-400/40 px-4 py-2.5 rounded-xl text-xs font-black text-emerald-200 transition">
-                    <span class="w-6 h-6 rounded bg-emerald-400 text-zinc-950 flex items-center justify-center font-black">К</span>
-                    <span>Хаанбанк руу орох (5022864630)</span>
-                </a>
+            <div id="success-receipt-image-wrap" class="hidden bg-zinc-950 border border-emerald-400/40 rounded-xl p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-emerald-300">Хавсаргасан төлбөрийн баримтын зураг:</div>
+                <img id="success-receipt-img" alt="Төлбөрийн баримтын зураг" class="w-full max-h-52 object-contain rounded-lg bg-black mx-auto">
             </div>
+
+            <textarea id="order-summary-text" readonly rows="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-300 font-mono"></textarea>
 
             <div class="flex flex-col sm:flex-row gap-2.5">
                 <button type="button" onclick="copyOrderText()" class="flex-1 bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition">
@@ -1296,6 +1235,25 @@
             });
         }
 
+        function openModalById(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+        }
+        function closeModalById(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+            if (id === 'games-modal') {
+                clearInterval(gameInterval);
+                clearInterval(spawnInterval);
+            }
+        }
+
         function openPhotoGalleryDirect() {
             const input = document.getElementById('cust-media-file');
             if (input) input.click();
@@ -1321,53 +1279,280 @@
             btn.textContent = isHidden ? 'Дэлгэх' : 'Жижигрүүлэх';
         }
 
-        /* Auto-Rotating Trending News Showcase (With Artwork, No Links) */
-        const trendingNewsItems = [
+        /* Auto-Rotating 3-Item Hub (Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг) */
+        const rotatingHubSlides = [
             {
-                badge: "СПОРТ • ШУУГИАН",
-                date: "2026.12",
-                title: "Гавьяат тамирчин Э.Цэндбаатарын эргэн ирэлт ба шинэ төлөвлөгөө",
-                summary: "Мэргэжлийн боксын рингээс арвин туршлага, бүсүүдтэй эх орондоо эргэн ирсэн түүний талаар олон нийт идэвхтэй ярилцаж байна.",
-                tag: "Бокс & Олон нийт",
-                image: "https://news.mn/wp-content/uploads/2026/12/fgfgfg-2-810x500-1-530x330.jpg"
+                id: "wishlist",
+                badge: "ХҮСЛИЙН САМБАР • 7 ШАТ",
+                title: "🌟 Хүслийн Самбар — Эдит хийлгэх тусам өнгөөр гялалзан биелнэ",
+                desc: "1-р шат 2% хямдрал → 2-р шат 5,000₮ эрх → 3-р шат 20,000₮ эрх → 4-р шат 50% хямдрал → 5-р шат 89,000₮ эрх → 6-р шат 100,000₮ эрх → 7-р шат Эдит сургалтын 5 сарын эрх.",
+                cta: "Дарж хүслийн самбар руу орох →",
+                image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop",
+                openFn: () => { renderWishlistModal(); openModalById('wishlist-modal'); }
             },
             {
-                badge: "НИЙГЭМ • 12-Р САР",
-                date: "2026.12",
-                title: "Нийслэлийн дүүжин замын тээвэр ба 12 сарын шуурхай мэдээ",
-                summary: "Улаанбаатарын нийтийн тээврийн шинэ шийдэл, цас цэвэрлэгээ, өвлийн хүйтний цаг агаарын мэдээлэл анхаарлын төвд байна.",
-                tag: "Улаанбаатар • Тээвэр",
-                image: "https://assets.mnb.mn/media/2026/12/effb0f439469-7e32cb04b375-boomt.hero.card.webp"
+                id: "games",
+                badge: "ТОГЛООМУУД",
+                title: "🎮 Тоглоомууд — Дарж ороод бэлэг/од дарж +5% хямдрал хожоорой",
+                desc: "12 секундийн дотор 8 бэлэг/од дарж ялаад нэмэлт хямдралын эрхээ сагсандаа холбоорой.",
+                cta: "Дарж тоглоом руу орох →",
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop",
+                openFn: () => { openModalById('games-modal'); }
             },
             {
-                badge: "СОЁЛ, СПОРТ • БӨРТЭ ЧОНО 2026",
-                date: "2026.12",
-                title: "“Бөртэ чоно 2026” наадмын нэр дэвшигчид тодорлоо",
-                summary: "Оны шилдэг тамирчид, баг, олон улсын тэмцээнээс медаль хүртсэн монгол тамирчдын амжилт шуугиан тарьж байна.",
-                tag: "Оны шилдгүүд",
-                image: "https://assets.mnb.mn/media/youtube/YmVv5uV6eCg.full.webp"
-            },
-            {
-                badge: "УРЛАГ, ТҮҮХ • 2026",
-                date: "2026.11–12",
-                title: "Монгол уран бүтээлчид мөсөн сийлбэрийн тэмцээнд тэргүүлэв",
-                summary: "Олон улсын мөсөн сийлбэрийн тэмцээнд амжилт гаргасан уран бүтээлчид болон өвлийн баярын соёлын мэдээллүүд түгээмэл байна.",
-                tag: "Мөсөн урлаг",
-                image: "https://i.ytimg.com/vi/5BYMb-8wn1M/maxresdefault.jpg"
-            },
-            {
-                badge: "ОНЦЛОХ • 2026.12",
-                date: "2026.12",
-                title: "Цахим залилангаас сэргийлэх аян ба олон улсын хамтын ажиллагаа",
-                summary: "Цахим луйвар, хуурамч холбоос болон данснаас сэргийлэх сэрэмжлүүлэг, олон улсын хамтын ажиллагааны онцлох мэдээллүүд.",
-                tag: "Аюулгүй байдал",
-                image: "https://www.shuud.mn/resource/shuud/image/2026/12/03/xouut2k3epjqwy73/%D0%9E%D0%AE%D0%A3%D0%A2%D0%9E%D0%9B%D0%93%D0%9E%D0%99%D0%9D%203%20%D0%98%D0%A5%20%D0%9D%D0%90%D0%AF%D0%94%D0%90%D0%90%D0%A0%20%D0%98%D0%A0%D0%93%D0%AD%D0%94%D0%98%D0%99%D0%9D%20%D0%A1%D0%90%D0%9D%D0%90%D0%9B%D0%AB%D0%93%20%D0%A5%D0%A3%D0%94%D0%90%D0%9B%D0%94%D0%90%D0%96%20%D0%90%D0%92%D0%90%D0%A5%20%D0%A3%D0%A3_b.jpg"
+                id: "quiz_gift",
+                badge: "АСУУЛТ МЭДЛЭГ & БЭЛЭГ",
+                title: "🎁 Асуулт Мэдлэг & Бэлэг — 35 асуултын тест ба 3 бэлгийн хайрцаг",
+                desc: "Бэлгийн хайрцаг задалж эсвэл 35 асуултын тест бөглөн 25+ оноо авч нэмэлт урамшуулал аваарай.",
+                cta: "Дарж асуулт мэдлэг & бэлэг рүү орох →",
+                image: "https://images.unsplash.com/photo-1513297887119-d4609143512f?w=600&auto=format&fit=crop",
+                openFn: () => { renderQuizQuestion(); openModalById('quiz-gift-modal'); }
             }
         ];
 
+        let hubSlideIdx = 0;
+        let hubAutoPlay = true;
+        let hubTimerId = null;
+
+        function renderHubSlide() {
+            const cardEl = document.getElementById('rotating-hub-card');
+            const counterEl = document.getElementById('hub-slide-counter');
+            const dotsEl = document.getElementById('rotating-hub-dots');
+            if (!cardEl) return;
+
+            const s = rotatingHubSlides[hubSlideIdx];
+            if (counterEl) counterEl.textContent = `${hubSlideIdx + 1} / ${rotatingHubSlides.length}`;
+
+            cardEl.classList.remove('news-slide-anim');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('news-slide-anim');
+
+            cardEl.innerHTML = `
+                <div class="md:col-span-5 rounded-xl overflow-hidden border border-amber-400/35 bg-zinc-900 h-44 sm:h-52">
+                    <img src="${s.image}" alt="${s.badge}"
+                         onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="md:col-span-7 space-y-2.5">
+                    <span class="inline-block text-[11px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/45 px-3 py-0.5 rounded-full">
+                        ${s.badge}
+                    </span>
+                    <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${s.title}</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${s.desc}</p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-amber-500 text-white text-xs font-black px-4 py-2 rounded-xl shadow">
+                            ${s.cta}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            if (dotsEl) {
+                dotsEl.innerHTML = rotatingHubSlides.map((item, idx) => {
+                    const active = idx === hubSlideIdx;
+                    return `<button type="button" onclick="event.stopPropagation(); selectHubSlide(${idx});" class="h-2.5 rounded-full transition-all ${active ? 'w-8 bg-amber-400' : 'w-2.5 bg-zinc-600 hover:bg-zinc-400'}" title="${item.badge}"></button>`;
+                }).join('');
+            }
+        }
+
+        function openCurrentHubSlideModal() {
+            const s = rotatingHubSlides[hubSlideIdx];
+            if (s && typeof s.openFn === 'function') s.openFn();
+        }
+        function selectHubSlide(idx) {
+            hubSlideIdx = ((idx % rotatingHubSlides.length) + rotatingHubSlides.length) % rotatingHubSlides.length;
+            renderHubSlide();
+        }
+        function nextHubSlide() { selectHubSlide(hubSlideIdx + 1); }
+        function prevHubSlide() { selectHubSlide(hubSlideIdx - 1); }
+        function startHubAutoRotation() {
+            clearInterval(hubTimerId);
+            if (!hubAutoPlay) return;
+            hubTimerId = setInterval(() => nextHubSlide(), 4500);
+        }
+        function toggleHubAutoPlay() {
+            hubAutoPlay = !hubAutoPlay;
+            const btn = document.getElementById('hub-autoplay-btn');
+            if (btn) btn.textContent = hubAutoPlay ? '⏸ Автомат: Асаалттай' : '▶ Автомат: Зогсоосон';
+            startHubAutoRotation();
+        }
+
+        /* Wish Board 7 Steps (Glow & Complete as Edits are Done) */
+        const wishlistSteps = [
+            { step: 1, title: "1-р шат: 2% хямдрал", reward: "2% хямдралын эрх", color: "from-sky-500 to-cyan-400", textColor: "text-sky-300" },
+            { step: 2, title: "2-р шат: 5,000₮ эрх", reward: "5,000₮ урамшууллын эрх", color: "from-emerald-500 to-teal-400", textColor: "text-emerald-300" },
+            { step: 3, title: "3-р шат: 20,000₮ эрх", reward: "20,000₮ урамшууллын эрх", color: "from-amber-500 to-yellow-400", textColor: "text-amber-300" },
+            { step: 4, title: "4-р шат: 50% хувийн эрх", reward: "50% хямдралын хувийн эрх", color: "from-fuchsia-500 to-pink-400", textColor: "text-pink-300" },
+            { step: 5, title: "5-р шат: 89,000₮ эрх", reward: "89,000₮ урамшууллын эрх", color: "from-orange-500 to-red-400", textColor: "text-orange-300" },
+            { step: 6, title: "6-р шат: 100,000₮ эрх", reward: "100,000₮ урамшууллын эрх", color: "from-violet-500 to-indigo-400", textColor: "text-violet-300" },
+            { step: 7, title: "7-р шат: Эдит сургалтын 5 сарын эрх", reward: "Эдит сургалтын 5 сарын эрх 🎓", color: "from-rose-500 via-amber-400 to-emerald-400", textColor: "text-amber-200" }
+        ];
+        let completedEditsCount = 0;
+
+        function getCompletedWishCount() {
+            const orderCount = submittedOrders.length;
+            return Math.min(7, Math.max(completedEditsCount, orderCount > 0 ? Math.min(7, orderCount) : 0));
+        }
+
+        function simulateEditCompletedForWish() {
+            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
+            saveStateToStorage();
+            renderWishlistModal();
+        }
+
+        function renderWishlistModal() {
+            const doneCount = getCompletedWishCount();
+            const countEl = document.getElementById('wish-completed-count');
+            const svgProgEl = document.getElementById('wish-svg-progress');
+            const listEl = document.getElementById('wishlist-steps-list');
+            if (countEl) countEl.textContent = String(doneCount);
+            if (svgProgEl) svgProgEl.textContent = `Биелсэн эдитийн даалгавар: ${doneCount} / 7 шат`;
+            if (!listEl) return;
+
+            listEl.innerHTML = wishlistSteps.map(w => {
+                const isDone = doneCount >= w.step;
+                return `
+                    <div class="rounded-2xl p-4 border transition flex items-center justify-between gap-3 ${
+                        isDone
+                            ? `wish-completed-glow bg-gradient-to-r ${w.color} text-zinc-950 border-white font-black`
+                            : 'bg-zinc-950/90 border-zinc-800 text-zinc-400'
+                    }">
+                        <div>
+                            <div class="text-xs uppercase font-black tracking-wider ${isDone ? 'text-zinc-900' : w.textColor}">
+                                ${isDone ? '✨ БИЕЛСЭН • ГЯЛАЛЗАЖ БАЙНА' : `🔒 ХҮЛЭЭГДЭЖ БУЙ ДААЛГАВАР (${w.step}-Р ЭДИТ)`}
+                            </div>
+                            <div class="text-sm sm:text-base font-black mt-0.5">${w.title}</div>
+                        </div>
+                        <span class="text-xs font-black px-3 py-1.5 rounded-xl shrink-0 ${
+                            isDone ? 'bg-zinc-950/90 text-amber-300' : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
+                        }">
+                            ${isDone ? '✓ Биелсэн' : `${w.step}-р шат`}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* 100 Viral / Trending News Items (Foreign Cinema & Arts, Marvel, Mongolian & Trending) */
+        const newsImages = {
+            marvel: [
+                "https://images.unsplash.com/photo-1635805737707-575885ab0820?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=700&auto=format&fit=crop"
+            ],
+            cinema: [
+                "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=700&auto=format&fit=crop"
+            ],
+            mongolia: [
+                "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=700&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=700&auto=format&fit=crop"
+            ]
+        };
+
+        const marvelSeeds = [
+            ["Avengers: Doomsday шинэ зураг авалтын шуугиан", "Marvel Studios-ийн шинэ бүлгийн дүрүүдийн хувцас, зураг авалтын сонирхолтой баримтууд шүтэн бишрэгчдийн дунд тарлаа."],
+            ["Spider-Man шинэ төслийн өрнөл ба цаг хугацааны онол", "Олон ертөнцийн үйл явдал хэрхэн үргэлжлэх талаар кино судлаачид болон фэнүүд идэвхтэй хэлэлцэж байна."],
+            ["Fantastic Four-ийн ретро уур амьсгал ба визуал шийдэл", "1960-аад оны хэв маягтай зураг авалт, дууны найруулга болон шинэ эдит трендүүд цахим сүлжээнд эрчээ авлаа."],
+            ["Doctor Strange & Мультиверсийн нууцлаг дүрүүд", "Ирээдүйн кроссовер кинонд ямар баатрууд эргэн ирэх талаар яриа өрнөж байна."],
+            ["X-Men ба Мутантуудын эрин үеийн эхлэл", "Сонгодог болон шинэ үеийн баатруудын уулзалт кино ертөнцийн хамгийн их хүлээлт үүсгэсэн сэдэв боллоо."]
+        ];
+
+        const cinemaSeeds = [
+            ["Холливудын шинэ блокбастер кинонуудын бокс-оффис", "Өвлийн улиралд нээлтээ хийсэн гадаадын томоохон кинонууд үзэгчдийн тоогоор тэргүүлж байна."],
+            ["Олон улсын кино наадмын шагналт бүтээлүүдийн шуугиан", "Шилдэг найруулагч, зураг авалт болон эдит монтажаар онцлог гадаадын кинонууд кино сонирхогчдыг татаж байна."],
+            ["Шинжлэх ухааны уран зөгнөлт цувралын шинэ улирал", "Визуал эффект, өнгө засал болон хөгжмийн найруулгаараа ялгарсан гадаадын цувралууд тренд болж байна."],
+            ["Дэлхийн урлагийн үзэсгэлэн ба дижитал инсталляц", "Орчин үеийн гэрэл, дуу, проекц хослуулсан урлагийн бүтээлүүд үзэгчдийн анхаарлыг татаж байна."],
+            ["Алдартай кино хөгжмийн зохиолчдын шинэ цомог", "Киноны сэтгэл хөдлөлийг өргөдөг симфони болон электроник хөгжмийн шинэ бүтээлүүд цацагдлаа."]
+        ];
+
+        const mongoliaSeeds = [
+            ["Улаанбаатарын шинэ жилийн гэрэлтүүлэг, баярын уур амьсгал", "Төв талбай болон дүүргүүдийн шинэ жилийн чимэглэл, гэрэлт шоу олон нийтийн зургийн гол сэдэв боллоо."],
+            ["Монголын кино уран бүтээлчдийн шинэ бүтээлүүд", "Дотоодын уран бүтээлчдийн шинэ кино, клип болон богино хэмжээний бүтээлүүд үзэгчдэд хүрч байна."],
+            ["Монгол тамирчдын олон улсын тэмцээний амжилт", "Бөх, бокс, цахим спорт болон бусад төрөлд амжилт гаргасан монгол тамирчдын мэдээлэл олны анхааралд байна."],
+            ["12 дугаар сарын цаг агаар ба өвлийн бэлтгэл", "Хүйтний эрч, цасны мэдээлэл болон хотын хөдөлгөөний зөвлөмжүүд иргэдийн хамгийн их уншиж буй мэдээ байна."],
+            ["Монгол залуусын бүтээлч контент & эдит тренд", "TikTok болон Reels дээр монгол залуусын хийсэн хурдан шилжилттэй, өнгөлөг эдитүүд сая сая хандалт авч байна."]
+        ];
+
+        const trendingNewsItems = [];
+        for (let i = 1; i <= 100; i++) {
+            const catRoll = i % 3;
+            if (catRoll === 1) {
+                const seed = marvelSeeds[(i - 1) % marvelSeeds.length];
+                const img = newsImages.marvel[(i - 1) % newsImages.marvel.length];
+                trendingNewsItems.push({
+                    id: i,
+                    cat: "marvel",
+                    badge: `MARVEL #${i}`,
+                    tag: "Marvel Universe",
+                    date: "2026.12",
+                    title: `${i}. ${seed[0]}`,
+                    summary: seed[1],
+                    image: img
+                });
+            } else if (catRoll === 2) {
+                const seed = cinemaSeeds[(i - 1) % cinemaSeeds.length];
+                const img = newsImages.cinema[(i - 1) % newsImages.cinema.length];
+                trendingNewsItems.push({
+                    id: i,
+                    cat: "cinema",
+                    badge: `КИНО & УРЛАГ #${i}`,
+                    tag: "Гадаадын кино & Урлаг",
+                    date: "2026.12",
+                    title: `${i}. ${seed[0]}`,
+                    summary: seed[1],
+                    image: img
+                });
+            } else {
+                const seed = mongoliaSeeds[(i - 1) % mongoliaSeeds.length];
+                const img = newsImages.mongolia[(i - 1) % newsImages.mongolia.length];
+                trendingNewsItems.push({
+                    id: i,
+                    cat: "mongolia",
+                    badge: `МОНГОЛ МЭДЭЭ #${i}`,
+                    tag: "Монгол • Шуугиан",
+                    date: "2026.12",
+                    title: `${i}. ${seed[0]}`,
+                    summary: seed[1],
+                    image: img
+                });
+            }
+        }
+
+        let currentNewsCategory = 'all';
+        let currentNewsSearch = '';
         let currentNewsIdx = 0;
         let newsAutoPlay = true;
         let newsTimerId = null;
+
+        function getFilteredNewsList() {
+            return trendingNewsItems.filter(n => {
+                if (currentNewsCategory !== 'all' && n.cat !== currentNewsCategory) return false;
+                if (!currentNewsSearch) return true;
+                return `${n.title} ${n.summary} ${n.tag} ${n.badge}`.toLowerCase().includes(currentNewsSearch);
+            });
+        }
+
+        function setNewsCategoryFilter(cat) {
+            currentNewsCategory = cat;
+            currentNewsIdx = 0;
+            document.querySelectorAll('.ncat-btn').forEach(btn => {
+                const active = btn.getAttribute('data-ncat') === cat;
+                btn.className = active
+                    ? "ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-zinc-950"
+                    : "ncat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-zinc-900 text-zinc-200 border border-zinc-700";
+            });
+            renderTrendingNews();
+        }
+
+        function handleNewsSearch() {
+            const inp = document.getElementById('news-search-input');
+            currentNewsSearch = inp ? inp.value.trim().toLowerCase() : '';
+            currentNewsIdx = 0;
+            renderTrendingNews();
+        }
 
         function renderTrendingNews() {
             const cardEl = document.getElementById('trending-news-card');
@@ -1375,8 +1560,17 @@
             const dotsEl = document.getElementById('trending-news-dots');
             if (!cardEl) return;
 
-            const item = trendingNewsItems[currentNewsIdx];
-            if (progEl) progEl.textContent = `${currentNewsIdx + 1} / ${trendingNewsItems.length}`;
+            const list = getFilteredNewsList();
+            if (list.length === 0) {
+                if (progEl) progEl.textContent = "0 / 0";
+                cardEl.innerHTML = `<div class="col-span-full text-center text-sm text-zinc-400 py-8">Хайлтад тохирох мэдээ олдсонгүй.</div>`;
+                if (dotsEl) dotsEl.innerHTML = "";
+                return;
+            }
+
+            currentNewsIdx = ((currentNewsIdx % list.length) + list.length) % list.length;
+            const item = list[currentNewsIdx];
+            if (progEl) progEl.textContent = `${currentNewsIdx + 1} / ${list.length} (Нийт 100 мэдээ)`;
 
             cardEl.classList.remove('news-slide-anim');
             void cardEl.offsetWidth;
@@ -1397,42 +1591,41 @@
                     <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${item.title}</h3>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${item.summary}</p>
                     <div class="pt-1 text-[11px] text-amber-200/80 font-semibold">
-                        ✨ Мэдээ 6 секунд тутамд автоматаар солигдоно
+                        ✨ 100 мэдээ автоматаар ээлжлэн солигдоно
                     </div>
                 </div>
             `;
 
             if (dotsEl) {
-                dotsEl.innerHTML = trendingNewsItems.map((_, idx) => {
-                    const active = idx === currentNewsIdx;
-                    return `<button type="button" onclick="selectNewsSlide(${idx})" aria-label="Мэдээ ${idx + 1}" class="h-2 rounded-full transition-all ${active ? 'w-7 bg-amber-400' : 'w-2 bg-zinc-600 hover:bg-zinc-400'}"></button>`;
+                const maxDots = Math.min(list.length, 20);
+                dotsEl.innerHTML = Array.from({ length: maxDots }, (_, idx) => {
+                    const active = idx === (currentNewsIdx % maxDots);
+                    return `<button type="button" onclick="selectNewsSlide(${idx})" class="h-2 rounded-full transition-all ${active ? 'w-6 bg-amber-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}"></button>`;
                 }).join('');
             }
         }
 
         function selectNewsSlide(idx) {
-            currentNewsIdx = ((idx % trendingNewsItems.length) + trendingNewsItems.length) % trendingNewsItems.length;
+            currentNewsIdx = idx;
             renderTrendingNews();
         }
         function nextTrendingNews() {
-            selectNewsSlide(currentNewsIdx + 1);
+            currentNewsIdx += 1;
+            renderTrendingNews();
         }
         function prevTrendingNews() {
-            selectNewsSlide(currentNewsIdx - 1);
+            currentNewsIdx -= 1;
+            renderTrendingNews();
         }
         function startNewsAutoRotation() {
             clearInterval(newsTimerId);
             if (!newsAutoPlay) return;
-            newsTimerId = setInterval(() => {
-                nextTrendingNews();
-            }, 6000);
+            newsTimerId = setInterval(() => nextTrendingNews(), 5000);
         }
         function toggleNewsAutoPlay() {
             newsAutoPlay = !newsAutoPlay;
             const btn = document.getElementById('news-autoplay-btn');
-            if (btn) {
-                btn.textContent = newsAutoPlay ? '⏸ Автомат: Асаалттай' : '▶ Автомат: Зогсоосон';
-            }
+            if (btn) btn.textContent = newsAutoPlay ? '⏸ Автомат: Асаалттай' : '▶ Автомат: Зогсоосон';
             startNewsAutoRotation();
         }
 
@@ -1472,52 +1665,16 @@
         }
         drawSnow();
 
-        /* Default Persistent Data */
+        /* Group Chat Only (No 1-on-1 Private Chat; Full Core Chat Buttons Inside Group) */
         const defaultGroups = [
             {
                 id: "GRP-1",
-                name: "2,4-р өдөр • 20:00 PM Эдит Сургалт",
-                desc: "Мягмар, Пүрэв гаригийн 20:00 PM цагийн суралцагчдын групп",
+                name: "2,4-р өдөр • 20:00 PM Эдит Сургалт Групп",
+                desc: "Мягмар, Пүрэв гаригийн 20:00 PM цагийн групп чат",
                 members: ["Сарнай", "Бат-Эрдэнэ", "Тэмүүлэн"],
                 messages: [
                     { sender: "Мишээл", text: "😜 14 😜", time: "8:12 PM", incoming: true },
-                    { sender: "Админ (PIZI guugii)", text: "2, 4 дэх өдрийн 20:00 PM хичээлийн даалгавар болон бичлэгээ энд явуулаарай ✨", time: "8:15 PM", incoming: false }
-                ]
-            }
-        ];
-
-        const defaultPrivateChats = {
-            "baterdene@gmail.com": [
-                { sender: "Бат-Эрдэнэ", text: "Сайн байна уу, шинэ жилийн бичлэгээ фото цомгоос сонгоод явууллаа.", time: "18:12", incoming: true },
-                { sender: "Админ (PIZI guugii)", text: "Сайн байна уу Бат-Эрдэнэ! Бичлэгийг нь хүлээж авлаа, эдитэлж эхэллээ.", time: "18:15", incoming: false }
-            ],
-            "sarnai@gmail.com": [
-                { sender: "Сарнай", text: "2, 4 дэх өдрийн 20:00 PM сургалтын холбоос хэзээ орох вэ?", time: "19:08", incoming: true }
-            ]
-        };
-
-        const defaultKnownUsers = [
-            {
-                name: "Бат-Эрдэнэ",
-                email: "baterdene@gmail.com",
-                provider: "Google",
-                phone: "99112233",
-                bio: "Шинэ жилийн болон TikTok богино бичлэгүүдэд дуртай, эдит хийлгэдэг суралцагч.",
-                photos: [
-                    "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=400&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1482517967837-2b3b491de1f1?w=400&auto=format&fit=crop"
-                ]
-            },
-            {
-                name: "Сарнай",
-                email: "sarnai@gmail.com",
-                provider: "Facebook",
-                phone: "88004455",
-                bio: "2, 4 дэх өдрийн 20:00 PM сургалтад суралцаж буй гишүүн.",
-                photos: [
-                    "https://images.unsplash.com/photo-1513297887119-d4609143512f?w=400&auto=format&fit=crop",
-                    "https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?w=400&auto=format&fit=crop"
+                    { sender: "Админ (PIZI guugii)", text: "Групп чат нээлттэй! Эможи, фото, бичлэг, дуу болон дуудлагын товчнууд энд ажиллана ✨", time: "8:15 PM", incoming: false }
                 ]
             }
         ];
@@ -1537,21 +1694,6 @@
                 note: "Шинэ жилийн гэрэл, дуу гоё тааруулж өгөөрэй",
                 paid: true,
                 createdAt: "Өнөөдөр • 18:10"
-            },
-            {
-                id: "ORD-102",
-                customer: "Сарнай",
-                userEmail: "sarnai@gmail.com",
-                phone: "88004455",
-                mediaFiles: "keyframe_practice.mp4 (18.2 MB)",
-                videoUrl: "",
-                receiptSummary: "Баримтын зураг хавсаргаагүй",
-                receiptUrl: "",
-                items: "Эдит сургалт: Pro шилжилт & Keyframe (2, 4-р өдөр • 20:00 PM) x1",
-                total: 228000,
-                note: "2, 4 дэх өдрийн 20:00 PM цагийн сургалтад орно",
-                paid: false,
-                createdAt: "Өнөөдөр • 19:05"
             }
         ];
 
@@ -1559,18 +1701,16 @@
         let playBonus = null;
         let currentUser = null;
         let pendingItemSelection = null;
+        let pendingOpenCartAfterReminder = false;
         let authActionMode = 'login';
         let adminStatusFilter = 'all';
 
         let selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
         let selectedVideoPreviewUrl = "";
-        let selectedAlbumPhotos = [];
         let selectedReceiptSummary = "Баримтын зураг хавсаргаагүй";
         let selectedReceiptUrl = "";
 
-        let activeChatUserEmail = null;
         let activeGroupChatId = null;
-
         let chatAttachment = null;
         let activeCallStream = null;
         let callMicMuted = false;
@@ -1578,20 +1718,16 @@
         let speechRecognitionInstance = null;
 
         let adminGroups = [...defaultGroups];
-        let privateChats = { ...defaultPrivateChats };
-        let knownUsers = [...defaultKnownUsers];
         let submittedOrders = [...defaultSubmittedOrders];
 
         function saveStateToStorage() {
             try {
-                const payload = {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     currentUser,
                     adminGroups,
-                    privateChats,
-                    knownUsers,
-                    submittedOrders
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    submittedOrders,
+                    completedEditsCount
+                }));
             } catch (_) {
                 try {
                     const slimOrders = submittedOrders.map(o => ({
@@ -1601,9 +1737,8 @@
                     localStorage.setItem(STORAGE_KEY, JSON.stringify({
                         currentUser,
                         adminGroups,
-                        privateChats,
-                        knownUsers,
-                        submittedOrders: slimOrders
+                        submittedOrders: slimOrders,
+                        completedEditsCount
                     }));
                 } catch (__) {}
             }
@@ -1616,17 +1751,35 @@
                 const parsed = JSON.parse(raw);
                 if (parsed.currentUser) currentUser = parsed.currentUser;
                 if (Array.isArray(parsed.adminGroups)) adminGroups = parsed.adminGroups;
-                if (parsed.privateChats && typeof parsed.privateChats === 'object') privateChats = parsed.privateChats;
-                if (Array.isArray(parsed.knownUsers)) knownUsers = parsed.knownUsers;
                 if (Array.isArray(parsed.submittedOrders)) submittedOrders = parsed.submittedOrders;
+                if (typeof parsed.completedEditsCount === 'number') completedEditsCount = parsed.completedEditsCount;
             } catch (_) {}
+        }
+
+        /* Cart Reminder Modal (Opens Automatically on Cart Entry with 2 Choices) */
+        function openCartWithReminder() {
+            pendingOpenCartAfterReminder = true;
+            openModalById('cart-reminder-modal');
+        }
+
+        function acceptCartReminderAndOpen() {
+            closeModalById('cart-reminder-modal');
+            if (pendingOpenCartAfterReminder) {
+                pendingOpenCartAfterReminder = false;
+                toggleCart(true);
+            }
+        }
+
+        function rejectCartReminder() {
+            pendingOpenCartAfterReminder = false;
+            closeModalById('cart-reminder-modal');
+            alert('Та сануулгыг хүлээн зөвшөөрөөгүй тул сагс нээгдсэнгүй.');
         }
 
         async function handleMediaFileChange(event) {
             const files = Array.from(event.target.files || []);
             const infoEl = document.getElementById('selected-media-info');
             const previewVideo = document.getElementById('cart-video-preview');
-            selectedAlbumPhotos = [];
             selectedVideoPreviewUrl = "";
 
             if (files.length === 0) {
@@ -1654,12 +1807,6 @@
                 previewVideo.removeAttribute('src');
                 previewVideo.load();
             }
-
-            const imageFiles = files.filter(f => (f.type && f.type.startsWith('image/')) || /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name));
-            for (const imgFile of imageFiles) {
-                const dataUrl = await fileToDataUrl(imgFile);
-                if (dataUrl) selectedAlbumPhotos.push(dataUrl);
-            }
         }
 
         async function handleReceiptFileChange(event) {
@@ -1680,6 +1827,220 @@
             if (selectedReceiptUrl) {
                 imgEl.src = selectedReceiptUrl;
                 imgEl.classList.remove('hidden');
+            }
+        }
+
+        /* Group Creation + Group Chat with Full Core Controls */
+        function createAdminGroup(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('new-group-name');
+            const descEl = document.getElementById('new-group-desc');
+            const membersEl = document.getElementById('new-group-members');
+
+            const name = nameEl.value.trim();
+            if (!name) return;
+            const desc = descEl.value.trim() || "Шинэ жилийн эдит групп";
+            const members = membersEl.value.trim()
+                ? membersEl.value.split(',').map(m => m.trim()).filter(Boolean)
+                : ["Гишүүд"];
+
+            const newGrp = {
+                id: `GRP-${Date.now()}`,
+                name,
+                desc,
+                members,
+                messages: [
+                    { sender: "Админ (PIZI guugii)", text: `"${name}" групп нээгдлээ!`, time: "Одоо", incoming: false }
+                ]
+            };
+            adminGroups.unshift(newGrp);
+            activeGroupChatId = newGrp.id;
+            saveStateToStorage();
+
+            nameEl.value = "";
+            descEl.value = "";
+            membersEl.value = "";
+            renderAllGroupsViews();
+        }
+
+        function deleteAdminGroup(groupId) {
+            adminGroups = adminGroups.filter(g => g.id !== groupId);
+            if (activeGroupChatId === groupId) {
+                activeGroupChatId = adminGroups.length > 0 ? adminGroups[0].id : null;
+            }
+            saveStateToStorage();
+            renderAllGroupsViews();
+        }
+
+        function openGroupChat(groupId) {
+            activeGroupChatId = groupId;
+            clearChatAttachment();
+            renderAllGroupsViews();
+        }
+
+        function buildGroupChatShellHtml(grp, prefix) {
+            const msgsHtml = (grp.messages || []).map(m => `
+                <div class="flex flex-col ${m.incoming ? 'items-start' : 'items-end'} space-y-1">
+                    <span class="text-[10px] text-zinc-400 px-1">${m.sender} • ${m.time}</span>
+                    <div class="${m.incoming ? 'msgr-bubble-in' : 'msgr-bubble-out'} px-3.5 py-2.5 max-w-[85%] text-xs space-y-1.5">
+                        ${m.text ? `<div>${m.text}</div>` : ''}
+                        ${m.mediaKind === 'image' && m.mediaUrl ? `<img src="${m.mediaUrl}" alt="${m.mediaName || 'Зураг'}" class="max-h-48 rounded-xl border border-white/15">` : ''}
+                        ${m.mediaKind === 'video' && m.mediaUrl ? `<video src="${m.mediaUrl}" controls playsinline preload="metadata" class="w-full max-h-52 rounded-xl bg-black border border-white/15"></video>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="msgr-shell rounded-2xl overflow-hidden mt-3">
+                    <div class="msgr-topbar px-4 py-2.5 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs sm:text-sm font-black text-white">${grp.name}</div>
+                            <div class="text-[10px] text-emerald-400">Групп чат • ${grp.members.length} гишүүн • Хадгалагдана</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleCallSession(false)" title="Групп дуудлага"
+                                    class="w-8 h-8 rounded-full bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 flex items-center justify-center text-xs transition">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button type="button" onclick="toggleCallSession(true)" title="Групп видео дуудлага"
+                                    class="w-8 h-8 rounded-full bg-sky-500/30 hover:bg-sky-500/50 text-sky-200 flex items-center justify-center text-xs transition">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button type="button" onclick="activeGroupChatId = null; renderAllGroupsViews();" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-white/5">
+                                Хаах
+                            </button>
+                        </div>
+                    </div>
+                    <div class="max-h-56 overflow-y-auto p-3 space-y-2.5">${msgsHtml}</div>
+                    <form onsubmit="sendGroupChatMessage(event, '${prefix}-grp-input')" class="msgr-inputbar p-2.5 space-y-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="sendGroupQuickEmoji('😜', '${prefix}-grp-input')" title="Эможи"
+                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center text-base shrink-0">😜</button>
+                            <button type="button" onclick="triggerChatPicker('image/*')" title="Фото явуулах"
+                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-sky-300 flex items-center justify-center text-sm shrink-0">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <button type="button" onclick="triggerChatPicker('video/*')" title="Бичлэг явуулах"
+                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-emerald-300 flex items-center justify-center text-sm shrink-0">
+                                <i class="fas fa-film"></i>
+                            </button>
+                            <button type="button" onclick="toggleVoiceDictation('${prefix}-grp-input')" title="Ярьж бичих"
+                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-purple-300 flex items-center justify-center text-sm shrink-0">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <input type="file" id="dm-media-input" accept="image/*,video/*" onchange="handleChatMediaSelect(event)" class="hidden">
+
+                            <input type="text" id="${prefix}-grp-input" placeholder="Aa • Групп рүү бичих..."
+                                   class="flex-1 min-w-[100px] bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none">
+                            <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shrink-0">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div id="dm-attached-preview-bar" class="hidden items-center justify-between bg-zinc-900 border border-amber-400/30 rounded-xl px-3 py-1.5 text-xs">
+                            <span id="dm-attached-name" class="text-amber-200 font-semibold truncate"></span>
+                            <button type="button" onclick="clearChatAttachment()" class="text-red-300 hover:underline text-[11px] ml-2 shrink-0">Болих</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function sendGroupQuickEmoji(emoji, inputId) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.value = input.value ? `${input.value} ${emoji}` : emoji;
+            input.focus();
+        }
+
+        function sendGroupChatMessage(e, inputId) {
+            e.preventDefault();
+            if (!activeGroupChatId) return;
+            const grp = adminGroups.find(g => g.id === activeGroupChatId);
+            if (!grp) return;
+            const input = document.getElementById(inputId);
+            const text = input ? input.value.trim() : "";
+            if (!text && !chatAttachment) return;
+
+            const senderLabel = currentUser
+                ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name)
+                : "Гишүүн";
+            const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
+
+            grp.messages.push({
+                sender: senderLabel,
+                text,
+                mediaKind: chatAttachment ? chatAttachment.kind : null,
+                mediaUrl: chatAttachment ? chatAttachment.url : null,
+                mediaName: chatAttachment ? chatAttachment.name : null,
+                time: nowStr,
+                incoming: false
+            });
+            saveStateToStorage();
+            if (input) input.value = "";
+            clearChatAttachment();
+            renderAllGroupsViews();
+        }
+
+        function renderAllGroupsViews() {
+            const adminList = document.getElementById('admin-groups-list');
+            const adminCount = document.getElementById('admin-groups-count');
+            const adminChatBox = document.getElementById('admin-active-group-chat');
+            const userList = document.getElementById('user-groups-list');
+            const userChatBox = document.getElementById('user-active-group-chat');
+
+            if (adminCount) adminCount.textContent = `${adminGroups.length} групп`;
+            const grp = adminGroups.find(g => g.id === activeGroupChatId);
+
+            if (adminList) {
+                adminList.innerHTML = adminGroups.map(g => `
+                    <div class="bg-zinc-900/95 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-black text-emerald-300">${g.name}</span>
+                                <button type="button" onclick="deleteAdminGroup('${g.id}')" class="text-[11px] text-red-300 hover:underline">Устгах</button>
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
+                            <div class="text-[11px] text-amber-200 mt-2">Гишүүд: ${g.members.join(', ')}</div>
+                        </div>
+                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
+                            💬 Группийн чат нээх (${(g.messages || []).length})
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            if (adminChatBox) {
+                if (grp && currentUser && currentUser.isAdmin) {
+                    adminChatBox.classList.remove('hidden');
+                    adminChatBox.innerHTML = buildGroupChatShellHtml(grp, 'adm');
+                } else {
+                    adminChatBox.classList.add('hidden');
+                    adminChatBox.innerHTML = "";
+                }
+            }
+
+            if (userList) {
+                userList.innerHTML = adminGroups.map(g => `
+                    <div class="bg-zinc-900/95 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-black text-emerald-300">${g.name}</span>
+                            <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
+                        </div>
+                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
+                            💬 Групп чат руу орох (${(g.messages || []).length})
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            if (userChatBox) {
+                if (grp && currentUser && !currentUser.isAdmin) {
+                    userChatBox.classList.remove('hidden');
+                    userChatBox.innerHTML = buildGroupChatShellHtml(grp, 'usr');
+                } else {
+                    userChatBox.classList.add('hidden');
+                    userChatBox.innerHTML = "";
+                }
             }
         }
 
@@ -1706,18 +2067,17 @@
                 url: dataUrl,
                 name: `${file.name} (${formatFileSize(file.size)})`
             };
-            nameEl.textContent = `${kind === 'video' ? '🎬 Бичлэг' : '🖼️ Зураг'}: ${chatAttachment.name}`;
-            bar.classList.remove('hidden');
-            bar.classList.add('flex');
+            if (nameEl) nameEl.textContent = `${kind === 'video' ? '🎬 Бичлэг' : '🖼️ Зураг'}: ${chatAttachment.name}`;
+            if (bar) {
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            }
         }
 
         function clearChatAttachment() {
             chatAttachment = null;
             const input = document.getElementById('dm-media-input');
-            if (input) {
-                input.value = "";
-                input.setAttribute('accept', 'image/*,video/*');
-            }
+            if (input) input.value = "";
             const bar = document.getElementById('dm-attached-preview-bar');
             if (bar) {
                 bar.classList.add('hidden');
@@ -1725,32 +2085,26 @@
             }
         }
 
-        function toggleVoiceDictation() {
+        function toggleVoiceDictation(inputId) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const input = document.getElementById('dm-message-input');
-            const btn = document.getElementById('dm-voice-btn');
+            const input = document.getElementById(inputId);
             if (!SpeechRecognition) {
-                alert('Таны хөтөч дуу таних горимыг шууд дэмжихгүй байна. Текстээр бичиж илгээнэ үү.');
+                alert('Таны хөтөч дуу таних горимыг шууд дэмжихгүй байна.');
                 return;
             }
             if (speechRecognitionInstance) {
                 speechRecognitionInstance.stop();
                 speechRecognitionInstance = null;
-                btn.innerHTML = '<i class="fas fa-microphone"></i>';
                 return;
             }
             const rec = new SpeechRecognition();
             rec.lang = 'mn-MN';
             rec.interimResults = false;
-            btn.innerHTML = '<i class="fas fa-stop text-red-400"></i>';
             rec.onresult = (ev) => {
                 const spoken = ev.results[0][0].transcript;
-                input.value = input.value ? `${input.value} ${spoken}` : spoken;
+                if (input) input.value = input.value ? `${input.value} ${spoken}` : spoken;
             };
-            rec.onend = () => {
-                speechRecognitionInstance = null;
-                btn.innerHTML = '<i class="fas fa-microphone"></i>';
-            };
+            rec.onend = () => { speechRecognitionInstance = null; };
             speechRecognitionInstance = rec;
             rec.start();
         }
@@ -1758,26 +2112,19 @@
         async function toggleCallSession(withFace) {
             stopCallSession(false);
             const modal = document.getElementById('calling-screen-modal');
-            const topName = document.getElementById('call-top-name');
-            const centerName = document.getElementById('call-center-name');
             const statusLabel = document.getElementById('call-status-label');
             const videoEl = document.getElementById('dm-local-video');
             const avatarBox = document.getElementById('call-avatar-circle');
-            const avatarImg = document.getElementById('call-avatar-img');
+            const grp = adminGroups.find(g => g.id === activeGroupChatId);
+            const titleName = grp ? grp.name : "Эдит Групп";
 
-            const partnerUser = knownUsers.find(u => u.email === activeChatUserEmail);
-            const displayName = partnerUser ? partnerUser.name : (document.getElementById('dm-partner-name').textContent || "Харилцагч");
-            if (partnerUser && partnerUser.photos && partnerUser.photos[0]) {
-                avatarImg.src = partnerUser.photos[0];
-            }
-
-            topName.textContent = displayName;
-            centerName.textContent = displayName;
+            document.getElementById('call-top-name').textContent = titleName;
+            document.getElementById('call-center-name').textContent = titleName;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
             if (withFace) {
-                statusLabel.textContent = "Calling... (Царай харж ярих)";
+                statusLabel.textContent = "Calling... (Групп видео дуудлага)";
                 avatarBox.classList.add('hidden');
                 videoEl.classList.remove('hidden');
                 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1791,7 +2138,7 @@
                     }
                 }
             } else {
-                statusLabel.textContent = "Calling...";
+                statusLabel.textContent = "Calling... (Групп дуудлага)";
                 videoEl.classList.add('hidden');
                 avatarBox.classList.remove('hidden');
                 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1803,15 +2150,9 @@
         }
 
         function toggleCallCamera() {
-            if (!activeCallStream) {
-                toggleCallSession(true);
-                return;
-            }
+            if (!activeCallStream) { toggleCallSession(true); return; }
             const vTracks = activeCallStream.getVideoTracks();
-            if (vTracks.length === 0) {
-                toggleCallSession(true);
-                return;
-            }
+            if (vTracks.length === 0) { toggleCallSession(true); return; }
             const nextEnabled = !vTracks[0].enabled;
             vTracks.forEach(t => { t.enabled = nextEnabled; });
             const videoEl = document.getElementById('dm-local-video');
@@ -1831,13 +2172,7 @@
                 activeCallStream.getAudioTracks().forEach(t => { t.enabled = !callMicMuted; });
             }
             const btn = document.getElementById('call-mic-btn');
-            if (callMicMuted) {
-                btn.className = "w-12 h-12 rounded-full bg-red-600/80 text-white flex items-center justify-center text-lg transition";
-                btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
-            } else {
-                btn.className = "w-12 h-12 rounded-full bg-white text-zinc-950 flex items-center justify-center text-lg transition shadow-lg";
-                btn.innerHTML = '<i class="fas fa-microphone"></i>';
-            }
+            btn.innerHTML = callMicMuted ? '<i class="fas fa-microphone-slash"></i>' : '<i class="fas fa-microphone"></i>';
         }
 
         function toggleCallSpeaker() {
@@ -1862,353 +2197,16 @@
             }
         }
 
-        /* Group Creation + Saved Messenger Group Chat */
-        function createAdminGroup(e) {
-            e.preventDefault();
-            const nameEl = document.getElementById('new-group-name');
-            const descEl = document.getElementById('new-group-desc');
-            const membersEl = document.getElementById('new-group-members');
-
-            const name = nameEl.value.trim();
-            if (!name) return;
-            const desc = descEl.value.trim() || "Шинэ жилийн эдит групп";
-            const members = membersEl.value.trim()
-                ? membersEl.value.split(',').map(m => m.trim()).filter(Boolean)
-                : ["Админ"];
-
-            const newGrp = {
-                id: `GRP-${Date.now()}`,
-                name,
-                desc,
-                members,
-                messages: [
-                    { sender: "Админ (PIZI guugii)", text: `"${name}" групп нээгдлээ!`, time: "Одоо", incoming: false }
-                ]
-            };
-            adminGroups.unshift(newGrp);
-            activeGroupChatId = newGrp.id;
-            saveStateToStorage();
-
-            nameEl.value = "";
-            descEl.value = "";
-            membersEl.value = "";
-            renderAdminGroups();
-            renderActiveGroupChat();
-        }
-
-        function deleteAdminGroup(groupId) {
-            adminGroups = adminGroups.filter(g => g.id !== groupId);
-            if (activeGroupChatId === groupId) {
-                activeGroupChatId = adminGroups.length > 0 ? adminGroups[0].id : null;
-            }
-            saveStateToStorage();
-            renderAdminGroups();
-            renderActiveGroupChat();
-        }
-
-        function openGroupChat(groupId) {
-            activeGroupChatId = groupId;
-            renderActiveGroupChat();
-        }
-
-        function sendGroupChatMessage(e) {
-            e.preventDefault();
-            if (!activeGroupChatId) return;
-            const grp = adminGroups.find(g => g.id === activeGroupChatId);
-            if (!grp) return;
-            const input = document.getElementById('grp-chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const senderLabel = currentUser
-                ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name)
-                : "Админ";
-            const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
-            grp.messages.push({ sender: senderLabel, text, time: nowStr, incoming: false });
-            saveStateToStorage();
-            input.value = "";
-            renderActiveGroupChat();
-        }
-
-        function renderActiveGroupChat() {
-            const box = document.getElementById('admin-active-group-chat');
-            if (!box) return;
-            const grp = adminGroups.find(g => g.id === activeGroupChatId);
-            if (!grp) {
-                box.classList.add('hidden');
-                box.innerHTML = "";
-                return;
-            }
-            box.classList.remove('hidden');
-            const msgsHtml = (grp.messages || []).map(m => `
-                <div class="flex flex-col ${m.incoming ? 'items-start' : 'items-end'}">
-                    <span class="text-[10px] text-zinc-400 mb-0.5 px-1">${m.sender} • ${m.time}</span>
-                    <div class="${m.incoming ? 'msgr-bubble-in' : 'msgr-bubble-out'} px-3.5 py-2 max-w-[82%] text-xs">
-                        ${m.text}
-                    </div>
-                </div>
-            `).join('');
-
-            box.innerHTML = `
-                <div class="msgr-shell rounded-2xl overflow-hidden mt-3">
-                    <div class="msgr-topbar px-4 py-2.5 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="text-xs sm:text-sm font-black text-white">${grp.name}</div>
-                            <div class="text-[10px] text-emerald-400">${grp.members.length} members • Хадгалагдана</div>
-                        </div>
-                        <button type="button" onclick="activeGroupChatId = null; renderActiveGroupChat();" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-white/5">
-                            Хаах
-                        </button>
-                    </div>
-                    <div class="max-h-48 overflow-y-auto p-3 space-y-2.5">${msgsHtml}</div>
-                    <form onsubmit="sendGroupChatMessage(event)" class="msgr-inputbar p-2.5 flex items-center gap-2">
-                        <input type="text" id="grp-chat-input" placeholder="Aa • Групп рүү бичих..."
-                               class="flex-1 bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none">
-                        <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full">
-                            Илгээх
-                        </button>
-                    </form>
-                </div>
-            `;
-        }
-
-        function renderAdminGroups() {
-            const listEl = document.getElementById('admin-groups-list');
-            const countEl = document.getElementById('admin-groups-count');
-            if (!listEl) return;
-            if (countEl) countEl.textContent = `${adminGroups.length} групп`;
-
-            if (adminGroups.length === 0) {
-                listEl.innerHTML = '<div class="text-xs text-zinc-500">Одоогоор нээсэн групп алга байна.</div>';
-                renderActiveGroupChat();
-                return;
-            }
-
-            listEl.innerHTML = adminGroups.map(g => `
-                <div class="bg-zinc-900/95 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
-                    <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-black text-emerald-300">${g.name}</span>
-                            <button type="button" onclick="deleteAdminGroup('${g.id}')" class="text-[11px] text-red-300 hover:underline">Устгах</button>
-                        </div>
-                        <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
-                        <div class="text-[11px] text-amber-200 mt-2">Гишүүд: ${g.members.join(', ')}</div>
-                    </div>
-                    <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
-                        💬 Группийн чат нээх
-                    </button>
-                </div>
-            `).join('');
-            renderActiveGroupChat();
-        }
-
-        function registerOrUpdateKnownUser(userObj, phone = "") {
-            if (!userObj || userObj.isAdmin) return;
-            const existing = knownUsers.find(u => u.email.toLowerCase() === userObj.email.toLowerCase());
-            if (existing) {
-                existing.name = userObj.name || existing.name;
-                existing.provider = userObj.provider || existing.provider;
-                if (phone) existing.phone = phone;
-                if (selectedAlbumPhotos.length > 0) {
-                    existing.photos = [...selectedAlbumPhotos, ...(existing.photos || [])];
-                }
-            } else {
-                knownUsers.unshift({
-                    name: userObj.name,
-                    email: userObj.email,
-                    provider: userObj.provider || "Хаяг",
-                    phone: phone || "Тодорхойгүй",
-                    bio: `${userObj.provider || "Хаяг"}-ээр нэвтэрсэн хэрэглэгч.`,
-                    photos: selectedAlbumPhotos.length > 0
-                        ? [...selectedAlbumPhotos]
-                        : ["https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&auto=format&fit=crop"]
-                });
-            }
-            if (!privateChats[userObj.email]) {
-                privateChats[userObj.email] = [
-                    { sender: "Систем", text: `${userObj.name} хаягтай хувийн чат нээгдлээ.`, time: "Одоо", incoming: true }
-                ];
-            }
-            saveStateToStorage();
-        }
-
-        function openUserProfileModal(emailOrName) {
-            let user = knownUsers.find(u =>
-                u.email.toLowerCase() === emailOrName.toLowerCase() ||
-                u.name.toLowerCase() === emailOrName.toLowerCase()
-            );
-            if (!user) {
-                const keyEmail = emailOrName.includes('@') ? emailOrName : `${emailOrName.toLowerCase().replace(/\s+/g, '.')}@user.mn`;
-                user = {
-                    name: emailOrName,
-                    email: keyEmail,
-                    provider: "Хэрэглэгчийн хаяг",
-                    phone: "Тодорхойгүй",
-                    bio: "Нэвтэрсэн / захиалга өгсөн хэрэглэгчийн хаяг.",
-                    photos: ["https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=400&auto=format&fit=crop"]
-                };
-                knownUsers.push(user);
-                saveStateToStorage();
-            }
-
-            activeChatUserEmail = user.email;
-            const userOrders = submittedOrders.filter(o =>
-                (o.userEmail && o.userEmail.toLowerCase() === user.email.toLowerCase()) ||
-                (o.customer && o.customer.toLowerCase() === user.name.toLowerCase())
-            );
-
-            document.getElementById('profile-modal-name').textContent = user.name;
-            document.getElementById('profile-modal-email').textContent = user.email;
-            document.getElementById('profile-modal-provider').textContent = user.provider;
-            document.getElementById('profile-modal-phone').textContent = user.phone || "Тодорхойгүй";
-            document.getElementById('profile-modal-bio').textContent = user.bio || "Мэдээлэл оруулаагүй.";
-            document.getElementById('dm-partner-name').textContent = user.name;
-
-            const albumEl = document.getElementById('profile-modal-album');
-            const photos = user.photos && user.photos.length > 0 ? user.photos : [];
-            albumEl.innerHTML = photos.length > 0
-                ? photos.map((src, i) => `
-                    <a href="${src}" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-zinc-700 hover:border-amber-300 bg-zinc-950">
-                        <img src="${src}" alt="Зургийн цомог ${i + 1}" class="w-full h-24 object-cover">
-                    </a>
-                `).join('')
-                : '<div class="col-span-full text-zinc-500 text-xs">Зургийн цомогт зураг алга.</div>';
-
-            const ordersEl = document.getElementById('profile-modal-orders');
-            if (userOrders.length === 0) {
-                ordersEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-zinc-400">Энэ хаягаас илгээсэн захиалга одоогоор алга.</div>';
-            } else {
-                ordersEl.innerHTML = userOrders.map(o => `
-                    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-2">
-                        <div class="flex justify-between font-bold text-white">
-                            <span>${o.id} • ${o.paid ? '✓ Төлбөр шилжүүлсэн' : '✕ Төлбөр шилжүүлээгүй'}</span>
-                            <span class="text-amber-300">${formatPrice(o.total)}</span>
-                        </div>
-                        <div class="text-emerald-300">${o.items}</div>
-                        <div class="text-zinc-400">Явуулсан бичлэг: <span class="text-amber-200 font-semibold">${o.mediaFiles || 'Сонгоогүй'}</span></div>
-                        ${o.videoUrl ? `<video src="${o.videoUrl}" controls playsinline preload="metadata" class="w-full max-h-48 rounded-lg bg-black border border-zinc-800"></video>` : ''}
-                        <div class="text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200 font-semibold">${o.receiptSummary || 'Хавсаргаагүй'}</span></div>
-                        ${o.receiptUrl ? `<img src="${o.receiptUrl}" alt="Баримт" class="max-h-44 rounded-lg border border-zinc-800">` : ''}
-                    </div>
-                `).join('');
-            }
-
-            clearChatAttachment();
-            renderPrivateChatMessages();
-            const modal = document.getElementById('user-profile-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function renderPrivateChatMessages() {
-            const listEl = document.getElementById('dm-messages-list');
-            if (!listEl || !activeChatUserEmail) return;
-            const msgs = privateChats[activeChatUserEmail] || [];
-            if (msgs.length === 0) {
-                listEl.innerHTML = '<div class="text-zinc-500 text-center py-4">Aa • Чат эхлүүлэхээр зурвас бичнэ үү.</div>';
-                return;
-            }
-            listEl.innerHTML = msgs.map(m => `
-                <div class="flex flex-col ${m.incoming ? 'items-start' : 'items-end'} space-y-1">
-                    <span class="text-[10px] text-zinc-400 px-1">${m.sender} • ${m.time}</span>
-                    <div class="${m.incoming ? 'msgr-bubble-in' : 'msgr-bubble-out'} px-3.5 py-2.5 max-w-[85%] space-y-1.5">
-                        ${m.text ? `<div>${m.text}</div>` : ''}
-                        ${m.mediaKind === 'image' && m.mediaUrl ? `<img src="${m.mediaUrl}" alt="${m.mediaName || 'Зураг'}" class="max-h-48 rounded-xl border border-white/15">` : ''}
-                        ${m.mediaKind === 'video' && m.mediaUrl ? `<video src="${m.mediaUrl}" controls playsinline preload="metadata" class="w-full max-h-52 rounded-xl bg-black border border-white/15"></video>` : ''}
-                    </div>
-                </div>
-            `).join('');
-            listEl.scrollTop = listEl.scrollHeight;
-        }
-
-        function sendQuickEmoji(emoji) {
-            const input = document.getElementById('dm-message-input');
-            if (!input) return;
-            input.value = input.value ? `${input.value} ${emoji}` : emoji;
-            input.focus();
-        }
-
-        function sendPrivateMessage(e) {
-            e.preventDefault();
-            if (!activeChatUserEmail) return;
-            const input = document.getElementById('dm-message-input');
-            const text = input.value.trim();
-            if (!text && !chatAttachment) return;
-
-            if (!privateChats[activeChatUserEmail]) {
-                privateChats[activeChatUserEmail] = [];
-            }
-            const senderLabel = currentUser
-                ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name)
-                : "Та";
-            const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
-
-            privateChats[activeChatUserEmail].push({
-                sender: senderLabel,
-                text,
-                mediaKind: chatAttachment ? chatAttachment.kind : null,
-                mediaUrl: chatAttachment ? chatAttachment.url : null,
-                mediaName: chatAttachment ? chatAttachment.name : null,
-                time: nowStr,
-                incoming: false
-            });
-            saveStateToStorage();
-
-            input.value = "";
-            clearChatAttachment();
-            renderPrivateChatMessages();
-        }
-
-        function closeUserProfileModal() {
-            stopCallSession(true);
-            const modal = document.getElementById('user-profile-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function renderUserDirectoryCards(containerId) {
-            const el = document.getElementById(containerId);
-            if (!el) return;
-            el.innerHTML = knownUsers.map(u => {
-                const safeEmail = u.email.replace(/'/g, "\\'");
-                const msgCount = (privateChats[u.email] || []).length;
-                const orderCount = submittedOrders.filter(o =>
-                    (o.userEmail && o.userEmail.toLowerCase() === u.email.toLowerCase()) ||
-                    (o.customer && o.customer.toLowerCase() === u.name.toLowerCase())
-                ).length;
-                return `
-                    <div onclick="openUserProfileModal('${safeEmail}')"
-                         class="cursor-pointer bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/60 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-sm font-black text-white">${u.name}</span>
-                                <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">${u.provider}</span>
-                            </div>
-                            <div class="text-xs text-amber-300 font-mono mt-1 break-all">${u.email}</div>
-                            <p class="text-xs text-zinc-400 mt-1.5">${u.bio}</p>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-purple-200 font-bold pt-2 border-t border-zinc-800">
-                            <span>💬 ${msgCount} зурвас • 📦 ${orderCount} захиалга</span>
-                            <span class="text-amber-300">Нэг дор харах →</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function setAuthActionMode(mode) {
-            authActionMode = mode;
-        }
+        /* Auth & Admin */
+        function setAuthActionMode(mode) { authActionMode = mode; }
 
         function setAdminStatusFilter(status) {
             adminStatusFilter = status;
             document.querySelectorAll('.admin-filter-btn').forEach(btn => {
                 const isActive = btn.getAttribute('data-status') === status;
-                if (isActive) {
-                    btn.className = "admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition";
-                } else {
-                    btn.className = "admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition";
-                }
+                btn.className = isActive
+                    ? "admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition"
+                    : "admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition";
             });
             renderAdminPanel();
         }
@@ -2223,14 +2221,12 @@
                 if (currentUser.isAdmin) {
                     adminSec.classList.remove('hidden');
                     userSec.classList.add('hidden');
-                    renderAdminGroups();
                 } else {
                     adminSec.classList.add('hidden');
                     userSec.classList.remove('hidden');
                     document.getElementById('user-history-subtitle').textContent =
                         `Нэвтэрсэн: ${currentUser.name} (${currentUser.email})`;
                     renderUserOrders();
-                    renderUserDirectoryCards('user-directory-list');
                 }
             } else {
                 label.textContent = "Нэвтрэх";
@@ -2238,6 +2234,7 @@
                 userSec.classList.add('hidden');
             }
             renderAdminPanel();
+            renderAllGroupsViews();
         }
 
         function renderUserOrders() {
@@ -2259,17 +2256,16 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
-                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Төлбөр шилжүүлсэн' : '✕ Төлбөр шилжүүлээгүй'}</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Хаанбанк төлбөр баталгаажсан (5022864630 • Edit1)' : '✕ Төлбөр баталгаажаагүй'}</span>
                             <span class="text-xs text-zinc-500">${ord.createdAt}</span>
                         </div>
                         <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
                     </div>
                     <div class="text-xs sm:text-sm font-bold text-white">${ord.items}</div>
-                    <div class="text-xs text-zinc-400">Фото/Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
+                    <div class="text-xs text-zinc-400">Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
                     ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-md max-h-48 rounded-xl bg-black border border-zinc-800"></video>` : ''}
-                    <div class="text-xs text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
-                    ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримт" class="max-h-44 rounded-xl border border-zinc-800">` : ''}
-                    <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span></div>
+                    <div class="text-xs text-zinc-400">Төлбөрийн баримтын зураг: <span class="text-emerald-200">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                    ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримтын зураг" class="max-h-48 rounded-xl border border-emerald-400/35">` : ''}
                 </div>
             `).join('');
         }
@@ -2288,41 +2284,32 @@
             } else {
                 box.classList.add('hidden');
             }
-
-            const modal = document.getElementById('auth-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            openModalById('auth-modal');
         }
 
         function closeAuthModal() {
-            const modal = document.getElementById('auth-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            closeModalById('auth-modal');
         }
 
         function completeLoginFlow(userObj) {
             currentUser = userObj;
-            registerOrUpdateKnownUser(userObj);
             saveStateToStorage();
             const custNameEl = document.getElementById('cust-name');
-            if (custNameEl && !custNameEl.value.trim()) {
-                custNameEl.value = userObj.name;
-            }
+            if (custNameEl && !custNameEl.value.trim()) custNameEl.value = userObj.name;
             updateAuthUI();
             closeAuthModal();
 
             if (userObj.isAdmin) {
-                const sec = document.getElementById('admin-panel-section');
-                sec.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('admin-panel-section').scrollIntoView({ behavior: 'smooth' });
             } else if (!pendingItemSelection) {
-                const userSec = document.getElementById('user-orders-section');
-                userSec.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('user-orders-section').scrollIntoView({ behavior: 'smooth' });
             }
 
             if (pendingItemSelection) {
                 const chosen = pendingItemSelection;
                 pendingItemSelection = null;
-                addToCart(chosen.name, chosen.price, chosen.openCartAfter !== false);
+                addToCart(chosen.name, chosen.price, false);
+                openCartWithReminder();
             }
         }
 
@@ -2383,14 +2370,12 @@
                 const sec = document.getElementById('admin-panel-section');
                 sec.classList.remove('hidden');
                 renderAdminPanel();
-                renderAdminGroups();
+                renderAllGroupsViews();
                 sec.scrollIntoView({ behavior: 'smooth' });
                 return;
             }
             const emailEl = document.getElementById('auth-email');
-            if (emailEl && !emailEl.value) {
-                emailEl.value = ADMIN_EMAIL;
-            }
+            if (emailEl && !emailEl.value) emailEl.value = ADMIN_EMAIL;
             openAuthModal(null);
         }
 
@@ -2409,14 +2394,15 @@
                 phone: "94429589",
                 mediaFiles: "gallery_video_01.mp4 (31.0 MB)",
                 videoUrl: "",
-                receiptSummary: "receipt_sample.jpg (310.0 KB)",
+                receiptSummary: "khanbank_receipt_sample.jpg (310.0 KB)",
                 receiptUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop",
                 items: "1. TikTok / Reels Pro хурдан эдит x1",
                 total: 80750,
                 note: "Шинэ жилийн про эффект",
-                paid: false,
+                paid: true,
                 createdAt: "Дөнгөж сая"
             });
+            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
             saveStateToStorage();
             renderAdminPanel();
         }
@@ -2451,10 +2437,6 @@
             document.getElementById('admin-unpaid-orders').textContent = String(unpaidOrders);
             document.getElementById('admin-total-amount').textContent = formatPrice(totalAmount);
 
-            const usersCountEl = document.getElementById('admin-users-count');
-            if (usersCountEl) usersCountEl.textContent = `${knownUsers.length} хаяг`;
-            renderUserDirectoryCards('admin-users-list');
-
             const searchInput = document.getElementById('admin-search-input');
             const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
@@ -2462,8 +2444,7 @@
                 if (adminStatusFilter === 'paid' && !ord.paid) return false;
                 if (adminStatusFilter === 'unpaid' && ord.paid) return false;
                 if (!query) return true;
-                const haystack = `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.receiptSummary || ''} ${ord.userEmail || ''}`.toLowerCase();
-                return haystack.includes(query);
+                return `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.receiptSummary || ''}`.toLowerCase().includes(query);
             });
 
             if (filteredOrders.length === 0) {
@@ -2471,46 +2452,41 @@
                 return;
             }
 
-            listEl.innerHTML = filteredOrders.map(ord => {
-                const safePartner = (ord.userEmail || ord.customer || '').replace(/'/g, "\\'");
-                return `
-                    <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                        <div class="space-y-2 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
-                                <span class="text-sm font-black text-white">${ord.customer}</span>
-                                <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
-                                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Төлбөр шилжүүлсэн' : '✕ Төлбөр шилжүүлээгүй'}</span>
-                            </div>
-                            <div class="text-xs text-emerald-300 font-semibold">${ord.items}</div>
-                            <div class="text-xs text-zinc-400">Явуулсан бичлэг: <span class="text-amber-200 font-semibold">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
-                            ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-sm max-h-44 rounded-xl bg-black border border-zinc-800"></video>` : ''}
-                            <div class="text-xs text-zinc-400">Төлбөрийн баримт: <span class="text-emerald-200 font-semibold">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
-                            ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримт" class="max-h-40 rounded-xl border border-zinc-800">` : ''}
-                            <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
+            listEl.innerHTML = filteredOrders.map(ord => `
+                <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                    <div class="space-y-2 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
+                            <span class="text-sm font-black text-white">${ord.customer}</span>
+                            <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Хаанбанк 5022864630 (Edit1) төлбөр баталгаажсан' : '✕ Төлбөр дутуу / шалгах'}</span>
                         </div>
-                        <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
-                            <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="toggleOrderPaymentStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                    ${ord.paid ? 'Шилжүүлээгүй болгох' : 'Шилжүүлсэн болгох'}
-                                </button>
-                                <button type="button" onclick="openUserProfileModal('${safePartner}')" class="bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                    💬 Хаяг & Чат
-                                </button>
-                                <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                    Устгах
-                                </button>
-                            </div>
+                        <div class="text-xs text-emerald-300 font-semibold">${ord.items}</div>
+                        <div class="text-xs text-zinc-400">Бичлэг: <span class="text-amber-200 font-semibold">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
+                        ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-sm max-h-44 rounded-xl bg-black border border-zinc-800"></video>` : ''}
+                        <div class="text-xs text-zinc-400">Төлбөрийн баримтын зураг: <span class="text-emerald-200 font-semibold">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                        ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримтын зураг" class="max-h-44 rounded-xl border border-emerald-400/35">` : ''}
+                        <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
+                    </div>
+                    <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
+                        <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="toggleOrderPaymentStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                ${ord.paid ? 'Баталгаагүй болгох' : 'Төлбөр баталгаажуулах'}
+                            </button>
+                            <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                                Устгах
+                            </button>
                         </div>
                     </div>
-                `;
-            }).join('');
+                </div>
+            `).join('');
         }
 
         function selectAmountAndPromptLogin(name, price) {
             if (currentUser) {
-                addToCart(name, price, true);
+                addToCart(name, price, false);
+                openCartWithReminder();
             } else {
                 openAuthModal({ name, price, openCartAfter: true });
             }
@@ -2565,9 +2541,7 @@
         function calculateTotals() {
             const expandedPrices = [];
             for (const item of cart) {
-                for (let i = 0; i < item.qty; i++) {
-                    expandedPrices.push(item.price);
-                }
+                for (let i = 0; i < item.qty; i++) expandedPrices.push(item.price);
             }
             const totalUnits = expandedPrices.length;
             const subtotal = expandedPrices.reduce((sum, p) => sum + p, 0);
@@ -2576,9 +2550,7 @@
             let freeDiscount = 0;
             if (freeCount > 0) {
                 const sortedAsc = [...expandedPrices].sort((a, b) => a - b);
-                for (let i = 0; i < freeCount; i++) {
-                    freeDiscount += sortedAsc[i];
-                }
+                for (let i = 0; i < freeCount; i++) freeDiscount += sortedAsc[i];
             }
 
             const afterFree = Math.max(0, subtotal - freeDiscount);
@@ -2594,9 +2566,7 @@
             const afterPlay = Math.max(0, afterBaseDiscount - playDiscount);
 
             const quizScore = getQuizCorrectCount();
-            const hasQuizBonus = quizScore >= 25 && totalUnits > 0;
-            const quizDiscount = hasQuizBonus ? Math.round(afterPlay * 0.05) : 0;
-
+            const quizDiscount = (quizScore >= 25 && totalUnits > 0) ? Math.round(afterPlay * 0.05) : 0;
             const total = Math.max(0, afterPlay - quizDiscount);
             return { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total };
         }
@@ -2632,7 +2602,7 @@
             } else {
                 const needMore = 4 - (totalUnits % 4);
                 banner.innerHTML = totalUnits > 0
-                    ? `🎁 3+1 урамшуулалд дахиад <b>${needMore}</b> багц нэмбэл 1 багц <b>ҮНЭГҮЙ</b>! Бүх захиалга <b>5% хямдралтай</b>.`
+                    ? `🎁 3+1 урамшуулалд дахиад <b>${needMore}</b> багц нэмбэл 1 багц <b>ҮНЭГҮЙ</b>! Бүх захиалгад <b>5% хямдралтай</b>.`
                     : `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
             }
 
@@ -2640,34 +2610,28 @@
 
             const freeRow = document.getElementById('promo-free-row');
             if (freeDiscount > 0) {
-                freeRow.classList.remove('hidden');
-                freeRow.classList.add('flex');
+                freeRow.classList.remove('hidden'); freeRow.classList.add('flex');
                 document.getElementById('cart-free-discount').textContent = `-${formatPrice(freeDiscount)}`;
             } else {
-                freeRow.classList.add('hidden');
-                freeRow.classList.remove('flex');
+                freeRow.classList.add('hidden'); freeRow.classList.remove('flex');
             }
 
             document.getElementById('cart-percent-discount').textContent = `-${formatPrice(percentDiscount)}`;
 
             const playRow = document.getElementById('play-bonus-row');
             if (playDiscount > 0) {
-                playRow.classList.remove('hidden');
-                playRow.classList.add('flex');
-                document.getElementById('cart-play-discount').textContent = `-${formatPrice(playDiscount)}`;
+                playRow.classList.remove('hidden'); playRow.classList.add('flex');
+                document.getElementById('play-bonus-discount').textContent = `-${formatPrice(playDiscount)}`;
             } else {
-                playRow.classList.add('hidden');
-                playRow.classList.remove('flex');
+                playRow.classList.add('hidden'); playRow.classList.remove('flex');
             }
 
             const quizRow = document.getElementById('quiz-discount-row');
             if (quizDiscount > 0) {
-                quizRow.classList.remove('hidden');
-                quizRow.classList.add('flex');
+                quizRow.classList.remove('hidden'); quizRow.classList.add('flex');
                 document.getElementById('cart-quiz-discount').textContent = `-${formatPrice(quizDiscount)}`;
             } else {
-                quizRow.classList.add('hidden');
-                quizRow.classList.remove('flex');
+                quizRow.classList.add('hidden'); quizRow.classList.remove('flex');
             }
 
             document.getElementById('cart-total').textContent = formatPrice(total);
@@ -2677,40 +2641,26 @@
             renderCart();
             const modal = document.getElementById('cart-modal');
             if (forceOpen) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                modal.classList.remove('hidden'); modal.classList.add('flex');
                 return;
             }
-            modal.classList.toggle('hidden');
-            modal.classList.toggle('flex');
+            modal.classList.toggle('hidden'); modal.classList.toggle('flex');
         }
 
-        function addToCart(name, price, openDrawer = true) {
+        function addToCart(name, price, openDrawer = false) {
             const numericPrice = Number(price);
             if (!name || Number.isNaN(numericPrice)) return;
             const existing = cart.find(item => item.name === name);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ name: String(name), price: numericPrice, qty: 1 });
-            }
+            if (existing) existing.qty += 1;
+            else cart.push({ name: String(name), price: numericPrice, qty: 1 });
             renderCart();
-            const badge = document.getElementById('cart-count');
-            if (badge) {
-                badge.classList.add('scale-125');
-                setTimeout(() => badge.classList.remove('scale-125'), 200);
-            }
-            if (openDrawer) {
-                toggleCart(true);
-            }
+            if (openDrawer) openCartWithReminder();
         }
 
         function changeQty(index, delta) {
             if (!cart[index]) return;
             cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
+            if (cart[index].qty <= 0) cart.splice(index, 1);
             renderCart();
         }
 
@@ -2763,7 +2713,6 @@
             input.value = term;
             renderServicesGrid();
         }
-
         function clearServiceSearch() {
             const input = document.getElementById('service-search-input');
             if (!input) return;
@@ -2786,8 +2735,7 @@
             const filtered = services.filter(s => {
                 if (!query) return true;
                 const salePrice = discountedPrice(s.price);
-                const searchable = `${s.id} ${s.name} ${s.desc} ${s.price} ${salePrice}`.toLowerCase();
-                return searchable.includes(query);
+                return `${s.id} ${s.name} ${s.desc} ${s.price} ${salePrice}`.toLowerCase().includes(query);
             });
 
             if (countLabel) {
@@ -2840,41 +2788,30 @@
             }).join('');
         }
 
-        /* Game & Gift Box Rewards */
+        /* Game & Gift Box */
         function updatePlayBonusUI() {
-            const textEl = document.getElementById('active-bonus-text');
             const rowEl = document.getElementById('play-bonus-row');
             const labelEl = document.getElementById('play-bonus-label');
             if (!playBonus) {
-                textEl.textContent = "Одоогоор тоглоом/бэлгийн урамшуулал хожоогүй байна.";
-                rowEl.classList.add('hidden');
-                rowEl.classList.remove('flex');
+                rowEl.classList.add('hidden'); rowEl.classList.remove('flex');
             } else {
-                textEl.textContent = `Идэвхтэй шагнал: ${playBonus.title}`;
                 labelEl.textContent = `🎁 ${playBonus.title}:`;
-                rowEl.classList.remove('hidden');
-                rowEl.classList.add('flex');
+                rowEl.classList.remove('hidden'); rowEl.classList.add('flex');
             }
             renderCart();
         }
 
-        let gameInterval = null;
-        let spawnInterval = null;
-        let gameScore = 0;
-        let gameTimeLeft = 12;
+        let gameInterval = null, spawnInterval = null, gameScore = 0, gameTimeLeft = 12;
 
         function startStarGame() {
-            clearInterval(gameInterval);
-            clearInterval(spawnInterval);
-            gameScore = 0;
-            gameTimeLeft = 12;
+            clearInterval(gameInterval); clearInterval(spawnInterval);
+            gameScore = 0; gameTimeLeft = 12;
             document.getElementById('game-score').textContent = '0';
             document.getElementById('game-timer').textContent = 'Хугацаа: 12с';
 
             const arena = document.getElementById('game-arena');
             arena.querySelectorAll('.target-item').forEach(el => el.remove());
-            const overlay = document.getElementById('game-overlay');
-            overlay.classList.add('hidden');
+            document.getElementById('game-overlay').classList.add('hidden');
 
             spawnInterval = setInterval(() => {
                 if (gameTimeLeft <= 0) return;
@@ -2905,8 +2842,7 @@
         }
 
         function finishStarGame(won) {
-            clearInterval(gameInterval);
-            clearInterval(spawnInterval);
+            clearInterval(gameInterval); clearInterval(spawnInterval);
             const arena = document.getElementById('game-arena');
             arena.querySelectorAll('.target-item').forEach(el => el.remove());
             const overlay = document.getElementById('game-overlay');
@@ -2978,7 +2914,7 @@
                     else cls = "bg-zinc-900/50 border-zinc-800 text-zinc-500";
                 }
                 return `
-                    <button type="button" onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3.5 text-xs sm:text-sm transition flex items-center gap-2.5 ${cls}">
+                    <button type="button" onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3 text-xs transition flex items-center gap-2.5 ${cls}">
                         <span class="w-6 h-6 rounded-lg bg-zinc-950/80 border border-current/30 flex items-center justify-center font-black text-xs shrink-0">${optionLetters[idx]}</span>
                         <span>${optText}</span>
                     </button>
@@ -2989,21 +2925,14 @@
             if (chosen !== undefined) {
                 fb.classList.remove('hidden');
                 if (chosen === item.ans) {
-                    fb.className = "mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-200";
+                    fb.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-200";
                     fb.textContent = `✓ Зөв! (${optionLetters[item.ans]})`;
                 } else {
-                    fb.className = "mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold bg-red-950/70 border border-red-500/40 text-red-200";
+                    fb.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-red-950/70 border border-red-500/40 text-red-200";
                     fb.textContent = `✕ Буруу. Зөв хариулт: ${optionLetters[item.ans]} — ${item.opts[item.ans]}`;
                 }
             } else {
                 fb.classList.add('hidden');
-            }
-
-            const bonusMsg = document.getElementById('quiz-bonus-msg');
-            if (score >= 25) {
-                bonusMsg.innerHTML = `🎉 Та <b>${score}/35</b> оноо авч <b>+5% нэмэлт хямдрал</b> идэвхжүүллээ!`;
-            } else {
-                bonusMsg.innerHTML = `Одоогийн оноо: <b>${score}/35</b>. <b>25+</b> оноо авбал сагсанд <b>+5% нэмэлт хямдрал</b> нэмэгдэнэ.`;
             }
 
             const numGrid = document.getElementById('q-number-grid');
@@ -3016,42 +2945,29 @@
                         : "bg-red-600/30 border-red-400 text-red-200 font-bold";
                 }
                 if (i === currentQIndex) btnCls += " ring-2 ring-amber-300 text-white";
-                return `<button type="button" onclick="goToQuestion(${i})" class="py-1.5 rounded-lg border text-[11px] font-mono transition ${btnCls}">${i + 1}</button>`;
+                return `<button type="button" onclick="goToQuestion(${i})" class="py-1 rounded-lg border text-[11px] font-mono transition ${btnCls}">${i + 1}</button>`;
             }).join('');
 
             renderCart();
         }
 
-        function answerQuiz(optIdx) {
-            userAnswers[currentQIndex] = optIdx;
-            renderQuizQuestion();
-        }
-        function prevQuestion() {
-            currentQIndex = (currentQIndex - 1 + quizQuestions.length) % quizQuestions.length;
-            renderQuizQuestion();
-        }
-        function nextQuestion() {
-            currentQIndex = (currentQIndex + 1) % quizQuestions.length;
-            renderQuizQuestion();
-        }
-        function goToQuestion(idx) {
-            currentQIndex = idx;
-            renderQuizQuestion();
-        }
-        function jumpToRandomQuestion() {
-            currentQIndex = Math.floor(Math.random() * quizQuestions.length);
-            renderQuizQuestion();
-        }
+        function answerQuiz(optIdx) { userAnswers[currentQIndex] = optIdx; renderQuizQuestion(); }
+        function prevQuestion() { currentQIndex = (currentQIndex - 1 + quizQuestions.length) % quizQuestions.length; renderQuizQuestion(); }
+        function nextQuestion() { currentQIndex = (currentQIndex + 1) % quizQuestions.length; renderQuizQuestion(); }
+        function goToQuestion(idx) { currentQIndex = idx; renderQuizQuestion(); }
+        function jumpToRandomQuestion() { currentQIndex = Math.floor(Math.random() * quizQuestions.length); renderQuizQuestion(); }
 
         loadStateFromStorage();
+        renderHubSlide();
+        startHubAutoRotation();
         renderTrendingNews();
         startNewsAutoRotation();
         renderServicesGrid();
         renderQuizQuestion();
         renderCart();
         updateAuthUI();
-        renderAdminGroups();
 
+        /* Checkout with Accurate KhanBank Transfer Verification & Real Receipt Image */
         function checkoutOrder() {
             if (cart.length === 0) {
                 alert('Та эхлээд дор хаяж нэг эдитийн төрөл эсвэл сургалт сонгож сагсална уу.');
@@ -3061,17 +2977,11 @@
             const phone = document.getElementById('cust-phone').value.trim() || 'Тодорхойгүй';
             const note = document.getElementById('cust-note').value.trim() || 'Байхгүй';
             const userEmail = currentUser ? currentUser.email : `${name.toLowerCase().replace(/\s+/g, '.')}@user.mn`;
+            const confirmedCheckbox = document.getElementById('khan-transfer-confirmed');
+            const isConfirmedByCheckbox = confirmedCheckbox ? Boolean(confirmedCheckbox.checked) : false;
 
-            if (currentUser && !currentUser.isAdmin) {
-                registerOrUpdateKnownUser(currentUser, phone);
-            } else if (name !== 'Тодорхойгүй') {
-                registerOrUpdateKnownUser({
-                    name,
-                    email: userEmail,
-                    provider: 'Захиалгын хаяг',
-                    isAdmin: false
-                }, phone);
-            }
+            const hasReceiptImg = Boolean(selectedReceiptUrl);
+            const khanTransferVerified = hasReceiptImg && isConfirmedByCheckbox;
 
             const { subtotal, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total } = calculateTotals();
             const lines = cart.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n');
@@ -3088,12 +2998,40 @@
                 items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
                 total,
                 note,
-                paid: Boolean(selectedReceiptUrl),
+                paid: khanTransferVerified,
                 createdAt: "Дөнгөж сая"
             });
+
+            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
             saveStateToStorage();
             renderAdminPanel();
             renderUserOrders();
+
+            const statusEl = document.getElementById('success-khan-status');
+            let khanVerificationLine = "";
+            if (khanTransferVerified) {
+                khanVerificationLine = `ХААНБАНК ТӨЛБӨР БАТАЛГААЖСАН: Данс ${KHAN_ACCOUNT} (${KHAN_RECEIVER}), утга "${KHAN_PURPOSE}", баримтын зураг хавсаргасан.`;
+                statusEl.className = "text-xs font-bold text-emerald-300";
+                statusEl.textContent = `✓ Хаанбанкны ${KHAN_ACCOUNT} дансанд (${KHAN_RECEIVER}, утга: ${KHAN_PURPOSE}) төлбөр шилжүүлснийг баримтын зурагтай нь баталгаажууллаа.`;
+            } else if (!hasReceiptImg && isConfirmedByCheckbox) {
+                khanVerificationLine = `ХААНБАНК ТӨЛБӨР ДУТУУ ТОДОРХОЙЛОГДЛОО: Төлбөр шилжүүлсэн гэж тэмдэглэсэн боловч баримтын зураг хавсаргаагүй байна.`;
+                statusEl.className = "text-xs font-bold text-amber-300";
+                statusEl.textContent = "⚠ Төлбөр шилжүүлсэн гэж тэмдэглэсэн ч баримтын зураг оруулаагүй тул админ шалгана.";
+            } else {
+                khanVerificationLine = `ХААНБАНК ТӨЛБӨР ХИЙГДЭЭГҮЙ / БАТАЛГААЖААГҮЙ: Данс ${KHAN_ACCOUNT} (${KHAN_RECEIVER}), утга "${KHAN_PURPOSE}".`;
+                statusEl.className = "text-xs font-bold text-red-300";
+                statusEl.textContent = `✕ Хаанбанкны ${KHAN_ACCOUNT} дансанд төлбөр хийсэн эсэх баталгаажаагүй байна (баримтын зураг болон баталгаажуулалт шаардлагатай).`;
+            }
+
+            const receiptWrap = document.getElementById('success-receipt-image-wrap');
+            const receiptImg = document.getElementById('success-receipt-img');
+            if (selectedReceiptUrl) {
+                receiptImg.src = selectedReceiptUrl;
+                receiptWrap.classList.remove('hidden');
+            } else {
+                receiptWrap.classList.add('hidden');
+                receiptImg.removeAttribute('src');
+            }
 
             let discountSummary = `5% хямдрал: -${formatPrice(percentDiscount)}`;
             if (freeDiscount > 0) discountSummary += `\n3+1 бэлэг багц: -${formatPrice(freeDiscount)}`;
@@ -3104,9 +3042,8 @@
 `🎄 PIZI guugii edit PRO - ЗАХИАЛГА 🎄
 Захиалагч: ${name}
 Утас: ${phone}
-Сургалтын хуваарь: ${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}
-Фото/Бичлэг: ${selectedMediaFilesSummary}
-Төлбөрийн баримт: ${selectedReceiptSummary}
+${khanVerificationLine}
+Бичлэг: ${selectedMediaFilesSummary}
 
 Сонгосон зүйлс:
 ${lines}
@@ -3115,31 +3052,23 @@ ${lines}
 ${discountSummary}
 Нийт төлөх: ${formatPrice(total)}
 
-Төлбөр шилжүүлэх (Хаанбанк):
-Данс: ${KHAN_ACCOUNT}
-Хүлээн авагч: ${KHAN_RECEIVER}
-Гүйлгээний утга: ${KHAN_PURPOSE}
-
+Хаанбанк: Данс ${KHAN_ACCOUNT} • ${KHAN_RECEIVER} • Утга: ${KHAN_PURPOSE}
 Тайлбар: ${note}`;
 
             document.getElementById('order-summary-text').value = summary;
-            const successModal = document.getElementById('success-modal');
-            successModal.classList.remove('hidden');
-            successModal.classList.add('flex');
+            openModalById('success-modal');
         }
 
         function copyOrderText() {
             const textarea = document.getElementById('order-summary-text');
             textarea.select();
             navigator.clipboard.writeText(textarea.value).then(() => {
-                alert('Захиалгын мэдээлэл хуулагдлаа! Хаанбанкны лого эсвэл Facebook товчоор илгээгээрэй.');
+                alert('Захиалгын мэдээлэл хуулагдлаа!');
             });
         }
 
         function closeSuccessModal() {
-            const modal = document.getElementById('success-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            closeModalById('success-modal');
         }
     </script>
 </body>
