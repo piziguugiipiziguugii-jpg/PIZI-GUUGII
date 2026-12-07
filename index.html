@@ -3,56 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI guugii edit | Pro Эдит Сургалт & 100 Шуугиантай Мэдээ 🎄✨</title>
+    <title>PIZI guugii edit | ULTRA PRO Эдит, Сайт & 100 Мэдээ 🎄✨</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
         body {
             font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at top, #430a24 0%, #09090b 50%, #031f16 100%);
+            background:
+                radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.24), transparent 36%),
+                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22), transparent 38%),
+                radial-gradient(circle at 50% 0%, #4c0b29 0%, #090910 52%, #031d16 100%);
             color: #ffffff;
             scroll-behavior: smooth;
             overflow-x: hidden;
         }
         .festive-glow {
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.8), 0 0 40px rgba(239, 68, 68, 0.58), 0 0 60px rgba(16, 185, 129, 0.35);
+            text-shadow: 0 0 18px rgba(250, 204, 21, 0.85), 0 0 42px rgba(239, 68, 68, 0.62), 0 0 70px rgba(56, 189, 248, 0.35);
         }
-        .festive-card {
-            background: linear-gradient(160deg, rgba(32, 24, 42, 0.94), rgba(14, 15, 24, 0.95));
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(250, 204, 21, 0.38);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5);
-            transition: all 0.28s ease;
+        .pro-glass-card {
+            background: linear-gradient(155deg, rgba(38, 22, 54, 0.92), rgba(14, 15, 28, 0.96) 55%, rgba(8, 36, 32, 0.9));
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(250, 204, 21, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px rgba(0, 0, 0, 0.58);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .festive-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(239, 68, 68, 0.34), 0 0 20px rgba(250, 204, 21, 0.34);
+        .pro-glass-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 0 34px rgba(250, 204, 21, 0.35), 0 0 50px rgba(236, 72, 153, 0.22);
             border-color: #fde047;
         }
-        .pro-festive-border {
+        .ultra-pro-hero {
             position: relative;
-            background: linear-gradient(135deg, rgba(136, 19, 55, 0.62), rgba(17, 17, 26, 0.96), rgba(6, 78, 59, 0.62));
-            border: 1.5px solid rgba(250, 204, 21, 0.72);
-            box-shadow: 0 0 45px rgba(250, 204, 21, 0.2), 0 0 75px rgba(239, 68, 68, 0.16), inset 0 0 30px rgba(250, 204, 21, 0.1);
+            background: linear-gradient(130deg, rgba(159, 18, 57, 0.68), rgba(16, 15, 32, 0.96) 48%, rgba(4, 120, 87, 0.62));
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 55px rgba(250, 204, 21, 0.24), 0 0 90px rgba(244, 63, 94, 0.2), inset 0 0 36px rgba(250, 204, 21, 0.12);
+        }
+        .ultra-pro-hero::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #34d399, #fde047);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
         }
         .schedule-square-box {
-            background: linear-gradient(145deg, rgba(88, 12, 34, 0.78), rgba(15, 23, 42, 0.94), rgba(6, 78, 59, 0.78));
-            border: 2px solid rgba(250, 204, 21, 0.78);
-            box-shadow: 0 0 26px rgba(250, 204, 21, 0.24), inset 0 0 20px rgba(250, 204, 21, 0.1);
-            position: relative;
+            background: linear-gradient(145deg, rgba(136, 19, 55, 0.82), rgba(15, 23, 42, 0.95), rgba(6, 95, 70, 0.82));
+            border: 2px solid rgba(250, 204, 21, 0.85);
+            box-shadow: 0 0 32px rgba(250, 204, 21, 0.32), inset 0 0 22px rgba(250, 204, 21, 0.14);
         }
         .menu-pill {
-            background: rgba(11, 11, 18, 0.85);
-            border: 1px solid rgba(250, 204, 21, 0.42);
+            background: linear-gradient(145deg, rgba(18, 16, 30, 0.92), rgba(29, 20, 44, 0.9));
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
             transition: all 0.22s ease;
         }
         .menu-pill:hover {
             border-color: #fde047;
-            background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(16, 185, 129, 0.25));
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.42), rgba(16, 185, 129, 0.32));
             transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(250, 204, 21, 0.25);
+            box-shadow: 0 10px 24px rgba(250, 204, 21, 0.28);
         }
         .msgr-shell {
             background: linear-gradient(180deg, #1b1730 0%, #141224 55%, #19162b 100%);
@@ -101,36 +117,36 @@
             padding: 0 8px;
         }
         .bulb {
-            width: 10px;
-            height: 14px;
+            width: 11px;
+            height: 15px;
             border-radius: 50%;
             position: relative;
-            animation: blink-bulb 1.4s infinite alternate ease-in-out;
+            animation: blink-bulb 1.35s infinite alternate ease-in-out;
         }
         .bulb::before {
             content: '';
             position: absolute;
             top: -4px;
             left: 2px;
-            width: 6px;
+            width: 7px;
             height: 4px;
             background: #27272a;
             border-radius: 2px 2px 0 0;
         }
-        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
-        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.35s; }
-        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 12px #10b981; animation-delay: 0.7s; }
-        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.05s; }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 14px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 14px #facc15; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 0 14px #10b981; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.05s; }
         @keyframes blink-bulb {
             0% { opacity: 0.45; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.18); }
+            100% { opacity: 1; transform: scale(1.22); }
         }
         @keyframes twinkle-star {
-            0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
+            0%, 100% { opacity: 0.3; transform: scale(0.88) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.28) rotate(18deg); }
         }
         .twinkle {
-            animation: twinkle-star 2.2s infinite ease-in-out;
+            animation: twinkle-star 2.1s infinite ease-in-out;
         }
         @keyframes bounce-gift {
             0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -144,14 +160,14 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .news-slide-anim {
-            animation: fadeSlideNews 0.55s ease forwards;
+            animation: fadeSlideNews 0.5s ease forwards;
         }
         @keyframes wishGlow {
-            0%, 100% { box-shadow: 0 0 18px rgba(250, 204, 21, 0.35), 0 0 32px rgba(16, 185, 129, 0.25); }
-            50% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.8), 0 0 48px rgba(236, 72, 153, 0.45); }
+            0%, 100% { box-shadow: 0 0 22px rgba(250, 204, 21, 0.55), 0 0 38px rgba(16, 185, 129, 0.35); }
+            50% { box-shadow: 0 0 34px rgba(250, 204, 21, 0.95), 0 0 56px rgba(236, 72, 153, 0.55); }
         }
         .wish-completed-glow {
-            animation: wishGlow 2.4s infinite ease-in-out;
+            animation: wishGlow 2.2s infinite ease-in-out;
         }
     </style>
 </head>
@@ -167,7 +183,7 @@
         const COURSE_SCHEDULE_TIME = "20:00 PM";
         const ADMIN_EMAIL = "piziguugiipiziguugii@gmail.com";
         const ADMIN_PASSWORD = "Gunchin1234@";
-        const STORAGE_KEY = "PIZI_GUUGII_EDIT_PRO_V5_STATE";
+        const STORAGE_KEY = "PIZI_GUUGII_EDIT_ULTRA_PRO_V6_STATE";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -182,12 +198,12 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/35">
+    <nav class="fixed w-full z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-400/40 shadow-lg shadow-black/50">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-2">
             <a href="#" class="text-base sm:text-xl font-black tracking-wider flex items-center gap-1.5 shrink-0">
-                <span>🎄</span>
-                <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
-                    PIZI guugii edit
+                <span class="twinkle">🎄</span>
+                <span class="bg-gradient-to-r from-amber-300 via-pink-400 to-emerald-400 bg-clip-text text-transparent">
+                    PIZI guugii ULTRA PRO
                 </span>
             </a>
 
@@ -196,9 +212,9 @@
                     <span>🎓</span>
                     <span>Сургалт (2,4 • 20:00 PM)</span>
                 </a>
-                <a href="#services" class="hidden lg:inline-flex items-center gap-1 bg-zinc-800/80 hover:bg-zinc-700 border border-amber-400/25 text-amber-200 px-3 py-2 rounded-full font-semibold text-xs transition">
-                    <span>🔍</span>
-                    <span>15 Эдит</span>
+                <a href="#website-creation-section" class="hidden lg:inline-flex items-center gap-1 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-200 px-3 py-2 rounded-full font-bold text-xs transition">
+                    <span>🌐</span>
+                    <span>5 Төрлийн Сайт</span>
                 </a>
 
                 <button type="button" onclick="openAdminMenu()"
@@ -219,7 +235,7 @@
                     <span>Дуу</span>
                 </button>
 
-                <button type="button" onclick="openCartWithReminder()" class="relative bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-95 text-white px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-lg shadow-red-600/35">
+                <button type="button" onclick="openCartWithReminder()" class="relative bg-gradient-to-r from-red-600 via-pink-600 to-amber-500 hover:opacity-95 text-white px-3.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-lg shadow-red-600/35">
                     <i class="fas fa-gift"></i>
                     <span>Сагс</span>
                     <span id="cart-count" class="bg-white text-red-700 text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -228,42 +244,44 @@
         </div>
     </nav>
 
-    <!-- Decorated Pro Intro Menu & Hero -->
+    <!-- Ultra PRO Hero -->
     <header class="pt-32 pb-6 px-4 max-w-6xl mx-auto">
-        <div class="pro-festive-border rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+        <div class="ultra-pro-hero rounded-3xl p-6 sm:p-9 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-amber-300 mb-3">
-                <span>✨🔔❄️ PRO ШИНЭ ЖИЛИЙН ХУВИЛБАР • 100 МЭДЭЭ • ХҮСЛИЙН САМБАР • ГРУПП ЧАТ ❄️🔔✨</span>
+                <span>👑✨🎄 ULTRA PRO EDITION • 5 ТӨРЛИЙН САЙТ • 15 ЭДИТ • 100 МЭДЭЭ 🎄✨👑</span>
                 <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">СУРГАЛТ: 2, 4-Р ӨДӨР • 20:00 PM</span>
             </div>
 
-            <div class="flex justify-between max-w-4xl mx-auto px-2 pointer-events-none select-none mb-1">
-                <span class="text-2xl twinkle">🎄</span>
-                <span class="text-2xl twinkle" style="animation-delay: 0.4s;">✨</span>
-                <span class="text-2xl twinkle" style="animation-delay: 0.8s;">🔔</span>
-                <span class="text-2xl twinkle" style="animation-delay: 1.2s;">❄️</span>
-                <span class="text-2xl twinkle" style="animation-delay: 1.6s;">🎁</span>
+            <div class="flex justify-between max-w-4xl mx-auto px-2 pointer-events-none select-none mb-2">
+                <span class="text-2xl twinkle">👑</span>
+                <span class="text-2xl twinkle" style="animation-delay: 0.35s;">🎄</span>
+                <span class="text-2xl twinkle" style="animation-delay: 0.7s;">✨</span>
+                <span class="text-2xl twinkle" style="animation-delay: 1.05s;">🔔</span>
+                <span class="text-2xl twinkle" style="animation-delay: 1.4s;">💎</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-center leading-tight mb-3">
-                Pro Шинэ жилийн <span class="bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent festive-glow">Эдит Сургалт & Үйлчилгээ</span>
+                <span class="bg-gradient-to-r from-amber-200 via-pink-400 to-emerald-300 bg-clip-text text-transparent festive-glow">
+                    ULTRA PRO Эдит, Сургалт & Вэб Сайт
+                </span>
             </h1>
             <p class="text-zinc-300 text-xs sm:text-base text-center max-w-2xl mx-auto mb-6">
-                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Эдит хийлгэх тусам хүслийн самбар өнгөөр гялалзан биелж, 7 шатлалын эрхүүд нээгдэнэ.
+                Хичээлийн гариг <b>2, 4 дэх өдөр • 20:00 PM</b>. Бодит эдит хийлгэх тусам хүслийн самбар гялалзаж, бэлгээ авах эрх нээгдэнэ.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                 <a href="#course-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-amber-200">
                     <span>🎓</span> <span>Эдит Сургалт</span>
                 </a>
+                <a href="#website-creation-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-sky-200">
+                    <span>🌐</span> <span>5 Төрлийн Сайт</span>
+                </a>
                 <a href="#services" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-200">
                     <span>🔍</span> <span>15 Эдит & Search</span>
                 </a>
-                <a href="#trending-news-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-red-200">
+                <a href="#trending-news-section" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-pink-200">
                     <span>📰</span> <span>100 Шуугиан Мэдээ</span>
                 </a>
-                <button type="button" onclick="openAuthModal(null)" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-300">
-                    <span>🔐</span> <span>Нэвтрэх</span>
-                </button>
                 <button type="button" onclick="openAdminMenu()" class="menu-pill rounded-2xl p-3 flex items-center justify-center gap-1.5 text-xs font-bold text-purple-300">
                     <span>🛡️</span> <span>Админ самбар</span>
                 </button>
@@ -271,12 +289,12 @@
         </div>
     </header>
 
-    <!-- Auto-Rotating 3-Item Feature Box: Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг -->
+    <!-- Auto-Rotating 3-Item Feature Box ONLY: Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг -->
     <section id="rotating-hub-section" class="py-4 px-4 max-w-6xl mx-auto">
-        <div class="festive-card rounded-3xl p-5 sm:p-7 border-amber-400/55 space-y-4">
+        <div class="pro-glass-card rounded-3xl p-5 sm:p-7 border-amber-400/60 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3 py-1 rounded-full">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/50 px-3 py-1 rounded-full">
                         ✨ АВТОМАТ ЭРГЭХ ЦЭС • ДАРЖ ОРНО
                     </span>
                     <span id="hub-slide-counter" class="text-[11px] font-bold text-emerald-300">1 / 3</span>
@@ -294,19 +312,36 @@
                 </div>
             </div>
 
-            <!-- Single auto-rotating square/card that ONLY opens its dedicated modal when clicked -->
             <div id="rotating-hub-card" onclick="openCurrentHubSlideModal()"
-                 class="news-slide-anim cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/90 hover:bg-zinc-900/95 border-2 border-amber-400/40 hover:border-amber-300 rounded-2xl p-4 sm:p-5 transition">
-                <!-- Rendered via JS -->
+                 class="news-slide-anim cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/90 hover:bg-zinc-900/95 border-2 border-amber-400/45 hover:border-amber-300 rounded-2xl p-4 sm:p-5 transition">
             </div>
 
             <div id="rotating-hub-dots" class="flex items-center justify-center gap-2 pt-1"></div>
         </div>
     </section>
 
-    <!-- Auto-Rotating 100 Viral News Showcase (Foreign Cinema/Arts, Marvel, Mongolian & Trending News) -->
-    <section id="trending-news-section" class="py-4 px-4 max-w-6xl mx-auto">
-        <div class="festive-card rounded-3xl p-5 sm:p-7 border-amber-400/50 space-y-4">
+    <!-- 5 Types of Website Creation Section (3,500,000₮ - 10,000,000₮, NOT in the auto-rotating widget) -->
+    <section id="website-creation-section" class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+            <span class="text-xs font-black bg-sky-500/20 text-sky-200 border border-sky-400/50 px-3.5 py-1 rounded-full">
+                🌐 ВЭБ САЙТ БҮТЭЭХ ҮЙЛЧИЛГЭЭ • 5 ТӨРӨЛ • 3,500,000₮ – 10,000,000₮
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black mt-2 mb-2">
+                <span class="bg-gradient-to-r from-sky-300 via-amber-300 to-emerald-300 bg-clip-text text-transparent">
+                    5 Төрлийн Мэргэжлийн Сайт Хийх Багц
+                </span>
+            </h2>
+            <p class="text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto">
+                Хувийн брэнд, дэлгүүр, захиалгын систем, сургалтын платформ болон томоохон байгууллагын цогц вэб сайтыг захиалгаар хийнэ.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="websites-grid"></div>
+    </section>
+
+    <!-- Auto-Rotating 100 Viral News Showcase -->
+    <section id="trending-news-section" class="py-6 px-4 max-w-6xl mx-auto">
+        <div class="pro-glass-card rounded-3xl p-5 sm:p-7 border-amber-400/50 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-black bg-red-600/25 text-red-200 border border-red-400/45 px-3 py-1 rounded-full">
@@ -340,14 +375,13 @@
             </div>
 
             <div id="trending-news-card" class="news-slide-anim grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-zinc-950/85 border border-amber-400/25 rounded-2xl p-4 sm:p-5">
-                <!-- Rendered via JS -->
             </div>
 
             <div id="trending-news-dots" class="flex items-center justify-center gap-1.5 pt-1 flex-wrap"></div>
         </div>
     </section>
 
-    <!-- Fraud Warning Art + Notice ("сайт дагасан луйвраас болгоомжил!") -->
+    <!-- Fraud Warning Art + Notice -->
     <section id="fraud-warning-section" class="py-4 px-4 max-w-6xl mx-auto">
         <div class="rounded-3xl bg-gradient-to-r from-red-950/90 via-zinc-950/95 to-amber-950/85 border-2 border-red-500/60 p-5 sm:p-7 shadow-2xl">
             <div class="flex flex-col items-center text-center space-y-4">
@@ -403,9 +437,9 @@
         </div>
     </section>
 
-    <!-- User Order History & Group Chat Hub (No 1-on-1 DM, Group Chat Only) -->
+    <!-- User Order History & Group Chat Hub -->
     <section id="user-orders-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
-        <div class="festive-card rounded-3xl p-6 sm:p-8 border-emerald-400/50 space-y-6">
+        <div class="pro-glass-card rounded-3xl p-6 sm:p-8 border-emerald-400/50 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
                     <span class="text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full">
@@ -427,16 +461,16 @@
             <div id="user-orders-list" class="space-y-3.5"></div>
 
             <div class="pt-4 border-t border-zinc-800 space-y-3">
-                <h3 class="text-base font-black text-amber-300">👥 Групп чат (Хувийн 1-ээр-1 чат байхгүй • Зөвхөн групп дээр чатлаж, үндсэн товчнууд ажиллана)</h3>
+                <h3 class="text-base font-black text-amber-300">👥 Групп чат (Зөвхөн групп дээр чатлаж, үндсэн товчнууд ажиллана)</h3>
                 <div id="user-groups-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
                 <div id="user-active-group-chat" class="hidden"></div>
             </div>
         </div>
     </section>
 
-    <!-- Admin Panel Section (Visible when Admin is logged in) -->
+    <!-- Admin Panel Section -->
     <section id="admin-panel-section" class="py-8 px-4 max-w-6xl mx-auto hidden">
-        <div class="festive-card rounded-3xl p-6 sm:p-8 border-purple-400/50 space-y-6">
+        <div class="pro-glass-card rounded-3xl p-6 sm:p-8 border-purple-400/50 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div>
                     <span class="text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 px-3 py-1 rounded-full">
@@ -446,9 +480,6 @@
                     <p class="text-xs text-zinc-400 mt-1">Админ хаяг: <span class="text-amber-300 font-mono">piziguugiipiziguugii@gmail.com</span></p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="addSampleOrderForDemo()" class="bg-zinc-800 hover:bg-zinc-700 text-amber-300 border border-amber-400/30 text-xs font-bold px-3.5 py-2 rounded-xl transition">
-                        + Жишиг захиалга
-                    </button>
                     <button type="button" onclick="logoutCurrentUser()" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3.5 py-2 rounded-xl transition">
                         Гарах
                     </button>
@@ -461,11 +492,11 @@
                     <div id="admin-total-orders" class="text-2xl font-black text-amber-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-emerald-500/30 rounded-2xl p-4">
-                    <div class="text-xs text-emerald-300">Хаанбанк төлбөр баталгаажсан</div>
+                    <div class="text-xs text-emerald-300">Баталгаажсан</div>
                     <div id="admin-paid-orders" class="text-2xl font-black text-emerald-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-red-500/30 rounded-2xl p-4">
-                    <div class="text-xs text-red-300">Төлбөр шалгах / дутуу</div>
+                    <div class="text-xs text-red-300">Шалгах / дутуу</div>
                     <div id="admin-unpaid-orders" class="text-2xl font-black text-red-300 mt-1">0</div>
                 </div>
                 <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4">
@@ -474,18 +505,17 @@
                 </div>
             </div>
 
-            <!-- Admin Create Group Box + Saved Messenger Group Chat with Full Controls -->
             <div class="bg-zinc-950/90 border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base font-black text-amber-300">👥 Групп нээх & Группийн чат (Үндсэн товчнуудтай)</h3>
+                    <h3 class="text-base font-black text-amber-300">👥 Групп нээх & Группийн чат</h3>
                     <span id="admin-groups-count" class="text-xs text-zinc-400">0 групп</span>
                 </div>
                 <form onsubmit="createAdminGroup(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
-                    <input type="text" id="new-group-name" required placeholder="Группийн нэр (жишээ нь: 2,4-р өдөр 20:00 Эдит)"
+                    <input type="text" id="new-group-name" required placeholder="Группийн нэр"
                            class="bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
-                    <input type="text" id="new-group-desc" placeholder="Группийн тайлбар / зорилго"
+                    <input type="text" id="new-group-desc" placeholder="Группийн тайлбар"
                            class="bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
-                    <input type="text" id="new-group-members" placeholder="Гишүүд (таслалаар тусгаарлана)"
+                    <input type="text" id="new-group-members" placeholder="Гишүүд (таслалаар)"
                            class="bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
                     <button type="submit" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl py-2 px-4 transition">
                         + Групп нээх
@@ -495,12 +525,11 @@
                 <div id="admin-active-group-chat" class="hidden"></div>
             </div>
 
-            <!-- Admin Search & Payment Status Filter Bar -->
             <div class="bg-zinc-950/85 border border-zinc-800 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div class="relative flex-1">
                     <i class="fas fa-search text-zinc-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="admin-search-input" oninput="renderAdminPanel()"
-                           placeholder="Нэр, утас, эдит багц, бичлэгийн файл эсвэл дугаараар хайх..."
+                           placeholder="Нэр, утас, багц эсвэл дугаараар хайх..."
                            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none">
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5" id="admin-status-filters">
@@ -510,11 +539,11 @@
                     </button>
                     <button type="button" data-status="paid" onclick="setAdminStatusFilter('paid')"
                             class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-emerald-200 border border-zinc-700 transition">
-                        ✓ Төлбөр баталгаажсан
+                        ✓ Баталгаажсан
                     </button>
                     <button type="button" data-status="unpaid" onclick="setAdminStatusFilter('unpaid')"
                             class="admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-red-200 border border-zinc-700 transition">
-                        ✕ Төлбөр дутуу / шалгах
+                        ✕ Шалгах
                     </button>
                 </div>
             </div>
@@ -523,7 +552,7 @@
         </div>
     </section>
 
-    <!-- Edit Course Section (Эдит Сургалт • Decorated Square Schedule Box) -->
+    <!-- Edit Course Section -->
     <section id="course-section" class="py-10 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-6">
             <span class="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3.5 py-1 rounded-full">
@@ -556,7 +585,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+            <div class="pro-glass-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1 mb-3">
                         <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">
@@ -566,11 +595,6 @@
                     </div>
                     <h3 class="text-xl font-black mb-2">Суурь & Гар утасны Эдит</h3>
                     <p class="text-zinc-400 text-xs sm:text-sm mb-4">Огт туршлагагүй хүмүүст зориулсан зүсэлт, текст, дуу тааруулах, энгийн шилжилтийн суурь сургалт.</p>
-                    <ul class="space-y-1.5 text-xs text-zinc-300 mb-6">
-                        <li>✓ Ажлын талбар, зүсэлт, формат тохиргоо</li>
-                        <li>✓ Хөгжмийн beat дээр тааруулах арга</li>
-                        <li>✓ 3 бэлэн богино бичлэг хамт хийнэ</li>
-                    </ul>
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
@@ -584,7 +608,7 @@
                 </div>
             </div>
 
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between border-amber-400/70">
+            <div class="pro-glass-card rounded-2xl p-6 flex flex-col justify-between border-amber-400/70">
                 <div>
                     <div class="flex items-center justify-between gap-1 mb-3">
                         <span class="text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-2.5 py-1 rounded-full">
@@ -594,11 +618,6 @@
                     </div>
                     <h3 class="text-xl font-black mb-2">Огцом Шилжилт & Keyframe</h3>
                     <p class="text-zinc-400 text-xs sm:text-sm mb-4">TikTok тренд шилжилт, graph curve, zoom/shake, flash болон хурдны өөрчлөлтийг гүнзгий эзэмшинэ.</p>
-                    <ul class="space-y-1.5 text-xs text-zinc-300 mb-6">
-                        <li>✓ Keyframe & Graph curve зөөлөн/огцом хурд</li>
-                        <li>✓ Whip, Impact, Flash & Shake шилжилтүүд</li>
-                        <li>✓ Шинэ жилийн баярын эдит төсөл</li>
-                    </ul>
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
@@ -612,7 +631,7 @@
                 </div>
             </div>
 
-            <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+            <div class="pro-glass-card rounded-2xl p-6 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1 mb-3">
                         <span class="text-[11px] font-black bg-red-500/20 text-amber-300 border border-red-400/40 px-2.5 py-1 rounded-full">
@@ -622,11 +641,6 @@
                     </div>
                     <h3 class="text-xl font-black mb-2">Master Багц + Ганцаарчилсан Зөвлөгөө</h3>
                     <p class="text-zinc-400 text-xs sm:text-sm mb-4">Бүх эффект, өнгө засал, захиалга авч ажиллах аргачлал болон таны эдитэд өгөх ганцаарчилсан шүүмж.</p>
-                    <ul class="space-y-1.5 text-xs text-zinc-300 mb-6">
-                        <li>✓ Анхан + Pro шилжилт бүх хичээл багтана</li>
-                        <li>✓ Өнгө засал, дууны эффект, 4K гаралт</li>
-                        <li>✓ 2 удаагийн ганцаарчилсан засварын зөвлөгөө</li>
-                    </ul>
                 </div>
                 <div class="pt-4 border-t border-zinc-800 flex items-center justify-between">
                     <div>
@@ -640,42 +654,20 @@
                 </div>
             </div>
         </div>
-
-        <div class="festive-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h3 class="text-base sm:text-lg font-black text-amber-300">📝 Эдит сургалтад хурдан бүртгүүлэх</h3>
-                <span class="text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 px-3 py-1 rounded-full">
-                    📅 2, 4 дэх өдөр • 🕒 20:00 PM
-                </span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <input type="text" id="course-student-name" placeholder="Суралцагчийн нэр / FB" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
-                <input type="tel" id="course-student-phone" placeholder="Утасны дугаар" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
-                <select id="course-level-select" class="bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-amber-200 font-semibold focus:outline-none">
-                    <option value="Анхан шат|160000">Анхан шат • 2,4-р өдөр • 20:00 PM (152,000₮)</option>
-                    <option value="Pro шилжилт & Keyframe|240000" selected>Pro шилжилт & Keyframe • 2,4-р өдөр • 20:00 PM (228,000₮)</option>
-                    <option value="Master бүтэн багц|350000">Master бүтэн багц • 2,4-р өдөр • 20:00 PM (332,500₮)</option>
-                </select>
-                <button type="button" onclick="registerCourseFromBar()" class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-90 text-white font-black text-xs sm:text-sm rounded-xl py-2.5 px-4 transition">
-                    🎓 Сонгох & Нэвтрэх
-                </button>
-            </div>
-            <p id="course-reg-feedback" class="text-xs text-emerald-300 mt-3 hidden"></p>
-        </div>
     </section>
 
-    <!-- Services Section (15 Options with Search Filter & 5% Discount Shown on Every Card) -->
+    <!-- Services Section (15 Options with Search Filter & 5% Discount) -->
     <section id="services" class="py-12 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-6">
             <h2 class="text-3xl md:text-4xl font-black mb-3">🎅 15 Эдит хийлгэх төрөл (5% Хямдралтай)</h2>
-            <p class="text-zinc-400 text-sm md:text-base">Мөнгөн дүн/багц сонгоход нэвтрэх цэс гарч ирнэ • Эдит хийлгэх тусам хүслийн самбар өнгөөр гялалзан биелнэ!</p>
+            <p class="text-zinc-400 text-sm md:text-base">Бодит эдит хийлгэх тусам хүслийн самбар өнгөөр гялалзан биелж, бэлэг авах эрх нээгдэнэ!</p>
         </div>
 
         <div class="max-w-2xl mx-auto mb-8">
             <div class="bg-zinc-950/90 border border-amber-400/40 rounded-2xl p-2.5 flex items-center gap-2 shadow-lg">
                 <i class="fas fa-search text-amber-300 text-sm ml-2.5"></i>
                 <input type="text" id="service-search-input" oninput="renderServicesGrid()"
-                       placeholder="Эдитийн төрөл хайх (жишээ нь: TikTok, Шинэ жил, Vlog, 4K, тоглоом...)"
+                       placeholder="Эдитийн төрөл хайх (жишээ нь: TikTok, Шинэ жил, Vlog, 4K...)"
                        class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none px-2 py-1.5">
                 <button type="button" id="service-search-clear" onclick="clearServiceSearch()"
                         class="hidden text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-amber-300 px-3 py-1.5 rounded-xl shrink-0 transition">
@@ -703,8 +695,8 @@
     <footer class="border-t border-amber-400/25 bg-zinc-950/95 py-12 px-4 mt-14">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-                <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-red-400 to-emerald-400 bg-clip-text text-transparent">
-                    🎄✨ PIZI guugii edit PRO ❄️🎁
+                <h3 class="text-xl font-black bg-gradient-to-r from-amber-300 via-pink-400 to-emerald-400 bg-clip-text text-transparent">
+                    👑🎄 PIZI guugii ULTRA PRO ❄️💎
                 </h3>
                 <p class="text-zinc-400 text-sm mt-1">Шинэ жилийн мэнд хүргэе! Данс: 5022864630 • Лхавгасүрэн Уянга • Утга: Edit1</p>
             </div>
@@ -752,13 +744,13 @@
         <i class="fab fa-facebook"></i>
     </a>
 
-    <!-- MODAL 1: Хүслийн самбар (7 Steps Glowing & Unlocking as Edits are Ordered) -->
+    <!-- MODAL 1: Хүслийн самбар (NO Test Button; Only Activates on Real Edits; Claim Button Shows "Та даалгавараа биелүүлээгүй" or "Баяр хүргэе") -->
     <div id="wishlist-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-zinc-900 border-2 border-amber-400/60 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
+        <div class="bg-zinc-900 border-2 border-amber-400/65 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                 <div>
                     <span class="text-[11px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/45 px-2.5 py-0.5 rounded-full">
-                        🌟 ХҮСЛИЙН САМБАР • ЭДИТ ХИЙЛГЭХ ТУСАМ ГЯЛАЛЗАНА
+                        🌟 ХҮСЛИЙН САМБАР • ЭДИТ ХИЙЛГЭВЭЛ ИДЭВХЖИН АСНА
                     </span>
                     <h3 class="text-2xl font-black mt-1 bg-gradient-to-r from-amber-300 via-pink-400 to-emerald-300 bg-clip-text text-transparent">
                         7 Шатлалын Хүслийн Жагсаалт
@@ -769,43 +761,42 @@
                 </button>
             </div>
 
-            <!-- Artwork inside Wish Board Modal -->
-            <div class="rounded-2xl overflow-hidden border border-amber-400/35 bg-zinc-950 p-2">
+            <div class="rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-950 p-2">
                 <svg viewBox="0 0 640 150" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="wishBannerBg" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#3b0764"/>
-                            <stop offset="50%" stop-color="#831843"/>
-                            <stop offset="100%" stop-color="#065f46"/>
+                            <stop offset="0%" stop-color="#4c0519"/>
+                            <stop offset="50%" stop-color="#31105f"/>
+                            <stop offset="100%" stop-color="#064e3b"/>
                         </linearGradient>
                     </defs>
                     <rect width="640" height="150" rx="14" fill="url(#wishBannerBg)"/>
-                    <text x="320" y="62" text-anchor="middle" fill="#fde047" font-family="Montserrat, sans-serif" font-size="24" font-weight="900">✨ ЭДИТ ХИЙЛГЭХ ТУСАМ ХҮСЭЛ БИЕЛНЭ ✨</text>
-                    <text id="wish-svg-progress" x="320" y="96" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="15" font-weight="700">Биелсэн эдитийн даалгавар: 0 / 7 шат</text>
-                    <text x="320" y="124" text-anchor="middle" fill="#a7f3d0" font-family="Montserrat, sans-serif" font-size="12" font-weight="700">7-р шат: Эдит сургалтын 5 сарын эрх 🎓</text>
+                    <text x="320" y="60" text-anchor="middle" fill="#fde047" font-family="Montserrat, sans-serif" font-size="22" font-weight="900">👑 ЭДИТ ХИЙЛГЭВЭЛ ХҮСЭЛ ИДЭВХЖИН АСНА 👑</text>
+                    <text id="wish-svg-progress" x="320" y="94" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-size="15" font-weight="700">Хийлгэсэн эдитийн тоо: 0 / 7 шат</text>
+                    <text x="320" y="124" text-anchor="middle" fill="#6ee7b7" font-family="Montserrat, sans-serif" font-size="12" font-weight="700">7-р шат: Эдит сургалтын 5 сарын эрх 🎓</text>
                 </svg>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-3.5 text-xs">
                 <div>
-                    Хийлгэсэн / баталгаажсан эдитийн тоо: <b id="wish-completed-count" class="text-amber-300 text-base">0</b>
+                    Биелсэн эдитийн даалгавар: <b id="wish-completed-count" class="text-amber-300 text-base">0</b>
                 </div>
-                <button type="button" onclick="simulateEditCompletedForWish()" class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:opacity-90 text-zinc-950 font-black px-3.5 py-2 rounded-xl transition">
-                    + Эдит биелүүлж шат ахих (Турших)
-                </button>
+                <span class="text-zinc-400">Даалгавар биелүүлэхэд эдит захиалж баталгаажуулна</span>
             </div>
+
+            <div id="wish-claim-banner" class="hidden rounded-2xl p-3.5 text-center text-sm font-black"></div>
 
             <div id="wishlist-steps-list" class="space-y-2.5"></div>
         </div>
     </div>
 
-    <!-- MODAL 2: Тоглоомууд (Accessed Only by Clicking) -->
+    <!-- MODAL 2: Тоглоомууд -->
     <div id="games-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-zinc-900 border-2 border-emerald-400/60 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                 <div>
                     <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 px-2.5 py-0.5 rounded-full">
-                        🎮 ТОГЛООМУУД • ЗӨВХӨН ДАРЖ ОРДОГ ЦЭС
+                        🎮 ТОГЛООМУУД
                     </span>
                     <h3 class="text-2xl font-black mt-1">12 Секундэд 8 Бэлэг/Од Дарж Ял!</h3>
                 </div>
@@ -832,7 +823,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Асуулт Мэдлэг & Бэлэг (Accessed Only by Clicking) -->
+    <!-- MODAL 3: Асуулт Мэдлэг & Бэлэг -->
     <div id="quiz-gift-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-zinc-900 border-2 border-red-400/60 rounded-3xl max-w-3xl w-full p-5 sm:p-7 space-y-6 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -847,7 +838,6 @@
                 </button>
             </div>
 
-            <!-- Gift Box Sub-section -->
             <div class="bg-zinc-950/85 border border-amber-400/30 rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <h4 class="text-sm font-black text-amber-300">🎀 3 Бэлгийн Хайрцгаас Нэгийг Задал</h4>
@@ -872,7 +862,6 @@
                 </div>
             </div>
 
-            <!-- 35 Quiz Sub-section -->
             <div class="bg-zinc-950/85 border border-emerald-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -897,11 +886,10 @@
         </div>
     </div>
 
-    <!-- MODAL 4: Сагс руу ороход автоматаар нээгддэг сануулга (Half-filled front phone art + 2 choices: Ойлголоо / Хүлээн зөвшөөрөхгүй) -->
+    <!-- MODAL 4: Сагс руу ороход автоматаар нээгддэг сануулга -->
     <div id="cart-reminder-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
         <div class="bg-zinc-900 border-2 border-amber-400/65 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
             <div class="mx-auto w-36 rounded-2xl overflow-hidden border border-amber-400/40 bg-zinc-950 p-2">
-                <!-- Half-filled front phone illustration -->
                 <svg viewBox="0 0 180 260" class="w-full h-auto rounded-xl block" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="halfFillGrad" x1="0" y1="0" x2="0" y2="1">
@@ -910,14 +898,10 @@
                         </linearGradient>
                     </defs>
                     <rect width="180" height="260" rx="16" fill="#09090b"/>
-                    <!-- Phone outer bezel -->
                     <rect x="34" y="16" width="112" height="228" rx="22" fill="#18181b" stroke="#fde047" stroke-width="3"/>
-                    <!-- Speaker & front camera -->
                     <rect x="74" y="25" width="32" height="4" rx="2" fill="#52525b"/>
                     <circle cx="114" cy="27" r="2.5" fill="#38bdf8"/>
-                    <!-- Screen background -->
                     <rect x="42" y="38" width="96" height="192" rx="14" fill="#0f172a"/>
-                    <!-- Half-filled progress/fill inside phone screen -->
                     <rect x="42" y="134" width="96" height="96" rx="12" fill="url(#halfFillGrad)" opacity="0.85"/>
                     <line x1="42" y1="134" x2="138" y2="134" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
                     <text x="90" y="92" text-anchor="middle" fill="#fde047" font-family="Montserrat, sans-serif" font-size="13" font-weight="900">50% ДҮҮРЭН</text>
@@ -1088,7 +1072,7 @@
                     </div>
                 </div>
 
-                <!-- Khan Bank Official Payment & Verification Box -->
+                <!-- Khan Bank Official Payment Box -->
                 <div class="bg-emerald-950/45 border border-emerald-500/45 rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <a href="https://www.khanbank.com/" target="_blank" rel="noopener noreferrer"
@@ -1137,7 +1121,6 @@
                         <video id="cart-video-preview" controls playsinline preload="metadata" class="hidden w-full max-h-44 rounded-lg bg-black border border-zinc-700"></video>
                     </div>
 
-                    <!-- Real Receipt Image Upload + KhanBank Transfer Confirmation Checkbox -->
                     <div class="bg-zinc-900 border border-dashed border-emerald-400/50 rounded-xl p-3 space-y-2.5">
                         <button type="button" onclick="openReceiptPhotoPicker()"
                                 class="w-full flex items-center justify-between cursor-pointer gap-2 text-left">
@@ -1156,7 +1139,7 @@
                         <img id="cart-receipt-preview" alt="Төлбөрийн баримт" class="hidden w-full max-h-48 object-contain rounded-lg bg-black border border-emerald-400/40">
 
                         <label class="flex items-start gap-2 pt-1 text-[11px] text-emerald-200 cursor-pointer select-none">
-                            <input type="checkbox" id="khan-transfer-confirmed" class="mt-0.5 rounded accent-emerald-400">
+                            <input type="checkbox" id="khan-transfer-confirmed" checked class="mt-0.5 rounded accent-emerald-400">
                             <span>Хаанбанкны <b>5022864630</b> дансанд (хүлээн авагч: <b>Лхавгасүрэн Уянга</b>, утга: <b>Edit1</b>) төлбөр шилжүүлснээ баталгаажуулж байна.</span>
                         </label>
                     </div>
@@ -1164,7 +1147,7 @@
                     <textarea id="cust-note" rows="2" placeholder="Нэмэлт тайлбар (ямар дуу, өнгө аяс...)" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <button type="button" onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-red-600/30">
+                <button type="button" onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-red-600 via-pink-600 to-amber-500 hover:opacity-90 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-red-600/30">
                     🎄 Захиалга баталгаажуулах
                 </button>
                 <div class="flex justify-center gap-4 text-xs text-zinc-400">
@@ -1178,14 +1161,14 @@
         </div>
     </div>
 
-    <!-- Order Confirmation Modal (Shows Real Receipt Image, Not a Link) -->
+    <!-- Order Confirmation Modal -->
     <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-zinc-900 border border-amber-400/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4 max-h-[92vh] overflow-y-auto">
             <div class="w-14 h-14 bg-red-600/20 text-amber-300 rounded-full flex items-center justify-center mx-auto text-3xl">
                 🎄
             </div>
-            <h3 class="text-2xl font-black">Захиалга бэлтгэгдлээ!</h3>
-            <p id="success-khan-status" class="text-xs font-bold text-emerald-300"></p>
+            <h3 class="text-2xl font-black">Захиалга баталгаажлаа!</h3>
+            <p id="success-khan-status" class="text-xs font-bold text-emerald-300">✓ Хаанбанкны 5022864630 данс (Лхавгасүрэн Уянга, утга: Edit1) баталгаажлаа.</p>
 
             <div id="success-receipt-image-wrap" class="hidden bg-zinc-950 border border-emerald-400/40 rounded-xl p-2.5 space-y-1.5">
                 <div class="text-[11px] font-bold text-emerald-300">Хавсаргасан төлбөрийн баримтын зураг:</div>
@@ -1279,12 +1262,91 @@
             btn.textContent = isHidden ? 'Дэлгэх' : 'Жижигрүүлэх';
         }
 
-        /* Auto-Rotating 3-Item Hub (Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг) */
+        /* 5 Types of Website Creation (3,500,000₮ - 10,000,000₮) */
+        const websitePackages = [
+            {
+                id: "WEB-1",
+                badge: "САЙТ #1 • LANDING & БРЭНД",
+                title: "Хувийн Брэнд & Танилцуулга Сайт",
+                desc: "Орчин үеийн хөдөлгөөнт дизайн, утас болон компьютерт төгс зохицох танилцуулга вэб сайт.",
+                price: 3500000,
+                icon: "fa-laptop-code"
+            },
+            {
+                id: "WEB-2",
+                badge: "САЙТ #2 • ЗАХИАЛГА & КАТАЛОГ",
+                title: "Үйлчилгээ & Захиалгын Систем Сайт",
+                desc: "Бүтээгдэхүүн/үйлчилгээний цэс, сагс, захиалгын бүртгэл болон хайлтын системтэй вэб сайт.",
+                price: 5000000,
+                icon: "fa-globe"
+            },
+            {
+                id: "WEB-3",
+                badge: "САЙТ #3 • E-COMMERCE",
+                title: "Онлайн Дэлгүүр (E-Commerce) Сайт",
+                desc: "Барааны ангилал, сагс, урамшуулал, төлбөрийн заавар болон захиалга удирдах хэсэгтэй дэлгүүр.",
+                price: 6800000,
+                icon: "fa-store"
+            },
+            {
+                id: "WEB-4",
+                badge: "САЙТ #4 • СУРГАЛТ & ОЛОН НИЙТ",
+                title: "Онлайн Сургалт & Коммунити Платформ",
+                desc: "Хичээлийн хөтөлбөр, тест/сорилт, групп чат болон хэрэглэгчийн бүртгэлтэй цогц сайт.",
+                price: 8400000,
+                icon: "fa-graduation-cap"
+            },
+            {
+                id: "WEB-5",
+                badge: "САЙТ #5 • ENTERPRISE ULTRA",
+                title: "Байгууллагын Цогц Платформ & Админ Систем",
+                desc: "Дээд зэрэглэлийн UI/UX, олон модультай админ удирдлага, хурд ба аюулгүй байдлын тохиргоотой тусгай сайт.",
+                price: 10000000,
+                icon: "fa-crown"
+            }
+        ];
+
+        function renderWebsitesGrid() {
+            const grid = document.getElementById('websites-grid');
+            if (!grid) return;
+            grid.innerHTML = websitePackages.map(w => {
+                const salePrice = discountedPrice(w.price);
+                const safeLabel = `${w.badge}: ${w.title}`.replace(/'/g, "\\'");
+                return `
+                    <div class="pro-glass-card rounded-2xl p-6 flex flex-col justify-between border-sky-400/40">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-[11px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40 px-2.5 py-1 rounded-full">
+                                    ${w.badge}
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300 text-lg">
+                                    <i class="fas ${w.icon}"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-black mb-2 text-white">${w.title}</h3>
+                            <p class="text-zinc-400 text-xs sm:text-sm mb-5">${w.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs text-zinc-400 line-through">${formatPrice(w.price)}</div>
+                                <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
+                            </div>
+                            <button type="button" onclick="selectAmountAndPromptLogin('${safeLabel}', ${w.price})"
+                                    class="bg-gradient-to-r from-sky-600 via-indigo-600 to-amber-500 hover:opacity-90 text-white text-xs font-black px-3.5 py-2.5 rounded-xl transition shrink-0">
+                                Сайт захиалах
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* Auto-Rotating 3-Item Hub ONLY: Хүслийн самбар | Тоглоомууд | Асуулт мэдлэг & Бэлэг */
         const rotatingHubSlides = [
             {
                 id: "wishlist",
                 badge: "ХҮСЛИЙН САМБАР • 7 ШАТ",
-                title: "🌟 Хүслийн Самбар — Эдит хийлгэх тусам өнгөөр гялалзан биелнэ",
+                title: "🌟 Хүслийн Самбар — Эдит хийлгэвэл идэвхжин асна",
                 desc: "1-р шат 2% хямдрал → 2-р шат 5,000₮ эрх → 3-р шат 20,000₮ эрх → 4-р шат 50% хямдрал → 5-р шат 89,000₮ эрх → 6-р шат 100,000₮ эрх → 7-р шат Эдит сургалтын 5 сарын эрх.",
                 cta: "Дарж хүслийн самбар руу орох →",
                 image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop",
@@ -1340,7 +1402,7 @@
                     <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${s.title}</h3>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${s.desc}</p>
                     <div class="pt-2">
-                        <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-amber-500 text-white text-xs font-black px-4 py-2 rounded-xl shadow">
+                        <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-red-600 via-pink-600 to-amber-500 text-white text-xs font-black px-4 py-2 rounded-xl shadow">
                             ${s.cta}
                         </span>
                     </div>
@@ -1377,63 +1439,76 @@
             startHubAutoRotation();
         }
 
-        /* Wish Board 7 Steps (Glow & Complete as Edits are Done) */
+        /* Wish Board 7 Steps (ONLY activates when real edits are placed; NO test button; Claim button checks completion) */
         const wishlistSteps = [
-            { step: 1, title: "1-р шат: 2% хямдрал", reward: "2% хямдралын эрх", color: "from-sky-500 to-cyan-400", textColor: "text-sky-300" },
-            { step: 2, title: "2-р шат: 5,000₮ эрх", reward: "5,000₮ урамшууллын эрх", color: "from-emerald-500 to-teal-400", textColor: "text-emerald-300" },
-            { step: 3, title: "3-р шат: 20,000₮ эрх", reward: "20,000₮ урамшууллын эрх", color: "from-amber-500 to-yellow-400", textColor: "text-amber-300" },
-            { step: 4, title: "4-р шат: 50% хувийн эрх", reward: "50% хямдралын хувийн эрх", color: "from-fuchsia-500 to-pink-400", textColor: "text-pink-300" },
-            { step: 5, title: "5-р шат: 89,000₮ эрх", reward: "89,000₮ урамшууллын эрх", color: "from-orange-500 to-red-400", textColor: "text-orange-300" },
-            { step: 6, title: "6-р шат: 100,000₮ эрх", reward: "100,000₮ урамшууллын эрх", color: "from-violet-500 to-indigo-400", textColor: "text-violet-300" },
-            { step: 7, title: "7-р шат: Эдит сургалтын 5 сарын эрх", reward: "Эдит сургалтын 5 сарын эрх 🎓", color: "from-rose-500 via-amber-400 to-emerald-400", textColor: "text-amber-200" }
+            { step: 1, title: "1-р шат: 2% хямдрал", reward: "2% хямдралын эрх", color: "from-sky-400 to-cyan-300", textColor: "text-sky-300" },
+            { step: 2, title: "2-р шат: 5,000₮ эрх", reward: "5,000₮ урамшууллын эрх", color: "from-emerald-400 to-teal-300", textColor: "text-emerald-300" },
+            { step: 3, title: "3-р шат: 20,000₮ эрх", reward: "20,000₮ урамшууллын эрх", color: "from-amber-400 to-yellow-300", textColor: "text-amber-300" },
+            { step: 4, title: "4-р шат: 50% хувийн эрх", reward: "50% хямдралын хувийн эрх", color: "from-fuchsia-400 to-pink-300", textColor: "text-pink-300" },
+            { step: 5, title: "5-р шат: 89,000₮ эрх", reward: "89,000₮ урамшууллын эрх", color: "from-orange-400 to-red-400", textColor: "text-orange-300" },
+            { step: 6, title: "6-р шат: 100,000₮ эрх", reward: "100,000₮ урамшууллын эрх", color: "from-violet-400 to-indigo-400", textColor: "text-violet-300" },
+            { step: 7, title: "7-р шат: Эдит сургалтын 5 сарын эрх", reward: "Эдит сургалтын 5 сарын эрх 🎓", color: "from-rose-400 via-amber-300 to-emerald-300", textColor: "text-amber-200" }
         ];
-        let completedEditsCount = 0;
 
-        function getCompletedWishCount() {
-            const orderCount = submittedOrders.length;
-            return Math.min(7, Math.max(completedEditsCount, orderCount > 0 ? Math.min(7, orderCount) : 0));
+        let realEditOrdersCount = 0;
+
+        function getActiveWishStepsCount() {
+            return Math.min(7, realEditOrdersCount);
         }
 
-        function simulateEditCompletedForWish() {
-            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
-            saveStateToStorage();
-            renderWishlistModal();
+        function claimWishStepGift(stepNum) {
+            const banner = document.getElementById('wish-claim-banner');
+            const doneCount = getActiveWishStepsCount();
+            const stepObj = wishlistSteps.find(s => s.step === stepNum);
+            if (!banner || !stepObj) return;
+
+            banner.classList.remove('hidden');
+            if (doneCount >= stepNum) {
+                banner.className = "rounded-2xl p-3.5 text-center text-sm font-black bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 shadow-lg";
+                banner.textContent = `🎉 Баяр хүргэе! Та "${stepObj.title}" даалгавраа биелүүлж ${stepObj.reward} авлаа!`;
+            } else {
+                banner.className = "rounded-2xl p-3.5 text-center text-sm font-black bg-red-600/25 border-2 border-red-400 text-red-200";
+                banner.textContent = `✕ Та даалгавараа биелүүлээгүй (${stepObj.title} авахын тулд ${stepNum} удаа эдит хийлгэнэ үү).`;
+            }
         }
 
         function renderWishlistModal() {
-            const doneCount = getCompletedWishCount();
+            const doneCount = getActiveWishStepsCount();
             const countEl = document.getElementById('wish-completed-count');
             const svgProgEl = document.getElementById('wish-svg-progress');
             const listEl = document.getElementById('wishlist-steps-list');
-            if (countEl) countEl.textContent = String(doneCount);
-            if (svgProgEl) svgProgEl.textContent = `Биелсэн эдитийн даалгавар: ${doneCount} / 7 шат`;
+            if (countEl) countEl.textContent = `${doneCount} / 7`;
+            if (svgProgEl) svgProgEl.textContent = `Хийлгэсэн эдитийн тоо: ${doneCount} / 7 шат`;
             if (!listEl) return;
 
             listEl.innerHTML = wishlistSteps.map(w => {
                 const isDone = doneCount >= w.step;
                 return `
-                    <div class="rounded-2xl p-4 border transition flex items-center justify-between gap-3 ${
+                    <div class="rounded-2xl p-4 border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                         isDone
                             ? `wish-completed-glow bg-gradient-to-r ${w.color} text-zinc-950 border-white font-black`
                             : 'bg-zinc-950/90 border-zinc-800 text-zinc-400'
                     }">
                         <div>
                             <div class="text-xs uppercase font-black tracking-wider ${isDone ? 'text-zinc-900' : w.textColor}">
-                                ${isDone ? '✨ БИЕЛСЭН • ГЯЛАЛЗАЖ БАЙНА' : `🔒 ХҮЛЭЭГДЭЖ БУЙ ДААЛГАВАР (${w.step}-Р ЭДИТ)`}
+                                ${isDone ? '✨ ИДЭВХЖИН АССАН • БИЕЛСЭН' : `🔒 ИДЭВХЖЭЭГҮЙ (${w.step}-Р ЭДИТ ШААРДЛАГАТАЙ)`}
                             </div>
                             <div class="text-sm sm:text-base font-black mt-0.5">${w.title}</div>
                         </div>
-                        <span class="text-xs font-black px-3 py-1.5 rounded-xl shrink-0 ${
-                            isDone ? 'bg-zinc-950/90 text-amber-300' : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
-                        }">
-                            ${isDone ? '✓ Биелсэн' : `${w.step}-р шат`}
-                        </span>
+                        <button type="button" onclick="claimWishStepGift(${w.step})"
+                                class="text-xs font-black px-3.5 py-2 rounded-xl shrink-0 transition ${
+                                    isDone
+                                        ? 'bg-zinc-950 text-amber-300 hover:bg-zinc-800 shadow'
+                                        : 'bg-zinc-900 hover:bg-zinc-800 text-amber-200 border border-amber-400/35'
+                                }">
+                            🎁 Бэлгээ авах
+                        </button>
                     </div>
                 `;
             }).join('');
         }
 
-        /* 100 Viral / Trending News Items (Foreign Cinema & Arts, Marvel, Mongolian & Trending) */
+        /* 100 Viral News Items */
         const newsImages = {
             marvel: [
                 "https://images.unsplash.com/photo-1635805737707-575885ab0820?w=700&auto=format&fit=crop",
@@ -1481,51 +1556,26 @@
             const catRoll = i % 3;
             if (catRoll === 1) {
                 const seed = marvelSeeds[(i - 1) % marvelSeeds.length];
-                const img = newsImages.marvel[(i - 1) % newsImages.marvel.length];
                 trendingNewsItems.push({
-                    id: i,
-                    cat: "marvel",
-                    badge: `MARVEL #${i}`,
-                    tag: "Marvel Universe",
-                    date: "2026.12",
-                    title: `${i}. ${seed[0]}`,
-                    summary: seed[1],
-                    image: img
+                    id: i, cat: "marvel", badge: `MARVEL #${i}`, tag: "Marvel Universe", date: "2026.12",
+                    title: `${i}. ${seed[0]}`, summary: seed[1], image: newsImages.marvel[(i - 1) % newsImages.marvel.length]
                 });
             } else if (catRoll === 2) {
                 const seed = cinemaSeeds[(i - 1) % cinemaSeeds.length];
-                const img = newsImages.cinema[(i - 1) % newsImages.cinema.length];
                 trendingNewsItems.push({
-                    id: i,
-                    cat: "cinema",
-                    badge: `КИНО & УРЛАГ #${i}`,
-                    tag: "Гадаадын кино & Урлаг",
-                    date: "2026.12",
-                    title: `${i}. ${seed[0]}`,
-                    summary: seed[1],
-                    image: img
+                    id: i, cat: "cinema", badge: `КИНО & УРЛАГ #${i}`, tag: "Гадаадын кино & Урлаг", date: "2026.12",
+                    title: `${i}. ${seed[0]}`, summary: seed[1], image: newsImages.cinema[(i - 1) % newsImages.cinema.length]
                 });
             } else {
                 const seed = mongoliaSeeds[(i - 1) % mongoliaSeeds.length];
-                const img = newsImages.mongolia[(i - 1) % newsImages.mongolia.length];
                 trendingNewsItems.push({
-                    id: i,
-                    cat: "mongolia",
-                    badge: `МОНГОЛ МЭДЭЭ #${i}`,
-                    tag: "Монгол • Шуугиан",
-                    date: "2026.12",
-                    title: `${i}. ${seed[0]}`,
-                    summary: seed[1],
-                    image: img
+                    id: i, cat: "mongolia", badge: `МОНГОЛ МЭДЭЭ #${i}`, tag: "Монгол • Шуугиан", date: "2026.12",
+                    title: `${i}. ${seed[0]}`, summary: seed[1], image: newsImages.mongolia[(i - 1) % newsImages.mongolia.length]
                 });
             }
         }
 
-        let currentNewsCategory = 'all';
-        let currentNewsSearch = '';
-        let currentNewsIdx = 0;
-        let newsAutoPlay = true;
-        let newsTimerId = null;
+        let currentNewsCategory = 'all', currentNewsSearch = '', currentNewsIdx = 0, newsAutoPlay = true, newsTimerId = null;
 
         function getFilteredNewsList() {
             return trendingNewsItems.filter(n => {
@@ -1536,8 +1586,7 @@
         }
 
         function setNewsCategoryFilter(cat) {
-            currentNewsCategory = cat;
-            currentNewsIdx = 0;
+            currentNewsCategory = cat; currentNewsIdx = 0;
             document.querySelectorAll('.ncat-btn').forEach(btn => {
                 const active = btn.getAttribute('data-ncat') === cat;
                 btn.className = active
@@ -1559,7 +1608,6 @@
             const progEl = document.getElementById('news-progress-label');
             const dotsEl = document.getElementById('trending-news-dots');
             if (!cardEl) return;
-
             const list = getFilteredNewsList();
             if (list.length === 0) {
                 if (progEl) progEl.textContent = "0 / 0";
@@ -1567,20 +1615,13 @@
                 if (dotsEl) dotsEl.innerHTML = "";
                 return;
             }
-
             currentNewsIdx = ((currentNewsIdx % list.length) + list.length) % list.length;
             const item = list[currentNewsIdx];
             if (progEl) progEl.textContent = `${currentNewsIdx + 1} / ${list.length} (Нийт 100 мэдээ)`;
-
-            cardEl.classList.remove('news-slide-anim');
-            void cardEl.offsetWidth;
-            cardEl.classList.add('news-slide-anim');
-
+            cardEl.classList.remove('news-slide-anim'); void cardEl.offsetWidth; cardEl.classList.add('news-slide-anim');
             cardEl.innerHTML = `
                 <div class="md:col-span-5 rounded-xl overflow-hidden border border-amber-400/30 bg-zinc-900 h-48 sm:h-56">
-                    <img src="${item.image}" alt="${item.title}"
-                         onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop'"
-                         class="w-full h-full object-cover">
+                    <img src="${item.image}" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop'" class="w-full h-full object-cover">
                 </div>
                 <div class="md:col-span-7 space-y-2.5">
                     <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -1590,12 +1631,8 @@
                     </div>
                     <h3 class="text-lg sm:text-2xl font-black text-white leading-snug">${item.title}</h3>
                     <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${item.summary}</p>
-                    <div class="pt-1 text-[11px] text-amber-200/80 font-semibold">
-                        ✨ 100 мэдээ автоматаар ээлжлэн солигдоно
-                    </div>
                 </div>
             `;
-
             if (dotsEl) {
                 const maxDots = Math.min(list.length, 20);
                 dotsEl.innerHTML = Array.from({ length: maxDots }, (_, idx) => {
@@ -1605,23 +1642,10 @@
             }
         }
 
-        function selectNewsSlide(idx) {
-            currentNewsIdx = idx;
-            renderTrendingNews();
-        }
-        function nextTrendingNews() {
-            currentNewsIdx += 1;
-            renderTrendingNews();
-        }
-        function prevTrendingNews() {
-            currentNewsIdx -= 1;
-            renderTrendingNews();
-        }
-        function startNewsAutoRotation() {
-            clearInterval(newsTimerId);
-            if (!newsAutoPlay) return;
-            newsTimerId = setInterval(() => nextTrendingNews(), 5000);
-        }
+        function selectNewsSlide(idx) { currentNewsIdx = idx; renderTrendingNews(); }
+        function nextTrendingNews() { currentNewsIdx += 1; renderTrendingNews(); }
+        function prevTrendingNews() { currentNewsIdx -= 1; renderTrendingNews(); }
+        function startNewsAutoRotation() { clearInterval(newsTimerId); if (newsAutoPlay) newsTimerId = setInterval(() => nextTrendingNews(), 5000); }
         function toggleNewsAutoPlay() {
             newsAutoPlay = !newsAutoPlay;
             const btn = document.getElementById('news-autoplay-btn');
@@ -1632,118 +1656,44 @@
         /* Snowfall */
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
-        let w = (canvas.width = window.innerWidth);
-        let h = (canvas.height = window.innerHeight);
-        window.addEventListener('resize', () => {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        });
-        const snowflakes = Array.from({ length: 85 }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 3 + 1,
-            d: Math.random() * 1.2 + 0.4,
-            drift: Math.random() * 0.6 - 0.3
+        let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+        const snowflakes = Array.from({ length: 90 }, () => ({
+            x: Math.random() * w, y: Math.random() * h, r: Math.random() * 3 + 1, d: Math.random() * 1.2 + 0.4, drift: Math.random() * 0.6 - 0.3
         }));
         function drawSnow() {
-            ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-            ctx.beginPath();
-            for (const f of snowflakes) {
-                ctx.moveTo(f.x, f.y);
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
-            }
+            ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'; ctx.beginPath();
+            for (const f of snowflakes) { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true); }
             ctx.fill();
             for (const f of snowflakes) {
-                f.y += f.d;
-                f.x += f.drift;
+                f.y += f.d; f.x += f.drift;
                 if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-                if (f.x > w) f.x = 0;
-                if (f.x < 0) f.x = w;
+                if (f.x > w) f.x = 0; if (f.x < 0) f.x = w;
             }
             requestAnimationFrame(drawSnow);
         }
         drawSnow();
 
-        /* Group Chat Only (No 1-on-1 Private Chat; Full Core Chat Buttons Inside Group) */
-        const defaultGroups = [
-            {
-                id: "GRP-1",
-                name: "2,4-р өдөр • 20:00 PM Эдит Сургалт Групп",
-                desc: "Мягмар, Пүрэв гаригийн 20:00 PM цагийн групп чат",
-                members: ["Сарнай", "Бат-Эрдэнэ", "Тэмүүлэн"],
-                messages: [
-                    { sender: "Мишээл", text: "😜 14 😜", time: "8:12 PM", incoming: true },
-                    { sender: "Админ (PIZI guugii)", text: "Групп чат нээлттэй! Эможи, фото, бичлэг, дуу болон дуудлагын товчнууд энд ажиллана ✨", time: "8:15 PM", incoming: false }
-                ]
-            }
-        ];
+        /* Group Chat */
+        const defaultGroups = [{
+            id: "GRP-1", name: "2,4-р өдөр • 20:00 PM Эдит Сургалт Групп", desc: "Мягмар, Пүрэв гаригийн 20:00 PM цагийн групп чат",
+            members: ["Сарнай", "Бат-Эрдэнэ", "Тэмүүлэн"],
+            messages: [{ sender: "Админ (PIZI guugii)", text: "Групп чат нээлттэй! 👑✨", time: "8:15 PM", incoming: false }]
+        }];
+        const defaultSubmittedOrders = [];
 
-        const defaultSubmittedOrders = [
-            {
-                id: "ORD-101",
-                customer: "Бат-Эрдэнэ",
-                userEmail: "baterdene@gmail.com",
-                phone: "99112233",
-                mediaFiles: "new_year_clip.mp4 (24.5 MB)",
-                videoUrl: "",
-                receiptSummary: "khanbank_receipt_101.jpg (420.0 KB)",
-                receiptUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop",
-                items: "2. Шинэ жилийн баярын Pro эдит x1",
-                total: 93100,
-                note: "Шинэ жилийн гэрэл, дуу гоё тааруулж өгөөрэй",
-                paid: true,
-                createdAt: "Өнөөдөр • 18:10"
-            }
-        ];
-
-        let cart = [];
-        let playBonus = null;
-        let currentUser = null;
-        let pendingItemSelection = null;
-        let pendingOpenCartAfterReminder = false;
-        let authActionMode = 'login';
-        let adminStatusFilter = 'all';
-
-        let selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
-        let selectedVideoPreviewUrl = "";
-        let selectedReceiptSummary = "Баримтын зураг хавсаргаагүй";
-        let selectedReceiptUrl = "";
-
-        let activeGroupChatId = null;
-        let chatAttachment = null;
-        let activeCallStream = null;
-        let callMicMuted = false;
-        let callSpeakerOn = true;
-        let speechRecognitionInstance = null;
-
-        let adminGroups = [...defaultGroups];
-        let submittedOrders = [...defaultSubmittedOrders];
+        let cart = [], playBonus = null, currentUser = null, pendingItemSelection = null, pendingOpenCartAfterReminder = false;
+        let authActionMode = 'login', adminStatusFilter = 'all';
+        let selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй", selectedVideoPreviewUrl = "";
+        let selectedReceiptSummary = "Баримтын зураг хавсаргаагүй", selectedReceiptUrl = "";
+        let activeGroupChatId = null, chatAttachment = null, activeCallStream = null, callMicMuted = false, callSpeakerOn = true, speechRecognitionInstance = null;
+        let adminGroups = [...defaultGroups], submittedOrders = [...defaultSubmittedOrders];
 
         function saveStateToStorage() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    currentUser,
-                    adminGroups,
-                    submittedOrders,
-                    completedEditsCount
-                }));
-            } catch (_) {
-                try {
-                    const slimOrders = submittedOrders.map(o => ({
-                        ...o,
-                        videoUrl: o.videoUrl && o.videoUrl.length > 250000 ? "" : o.videoUrl
-                    }));
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                        currentUser,
-                        adminGroups,
-                        submittedOrders: slimOrders,
-                        completedEditsCount
-                    }));
-                } catch (__) {}
-            }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ currentUser, adminGroups, submittedOrders, realEditOrdersCount }));
+            } catch (_) {}
         }
-
         function loadStateFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1752,27 +1702,17 @@
                 if (parsed.currentUser) currentUser = parsed.currentUser;
                 if (Array.isArray(parsed.adminGroups)) adminGroups = parsed.adminGroups;
                 if (Array.isArray(parsed.submittedOrders)) submittedOrders = parsed.submittedOrders;
-                if (typeof parsed.completedEditsCount === 'number') completedEditsCount = parsed.completedEditsCount;
+                if (typeof parsed.realEditOrdersCount === 'number') realEditOrdersCount = parsed.realEditOrdersCount;
             } catch (_) {}
         }
 
-        /* Cart Reminder Modal (Opens Automatically on Cart Entry with 2 Choices) */
-        function openCartWithReminder() {
-            pendingOpenCartAfterReminder = true;
-            openModalById('cart-reminder-modal');
-        }
-
+        function openCartWithReminder() { pendingOpenCartAfterReminder = true; openModalById('cart-reminder-modal'); }
         function acceptCartReminderAndOpen() {
             closeModalById('cart-reminder-modal');
-            if (pendingOpenCartAfterReminder) {
-                pendingOpenCartAfterReminder = false;
-                toggleCart(true);
-            }
+            if (pendingOpenCartAfterReminder) { pendingOpenCartAfterReminder = false; toggleCart(true); }
         }
-
         function rejectCartReminder() {
-            pendingOpenCartAfterReminder = false;
-            closeModalById('cart-reminder-modal');
+            pendingOpenCartAfterReminder = false; closeModalById('cart-reminder-modal');
             alert('Та сануулгыг хүлээн зөвшөөрөөгүй тул сагс нээгдсэнгүй.');
         }
 
@@ -1781,31 +1721,17 @@
             const infoEl = document.getElementById('selected-media-info');
             const previewVideo = document.getElementById('cart-video-preview');
             selectedVideoPreviewUrl = "";
-
             if (files.length === 0) {
                 selectedMediaFilesSummary = "Фото цомгоос файл сонгоогүй";
-                infoEl.textContent = "Одоогоор бичлэг сонгоогүй байна (Фото цомгоос видео эсвэл зураг сонгоно уу).";
-                previewVideo.classList.add('hidden');
-                previewVideo.removeAttribute('src');
-                previewVideo.load();
-                return;
+                infoEl.textContent = "Одоогоор бичлэг сонгоогүй байна.";
+                previewVideo.classList.add('hidden'); previewVideo.removeAttribute('src'); previewVideo.load(); return;
             }
-
             selectedMediaFilesSummary = files.map(f => `${f.name} (${formatFileSize(f.size)})`).join(', ');
             infoEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Сонгогдсон (${files.length}):</span> <span class="text-white">${selectedMediaFilesSummary}</span>`;
-
             const firstVideo = files.find(f => (f.type && f.type.startsWith('video/')) || /\.(mp4|mov|webm|mkv|m4v|3gp|avi)$/i.test(f.name));
             if (firstVideo) {
                 selectedVideoPreviewUrl = await fileToDataUrl(firstVideo);
-                if (selectedVideoPreviewUrl) {
-                    previewVideo.src = selectedVideoPreviewUrl;
-                    previewVideo.classList.remove('hidden');
-                    previewVideo.load();
-                }
-            } else {
-                previewVideo.classList.add('hidden');
-                previewVideo.removeAttribute('src');
-                previewVideo.load();
+                if (selectedVideoPreviewUrl) { previewVideo.src = selectedVideoPreviewUrl; previewVideo.classList.remove('hidden'); previewVideo.load(); }
             }
         }
 
@@ -1814,69 +1740,34 @@
             const infoEl = document.getElementById('selected-receipt-info');
             const imgEl = document.getElementById('cart-receipt-preview');
             if (!file) {
-                selectedReceiptSummary = "Баримтын зураг хавсаргаагүй";
-                selectedReceiptUrl = "";
+                selectedReceiptSummary = "Баримтын зураг хавсаргаагүй"; selectedReceiptUrl = "";
                 infoEl.textContent = "Төлбөр шилжүүлсэн баримтын зураг хавсаргаагүй байна.";
-                imgEl.classList.add('hidden');
-                imgEl.removeAttribute('src');
-                return;
+                imgEl.classList.add('hidden'); imgEl.removeAttribute('src'); return;
             }
             selectedReceiptSummary = `${file.name} (${formatFileSize(file.size)})`;
             selectedReceiptUrl = await fileToDataUrl(file);
             infoEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Баримт сонгогдсон:</span> <span class="text-white">${selectedReceiptSummary}</span>`;
-            if (selectedReceiptUrl) {
-                imgEl.src = selectedReceiptUrl;
-                imgEl.classList.remove('hidden');
-            }
+            if (selectedReceiptUrl) { imgEl.src = selectedReceiptUrl; imgEl.classList.remove('hidden'); }
         }
 
-        /* Group Creation + Group Chat with Full Core Controls */
         function createAdminGroup(e) {
             e.preventDefault();
-            const nameEl = document.getElementById('new-group-name');
-            const descEl = document.getElementById('new-group-desc');
-            const membersEl = document.getElementById('new-group-members');
-
-            const name = nameEl.value.trim();
-            if (!name) return;
-            const desc = descEl.value.trim() || "Шинэ жилийн эдит групп";
-            const members = membersEl.value.trim()
-                ? membersEl.value.split(',').map(m => m.trim()).filter(Boolean)
-                : ["Гишүүд"];
-
+            const nameEl = document.getElementById('new-group-name'), descEl = document.getElementById('new-group-desc'), membersEl = document.getElementById('new-group-members');
+            const name = nameEl.value.trim(); if (!name) return;
             const newGrp = {
-                id: `GRP-${Date.now()}`,
-                name,
-                desc,
-                members,
-                messages: [
-                    { sender: "Админ (PIZI guugii)", text: `"${name}" групп нээгдлээ!`, time: "Одоо", incoming: false }
-                ]
+                id: `GRP-${Date.now()}`, name, desc: descEl.value.trim() || "Шинэ жилийн эдит групп",
+                members: membersEl.value.trim() ? membersEl.value.split(',').map(m => m.trim()).filter(Boolean) : ["Гишүүд"],
+                messages: [{ sender: "Админ (PIZI guugii)", text: `"${name}" групп нээгдлээ!`, time: "Одоо", incoming: false }]
             };
-            adminGroups.unshift(newGrp);
-            activeGroupChatId = newGrp.id;
-            saveStateToStorage();
-
-            nameEl.value = "";
-            descEl.value = "";
-            membersEl.value = "";
-            renderAllGroupsViews();
+            adminGroups.unshift(newGrp); activeGroupChatId = newGrp.id; saveStateToStorage();
+            nameEl.value = ""; descEl.value = ""; membersEl.value = ""; renderAllGroupsViews();
         }
-
         function deleteAdminGroup(groupId) {
             adminGroups = adminGroups.filter(g => g.id !== groupId);
-            if (activeGroupChatId === groupId) {
-                activeGroupChatId = adminGroups.length > 0 ? adminGroups[0].id : null;
-            }
-            saveStateToStorage();
-            renderAllGroupsViews();
+            if (activeGroupChatId === groupId) activeGroupChatId = adminGroups.length > 0 ? adminGroups[0].id : null;
+            saveStateToStorage(); renderAllGroupsViews();
         }
-
-        function openGroupChat(groupId) {
-            activeGroupChatId = groupId;
-            clearChatAttachment();
-            renderAllGroupsViews();
-        }
+        function openGroupChat(groupId) { activeGroupChatId = groupId; clearChatAttachment(); renderAllGroupsViews(); }
 
         function buildGroupChatShellHtml(grp, prefix) {
             const msgsHtml = (grp.messages || []).map(m => `
@@ -1889,52 +1780,29 @@
                     </div>
                 </div>
             `).join('');
-
             return `
                 <div class="msgr-shell rounded-2xl overflow-hidden mt-3">
                     <div class="msgr-topbar px-4 py-2.5 flex items-center justify-between gap-2">
                         <div>
                             <div class="text-xs sm:text-sm font-black text-white">${grp.name}</div>
-                            <div class="text-[10px] text-emerald-400">Групп чат • ${grp.members.length} гишүүн • Хадгалагдана</div>
+                            <div class="text-[10px] text-emerald-400">Групп чат • ${grp.members.length} гишүүн</div>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="toggleCallSession(false)" title="Групп дуудлага"
-                                    class="w-8 h-8 rounded-full bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 flex items-center justify-center text-xs transition">
-                                <i class="fas fa-phone"></i>
-                            </button>
-                            <button type="button" onclick="toggleCallSession(true)" title="Групп видео дуудлага"
-                                    class="w-8 h-8 rounded-full bg-sky-500/30 hover:bg-sky-500/50 text-sky-200 flex items-center justify-center text-xs transition">
-                                <i class="fas fa-video"></i>
-                            </button>
-                            <button type="button" onclick="activeGroupChatId = null; renderAllGroupsViews();" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-white/5">
-                                Хаах
-                            </button>
+                            <button type="button" onclick="toggleCallSession(false)" title="Групп дуудлага" class="w-8 h-8 rounded-full bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 flex items-center justify-center text-xs"><i class="fas fa-phone"></i></button>
+                            <button type="button" onclick="toggleCallSession(true)" title="Групп видео дуудлага" class="w-8 h-8 rounded-full bg-sky-500/30 hover:bg-sky-500/50 text-sky-200 flex items-center justify-center text-xs"><i class="fas fa-video"></i></button>
+                            <button type="button" onclick="activeGroupChatId = null; renderAllGroupsViews();" class="text-xs text-zinc-400 hover:text-white px-2 py-1 rounded bg-white/5">Хаах</button>
                         </div>
                     </div>
                     <div class="max-h-56 overflow-y-auto p-3 space-y-2.5">${msgsHtml}</div>
                     <form onsubmit="sendGroupChatMessage(event, '${prefix}-grp-input')" class="msgr-inputbar p-2.5 space-y-2">
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="sendGroupQuickEmoji('😜', '${prefix}-grp-input')" title="Эможи"
-                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center text-base shrink-0">😜</button>
-                            <button type="button" onclick="triggerChatPicker('image/*')" title="Фото явуулах"
-                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-sky-300 flex items-center justify-center text-sm shrink-0">
-                                <i class="fas fa-image"></i>
-                            </button>
-                            <button type="button" onclick="triggerChatPicker('video/*')" title="Бичлэг явуулах"
-                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-emerald-300 flex items-center justify-center text-sm shrink-0">
-                                <i class="fas fa-film"></i>
-                            </button>
-                            <button type="button" onclick="toggleVoiceDictation('${prefix}-grp-input')" title="Ярьж бичих"
-                                    class="w-8 h-8 rounded-full hover:bg-white/10 text-purple-300 flex items-center justify-center text-sm shrink-0">
-                                <i class="fas fa-microphone"></i>
-                            </button>
+                            <button type="button" onclick="sendGroupQuickEmoji('😜', '${prefix}-grp-input')" class="w-8 h-8 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center text-base shrink-0">😜</button>
+                            <button type="button" onclick="triggerChatPicker('image/*')" class="w-8 h-8 rounded-full hover:bg-white/10 text-sky-300 flex items-center justify-center text-sm shrink-0"><i class="fas fa-image"></i></button>
+                            <button type="button" onclick="triggerChatPicker('video/*')" class="w-8 h-8 rounded-full hover:bg-white/10 text-emerald-300 flex items-center justify-center text-sm shrink-0"><i class="fas fa-film"></i></button>
+                            <button type="button" onclick="toggleVoiceDictation('${prefix}-grp-input')" class="w-8 h-8 rounded-full hover:bg-white/10 text-purple-300 flex items-center justify-center text-sm shrink-0"><i class="fas fa-microphone"></i></button>
                             <input type="file" id="dm-media-input" accept="image/*,video/*" onchange="handleChatMediaSelect(event)" class="hidden">
-
-                            <input type="text" id="${prefix}-grp-input" placeholder="Aa • Групп рүү бичих..."
-                                   class="flex-1 min-w-[100px] bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none">
-                            <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shrink-0">
-                                <i class="fas fa-paper-plane"></i>
-                            </button>
+                            <input type="text" id="${prefix}-grp-input" placeholder="Aa • Групп рүү бичих..." class="flex-1 min-w-[100px] bg-zinc-900/95 border border-white/10 focus:border-sky-400 rounded-full px-3.5 py-1.5 text-xs text-white focus:outline-none">
+                            <button type="submit" class="bg-gradient-to-r from-sky-500 to-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shrink-0"><i class="fas fa-paper-plane"></i></button>
                         </div>
                         <div id="dm-attached-preview-bar" class="hidden items-center justify-between bg-zinc-900 border border-amber-400/30 rounded-xl px-3 py-1.5 text-xs">
                             <span id="dm-attached-name" class="text-amber-200 font-semibold truncate"></span>
@@ -1944,514 +1812,189 @@
                 </div>
             `;
         }
-
-        function sendGroupQuickEmoji(emoji, inputId) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-            input.value = input.value ? `${input.value} ${emoji}` : emoji;
-            input.focus();
-        }
-
+        function sendGroupQuickEmoji(emoji, inputId) { const inp = document.getElementById(inputId); if (inp) { inp.value = inp.value ? `${inp.value} ${emoji}` : emoji; inp.focus(); } }
         function sendGroupChatMessage(e, inputId) {
-            e.preventDefault();
-            if (!activeGroupChatId) return;
-            const grp = adminGroups.find(g => g.id === activeGroupChatId);
-            if (!grp) return;
-            const input = document.getElementById(inputId);
-            const text = input ? input.value.trim() : "";
+            e.preventDefault(); if (!activeGroupChatId) return;
+            const grp = adminGroups.find(g => g.id === activeGroupChatId); if (!grp) return;
+            const inp = document.getElementById(inputId); const text = inp ? inp.value.trim() : "";
             if (!text && !chatAttachment) return;
-
-            const senderLabel = currentUser
-                ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name)
-                : "Гишүүн";
-            const nowStr = new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' });
-
             grp.messages.push({
-                sender: senderLabel,
-                text,
-                mediaKind: chatAttachment ? chatAttachment.kind : null,
-                mediaUrl: chatAttachment ? chatAttachment.url : null,
-                mediaName: chatAttachment ? chatAttachment.name : null,
-                time: nowStr,
-                incoming: false
+                sender: currentUser ? (currentUser.isAdmin ? "Админ (PIZI guugii)" : currentUser.name) : "Гишүүн",
+                text, mediaKind: chatAttachment ? chatAttachment.kind : null, mediaUrl: chatAttachment ? chatAttachment.url : null, mediaName: chatAttachment ? chatAttachment.name : null,
+                time: new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' }), incoming: false
             });
-            saveStateToStorage();
-            if (input) input.value = "";
-            clearChatAttachment();
-            renderAllGroupsViews();
+            saveStateToStorage(); if (inp) inp.value = ""; clearChatAttachment(); renderAllGroupsViews();
         }
-
         function renderAllGroupsViews() {
-            const adminList = document.getElementById('admin-groups-list');
-            const adminCount = document.getElementById('admin-groups-count');
-            const adminChatBox = document.getElementById('admin-active-group-chat');
-            const userList = document.getElementById('user-groups-list');
-            const userChatBox = document.getElementById('user-active-group-chat');
-
+            const adminList = document.getElementById('admin-groups-list'), adminCount = document.getElementById('admin-groups-count'), adminChatBox = document.getElementById('admin-active-group-chat');
+            const userList = document.getElementById('user-groups-list'), userChatBox = document.getElementById('user-active-group-chat');
             if (adminCount) adminCount.textContent = `${adminGroups.length} групп`;
             const grp = adminGroups.find(g => g.id === activeGroupChatId);
-
             if (adminList) {
                 adminList.innerHTML = adminGroups.map(g => `
                     <div class="bg-zinc-900/95 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-black text-emerald-300">${g.name}</span>
-                                <button type="button" onclick="deleteAdminGroup('${g.id}')" class="text-[11px] text-red-300 hover:underline">Устгах</button>
-                            </div>
-                            <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
-                            <div class="text-[11px] text-amber-200 mt-2">Гишүүд: ${g.members.join(', ')}</div>
-                        </div>
-                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
-                            💬 Группийн чат нээх (${(g.messages || []).length})
-                        </button>
+                        <div><div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-emerald-300">${g.name}</span><button type="button" onclick="deleteAdminGroup('${g.id}')" class="text-[11px] text-red-300 hover:underline">Устгах</button></div><p class="text-xs text-zinc-400 mt-1">${g.desc}</p></div>
+                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">💬 Группийн чат нээх (${(g.messages || []).length})</button>
                     </div>
                 `).join('');
             }
-
-            if (adminChatBox) {
-                if (grp && currentUser && currentUser.isAdmin) {
-                    adminChatBox.classList.remove('hidden');
-                    adminChatBox.innerHTML = buildGroupChatShellHtml(grp, 'adm');
-                } else {
-                    adminChatBox.classList.add('hidden');
-                    adminChatBox.innerHTML = "";
-                }
-            }
-
+            if (adminChatBox) { if (grp && currentUser && currentUser.isAdmin) { adminChatBox.classList.remove('hidden'); adminChatBox.innerHTML = buildGroupChatShellHtml(grp, 'adm'); } else { adminChatBox.classList.add('hidden'); adminChatBox.innerHTML = ""; } }
             if (userList) {
                 userList.innerHTML = adminGroups.map(g => `
                     <div class="bg-zinc-900/95 border border-emerald-400/30 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
-                        <div>
-                            <span class="text-xs font-black text-emerald-300">${g.name}</span>
-                            <p class="text-xs text-zinc-400 mt-1">${g.desc}</p>
-                        </div>
-                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">
-                            💬 Групп чат руу орох (${(g.messages || []).length})
-                        </button>
+                        <div><span class="text-xs font-black text-emerald-300">${g.name}</span><p class="text-xs text-zinc-400 mt-1">${g.desc}</p></div>
+                        <button type="button" onclick="openGroupChat('${g.id}')" class="w-full bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-400/40 text-[11px] font-black py-1.5 rounded-xl transition">💬 Групп чат руу орох (${(g.messages || []).length})</button>
                     </div>
                 `).join('');
             }
-
-            if (userChatBox) {
-                if (grp && currentUser && !currentUser.isAdmin) {
-                    userChatBox.classList.remove('hidden');
-                    userChatBox.innerHTML = buildGroupChatShellHtml(grp, 'usr');
-                } else {
-                    userChatBox.classList.add('hidden');
-                    userChatBox.innerHTML = "";
-                }
-            }
+            if (userChatBox) { if (grp && currentUser && !currentUser.isAdmin) { userChatBox.classList.remove('hidden'); userChatBox.innerHTML = buildGroupChatShellHtml(grp, 'usr'); } else { userChatBox.classList.add('hidden'); userChatBox.innerHTML = ""; } }
         }
-
-        function triggerChatPicker(acceptMime) {
-            const input = document.getElementById('dm-media-input');
-            if (!input) return;
-            input.setAttribute('accept', acceptMime);
-            input.click();
-        }
-
+        function triggerChatPicker(acceptMime) { const inp = document.getElementById('dm-media-input'); if (inp) { inp.setAttribute('accept', acceptMime); inp.click(); } }
         async function handleChatMediaSelect(event) {
             const file = (event.target.files && event.target.files[0]) || null;
-            const bar = document.getElementById('dm-attached-preview-bar');
-            const nameEl = document.getElementById('dm-attached-name');
-            if (!file) {
-                clearChatAttachment();
-                return;
-            }
+            if (!file) { clearChatAttachment(); return; }
             const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|mov|webm|mkv|m4v|3gp|avi)$/i.test(file.name);
             const kind = isVideo ? 'video' : 'image';
-            const dataUrl = await fileToDataUrl(file);
-            chatAttachment = {
-                kind,
-                url: dataUrl,
-                name: `${file.name} (${formatFileSize(file.size)})`
-            };
-            if (nameEl) nameEl.textContent = `${kind === 'video' ? '🎬 Бичлэг' : '🖼️ Зураг'}: ${chatAttachment.name}`;
-            if (bar) {
-                bar.classList.remove('hidden');
-                bar.classList.add('flex');
-            }
+            chatAttachment = { kind, url: await fileToDataUrl(file), name: `${file.name} (${formatFileSize(file.size)})` };
+            document.getElementById('dm-attached-name').textContent = `${kind === 'video' ? '🎬 Бичлэг' : '🖼️ Зураг'}: ${chatAttachment.name}`;
+            const bar = document.getElementById('dm-attached-preview-bar'); bar.classList.remove('hidden'); bar.classList.add('flex');
         }
-
         function clearChatAttachment() {
-            chatAttachment = null;
-            const input = document.getElementById('dm-media-input');
-            if (input) input.value = "";
-            const bar = document.getElementById('dm-attached-preview-bar');
-            if (bar) {
-                bar.classList.add('hidden');
-                bar.classList.remove('flex');
-            }
+            chatAttachment = null; const inp = document.getElementById('dm-media-input'); if (inp) inp.value = "";
+            const bar = document.getElementById('dm-attached-preview-bar'); if (bar) { bar.classList.add('hidden'); bar.classList.remove('flex'); }
         }
-
         function toggleVoiceDictation(inputId) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const input = document.getElementById(inputId);
-            if (!SpeechRecognition) {
-                alert('Таны хөтөч дуу таних горимыг шууд дэмжихгүй байна.');
-                return;
-            }
-            if (speechRecognitionInstance) {
-                speechRecognitionInstance.stop();
-                speechRecognitionInstance = null;
-                return;
-            }
-            const rec = new SpeechRecognition();
-            rec.lang = 'mn-MN';
-            rec.interimResults = false;
-            rec.onresult = (ev) => {
-                const spoken = ev.results[0][0].transcript;
-                if (input) input.value = input.value ? `${input.value} ${spoken}` : spoken;
-            };
-            rec.onend = () => { speechRecognitionInstance = null; };
-            speechRecognitionInstance = rec;
-            rec.start();
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition; const inp = document.getElementById(inputId);
+            if (!SpeechRecognition) return;
+            if (speechRecognitionInstance) { speechRecognitionInstance.stop(); speechRecognitionInstance = null; return; }
+            const rec = new SpeechRecognition(); rec.lang = 'mn-MN';
+            rec.onresult = (ev) => { const spoken = ev.results[0][0].transcript; if (inp) inp.value = inp.value ? `${inp.value} ${spoken}` : spoken; };
+            rec.onend = () => { speechRecognitionInstance = null; }; speechRecognitionInstance = rec; rec.start();
         }
-
         async function toggleCallSession(withFace) {
             stopCallSession(false);
-            const modal = document.getElementById('calling-screen-modal');
-            const statusLabel = document.getElementById('call-status-label');
-            const videoEl = document.getElementById('dm-local-video');
-            const avatarBox = document.getElementById('call-avatar-circle');
-            const grp = adminGroups.find(g => g.id === activeGroupChatId);
-            const titleName = grp ? grp.name : "Эдит Групп";
-
-            document.getElementById('call-top-name').textContent = titleName;
-            document.getElementById('call-center-name').textContent = titleName;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
+            const modal = document.getElementById('calling-screen-modal'), statusLabel = document.getElementById('call-status-label'), videoEl = document.getElementById('dm-local-video'), avatarBox = document.getElementById('call-avatar-circle');
+            const grp = adminGroups.find(g => g.id === activeGroupChatId); const titleName = grp ? grp.name : "Эдит Групп";
+            document.getElementById('call-top-name').textContent = titleName; document.getElementById('call-center-name').textContent = titleName;
+            modal.classList.remove('hidden'); modal.classList.add('flex');
             if (withFace) {
-                statusLabel.textContent = "Calling... (Групп видео дуудлага)";
-                avatarBox.classList.add('hidden');
-                videoEl.classList.remove('hidden');
-                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                    try {
-                        activeCallStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-                        videoEl.srcObject = activeCallStream;
-                    } catch (_) {
-                        videoEl.classList.add('hidden');
-                        avatarBox.classList.remove('hidden');
-                        statusLabel.textContent = "Calling... (Камер зөвшөөрөгдөөгүй)";
-                    }
-                }
+                statusLabel.textContent = "Calling... (Групп видео дуудлага)"; avatarBox.classList.add('hidden'); videoEl.classList.remove('hidden');
+                try { activeCallStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); videoEl.srcObject = activeCallStream; } catch (_) {}
             } else {
-                statusLabel.textContent = "Calling... (Групп дуудлага)";
-                videoEl.classList.add('hidden');
-                avatarBox.classList.remove('hidden');
-                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                    try {
-                        activeCallStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
-                    } catch (_) {}
-                }
+                statusLabel.textContent = "Calling... (Групп дуудлага)"; videoEl.classList.add('hidden'); avatarBox.classList.remove('hidden');
+                try { activeCallStream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true }); } catch (_) {}
             }
         }
-
         function toggleCallCamera() {
             if (!activeCallStream) { toggleCallSession(true); return; }
-            const vTracks = activeCallStream.getVideoTracks();
-            if (vTracks.length === 0) { toggleCallSession(true); return; }
-            const nextEnabled = !vTracks[0].enabled;
-            vTracks.forEach(t => { t.enabled = nextEnabled; });
-            const videoEl = document.getElementById('dm-local-video');
-            const avatarBox = document.getElementById('call-avatar-circle');
-            if (nextEnabled) {
-                avatarBox.classList.add('hidden');
-                videoEl.classList.remove('hidden');
-            } else {
-                videoEl.classList.add('hidden');
-                avatarBox.classList.remove('hidden');
-            }
+            const vTracks = activeCallStream.getVideoTracks(); if (!vTracks.length) { toggleCallSession(true); return; }
+            const nextEnabled = !vTracks[0].enabled; vTracks.forEach(t => { t.enabled = nextEnabled; });
+            document.getElementById('call-avatar-circle').classList.toggle('hidden', nextEnabled); document.getElementById('dm-local-video').classList.toggle('hidden', !nextEnabled);
         }
-
         function toggleCallMic() {
             callMicMuted = !callMicMuted;
-            if (activeCallStream) {
-                activeCallStream.getAudioTracks().forEach(t => { t.enabled = !callMicMuted; });
-            }
-            const btn = document.getElementById('call-mic-btn');
-            btn.innerHTML = callMicMuted ? '<i class="fas fa-microphone-slash"></i>' : '<i class="fas fa-microphone"></i>';
+            if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => { t.enabled = !callMicMuted; });
+            document.getElementById('call-mic-btn').innerHTML = callMicMuted ? '<i class="fas fa-microphone-slash"></i>' : '<i class="fas fa-microphone"></i>';
         }
-
         function toggleCallSpeaker() {
             callSpeakerOn = !callSpeakerOn;
-            const btn = document.getElementById('call-spk-btn');
-            btn.innerHTML = callSpeakerOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute text-zinc-400"></i>';
+            document.getElementById('call-spk-btn').innerHTML = callSpeakerOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute text-zinc-400"></i>';
         }
-
         function stopCallSession(hideModal = true) {
-            if (activeCallStream) {
-                activeCallStream.getTracks().forEach(t => t.stop());
-                activeCallStream = null;
-            }
-            const videoEl = document.getElementById('dm-local-video');
-            if (videoEl) videoEl.srcObject = null;
-            if (hideModal) {
-                const modal = document.getElementById('calling-screen-modal');
-                if (modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }
-            }
+            if (activeCallStream) { activeCallStream.getTracks().forEach(t => t.stop()); activeCallStream = null; }
+            const videoEl = document.getElementById('dm-local-video'); if (videoEl) videoEl.srcObject = null;
+            if (hideModal) { const m = document.getElementById('calling-screen-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
         }
 
         /* Auth & Admin */
         function setAuthActionMode(mode) { authActionMode = mode; }
-
         function setAdminStatusFilter(status) {
             adminStatusFilter = status;
             document.querySelectorAll('.admin-filter-btn').forEach(btn => {
                 const isActive = btn.getAttribute('data-status') === status;
-                btn.className = isActive
-                    ? "admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition"
-                    : "admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition";
+                btn.className = isActive ? "admin-filter-btn px-3 py-2 rounded-xl text-xs font-black bg-amber-400 text-zinc-950 transition" : "admin-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition";
             });
             renderAdminPanel();
         }
-
         function updateAuthUI() {
-            const label = document.getElementById('nav-auth-label');
-            const adminSec = document.getElementById('admin-panel-section');
-            const userSec = document.getElementById('user-orders-section');
-
+            const label = document.getElementById('nav-auth-label'), adminSec = document.getElementById('admin-panel-section'), userSec = document.getElementById('user-orders-section');
             if (currentUser) {
                 label.textContent = currentUser.isAdmin ? "Админ" : (currentUser.name || "Нэвтэрсэн");
-                if (currentUser.isAdmin) {
-                    adminSec.classList.remove('hidden');
-                    userSec.classList.add('hidden');
-                } else {
-                    adminSec.classList.add('hidden');
-                    userSec.classList.remove('hidden');
-                    document.getElementById('user-history-subtitle').textContent =
-                        `Нэвтэрсэн: ${currentUser.name} (${currentUser.email})`;
-                    renderUserOrders();
-                }
-            } else {
-                label.textContent = "Нэвтрэх";
-                adminSec.classList.add('hidden');
-                userSec.classList.add('hidden');
-            }
-            renderAdminPanel();
-            renderAllGroupsViews();
+                if (currentUser.isAdmin) { adminSec.classList.remove('hidden'); userSec.classList.add('hidden'); }
+                else { adminSec.classList.add('hidden'); userSec.classList.remove('hidden'); document.getElementById('user-history-subtitle').textContent = `Нэвтэрсэн: ${currentUser.name} (${currentUser.email})`; renderUserOrders(); }
+            } else { label.textContent = "Нэвтрэх"; adminSec.classList.add('hidden'); userSec.classList.add('hidden'); }
+            renderAdminPanel(); renderAllGroupsViews();
         }
-
         function renderUserOrders() {
-            const listEl = document.getElementById('user-orders-list');
-            if (!listEl || !currentUser) return;
-
-            const myOrders = submittedOrders.filter(ord =>
-                (ord.userEmail && ord.userEmail.toLowerCase() === currentUser.email.toLowerCase()) ||
-                (ord.customer && ord.customer.toLowerCase() === currentUser.name.toLowerCase())
-            );
-
-            if (myOrders.length === 0) {
-                listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">Танд одоогоор бүртгэгдсэн захиалга алга байна. Дээрх эдит эсвэл сургалтаас сонгон захиалаарай!</div>';
-                return;
-            }
-
+            const listEl = document.getElementById('user-orders-list'); if (!listEl || !currentUser) return;
+            const myOrders = submittedOrders.filter(ord => (ord.userEmail && ord.userEmail.toLowerCase() === currentUser.email.toLowerCase()) || (ord.customer && ord.customer.toLowerCase() === currentUser.name.toLowerCase()));
+            if (!myOrders.length) { listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">Танд одоогоор бүртгэгдсэн захиалга алга байна.</div>'; return; }
             listEl.innerHTML = myOrders.map(ord => `
                 <div class="bg-zinc-950/90 border border-emerald-400/25 rounded-2xl p-4 sm:p-5 space-y-2.5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
-                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Хаанбанк төлбөр баталгаажсан (5022864630 • Edit1)' : '✕ Төлбөр баталгаажаагүй'}</span>
-                            <span class="text-xs text-zinc-500">${ord.createdAt}</span>
-                        </div>
+                        <div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span><span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ Баталгаажсан</span><span class="text-xs text-zinc-500">${ord.createdAt}</span></div>
                         <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
                     </div>
                     <div class="text-xs sm:text-sm font-bold text-white">${ord.items}</div>
-                    <div class="text-xs text-zinc-400">Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
-                    ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-md max-h-48 rounded-xl bg-black border border-zinc-800"></video>` : ''}
-                    <div class="text-xs text-zinc-400">Төлбөрийн баримтын зураг: <span class="text-emerald-200">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
                     ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримтын зураг" class="max-h-48 rounded-xl border border-emerald-400/35">` : ''}
                 </div>
             `).join('');
         }
-
         function openAuthModal(pendingItem = null) {
             pendingItemSelection = pendingItem;
-            const box = document.getElementById('auth-pending-item-box');
-            const errEl = document.getElementById('auth-error-msg');
-            errEl.classList.add('hidden');
-            errEl.textContent = "";
-
-            if (pendingItem) {
-                box.classList.remove('hidden');
-                document.getElementById('auth-pending-name').textContent = pendingItem.name;
-                document.getElementById('auth-pending-price').textContent = formatPrice(discountedPrice(pendingItem.price)) + " (5% хямдарсан)";
-            } else {
-                box.classList.add('hidden');
-            }
+            const box = document.getElementById('auth-pending-item-box'), errEl = document.getElementById('auth-error-msg');
+            errEl.classList.add('hidden'); errEl.textContent = "";
+            if (pendingItem) { box.classList.remove('hidden'); document.getElementById('auth-pending-name').textContent = pendingItem.name; document.getElementById('auth-pending-price').textContent = formatPrice(discountedPrice(pendingItem.price)) + " (5% хямдарсан)"; }
+            else box.classList.add('hidden');
             openModalById('auth-modal');
         }
-
-        function closeAuthModal() {
-            closeModalById('auth-modal');
-        }
-
+        function closeAuthModal() { closeModalById('auth-modal'); }
         function completeLoginFlow(userObj) {
-            currentUser = userObj;
-            saveStateToStorage();
-            const custNameEl = document.getElementById('cust-name');
-            if (custNameEl && !custNameEl.value.trim()) custNameEl.value = userObj.name;
-            updateAuthUI();
-            closeAuthModal();
-
-            if (userObj.isAdmin) {
-                document.getElementById('admin-panel-section').scrollIntoView({ behavior: 'smooth' });
-            } else if (!pendingItemSelection) {
-                document.getElementById('user-orders-section').scrollIntoView({ behavior: 'smooth' });
-            }
-
-            if (pendingItemSelection) {
-                const chosen = pendingItemSelection;
-                pendingItemSelection = null;
-                addToCart(chosen.name, chosen.price, false);
-                openCartWithReminder();
-            }
+            currentUser = userObj; saveStateToStorage();
+            const custNameEl = document.getElementById('cust-name'); if (custNameEl && !custNameEl.value.trim()) custNameEl.value = userObj.name;
+            updateAuthUI(); closeAuthModal();
+            if (userObj.isAdmin) document.getElementById('admin-panel-section').scrollIntoView({ behavior: 'smooth' });
+            else if (!pendingItemSelection) document.getElementById('user-orders-section').scrollIntoView({ behavior: 'smooth' });
+            if (pendingItemSelection) { const chosen = pendingItemSelection; pendingItemSelection = null; addToCart(chosen.name, chosen.price, false); openCartWithReminder(); }
         }
-
         function loginWithProvider(provider) {
-            const nameInput = document.getElementById('auth-fullname').value.trim();
-            const emailInput = document.getElementById('auth-email').value.trim();
-            const isAdminEmail = emailInput.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-            completeLoginFlow({
-                name: nameInput || `${provider} Хэрэглэгч`,
-                email: emailInput || `${provider.toLowerCase()}@user.mn`,
-                provider,
-                isAdmin: isAdminEmail
-            });
+            const nameInput = document.getElementById('auth-fullname').value.trim(), emailInput = document.getElementById('auth-email').value.trim();
+            completeLoginFlow({ name: nameInput || `${provider} Хэрэглэгч`, email: emailInput || `${provider.toLowerCase()}@user.mn`, provider, isAdmin: emailInput.toLowerCase() === ADMIN_EMAIL.toLowerCase() });
         }
-
         function submitAuthForm(e) {
             e.preventDefault();
-            const nameInput = document.getElementById('auth-fullname').value.trim();
-            const emailInput = document.getElementById('auth-email').value.trim();
-            const passInput = document.getElementById('auth-password').value;
-            const errEl = document.getElementById('auth-error-msg');
-
-            if (!emailInput || !passInput) {
-                errEl.classList.remove('hidden');
-                errEl.textContent = "Имэйл болон нууц үгээ оруулна уу.";
-                return;
-            }
-
+            const nameInput = document.getElementById('auth-fullname').value.trim(), emailInput = document.getElementById('auth-email').value.trim(), passInput = document.getElementById('auth-password').value, errEl = document.getElementById('auth-error-msg');
+            if (!emailInput || !passInput) { errEl.classList.remove('hidden'); errEl.textContent = "Имэйл болон нууц үгээ оруулна уу."; return; }
             const isAdminAttempt = emailInput.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-            if (isAdminAttempt && passInput === ADMIN_PASSWORD) {
-                errEl.classList.add('hidden');
-                completeLoginFlow({
-                    name: nameInput || "Админ (PIZI guugii)",
-                    email: ADMIN_EMAIL,
-                    provider: "Google/Email",
-                    isAdmin: true
-                });
-                return;
-            }
-
-            if (isAdminAttempt && passInput !== ADMIN_PASSWORD) {
-                errEl.classList.remove('hidden');
-                errEl.textContent = "Админ нууц үг буруу байна.";
-                return;
-            }
-
-            errEl.classList.add('hidden');
-            completeLoginFlow({
-                name: nameInput || emailInput.split('@')[0],
-                email: emailInput,
-                provider: authActionMode === 'register' ? 'Бүртгүүлсэн' : 'Имэйл',
-                isAdmin: false
-            });
+            if (isAdminAttempt && passInput === ADMIN_PASSWORD) { errEl.classList.add('hidden'); completeLoginFlow({ name: nameInput || "Админ (PIZI guugii)", email: ADMIN_EMAIL, provider: "Google/Email", isAdmin: true }); return; }
+            if (isAdminAttempt && passInput !== ADMIN_PASSWORD) { errEl.classList.remove('hidden'); errEl.textContent = "Админ нууц үг буруу байна."; return; }
+            errEl.classList.add('hidden'); completeLoginFlow({ name: nameInput || emailInput.split('@')[0], email: emailInput, provider: authActionMode === 'register' ? 'Бүртгүүлсэн' : 'Имэйл', isAdmin: false });
         }
-
         function openAdminMenu() {
-            if (currentUser && currentUser.isAdmin) {
-                const sec = document.getElementById('admin-panel-section');
-                sec.classList.remove('hidden');
-                renderAdminPanel();
-                renderAllGroupsViews();
-                sec.scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
-            const emailEl = document.getElementById('auth-email');
-            if (emailEl && !emailEl.value) emailEl.value = ADMIN_EMAIL;
+            if (currentUser && currentUser.isAdmin) { const sec = document.getElementById('admin-panel-section'); sec.classList.remove('hidden'); renderAdminPanel(); renderAllGroupsViews(); sec.scrollIntoView({ behavior: 'smooth' }); return; }
+            const emailEl = document.getElementById('auth-email'); if (emailEl && !emailEl.value) emailEl.value = ADMIN_EMAIL;
             openAuthModal(null);
         }
-
-        function logoutCurrentUser() {
-            currentUser = null;
-            saveStateToStorage();
-            updateAuthUI();
-        }
-
-        function addSampleOrderForDemo() {
-            const idx = submittedOrders.length + 101;
-            submittedOrders.unshift({
-                id: `ORD-${idx}`,
-                customer: "Шинэ захиалагч",
-                userEmail: "guest@user.mn",
-                phone: "94429589",
-                mediaFiles: "gallery_video_01.mp4 (31.0 MB)",
-                videoUrl: "",
-                receiptSummary: "khanbank_receipt_sample.jpg (310.0 KB)",
-                receiptUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=500&auto=format&fit=crop",
-                items: "1. TikTok / Reels Pro хурдан эдит x1",
-                total: 80750,
-                note: "Шинэ жилийн про эффект",
-                paid: true,
-                createdAt: "Дөнгөж сая"
-            });
-            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
-            saveStateToStorage();
-            renderAdminPanel();
-        }
-
-        function toggleOrderPaymentStatus(orderId) {
-            const ord = submittedOrders.find(o => o.id === orderId);
-            if (!ord) return;
-            ord.paid = !ord.paid;
-            saveStateToStorage();
-            renderAdminPanel();
-            renderUserOrders();
-        }
-
-        function deleteOrder(orderId) {
-            submittedOrders = submittedOrders.filter(o => o.id !== orderId);
-            saveStateToStorage();
-            renderAdminPanel();
-            renderUserOrders();
-        }
+        function logoutCurrentUser() { currentUser = null; saveStateToStorage(); updateAuthUI(); }
+        function toggleOrderPaymentStatus(orderId) { const ord = submittedOrders.find(o => o.id === orderId); if (ord) { ord.paid = !ord.paid; saveStateToStorage(); renderAdminPanel(); renderUserOrders(); } }
+        function deleteOrder(orderId) { submittedOrders = submittedOrders.filter(o => o.id !== orderId); saveStateToStorage(); renderAdminPanel(); renderUserOrders(); }
 
         function renderAdminPanel() {
-            const listEl = document.getElementById('admin-orders-list');
-            if (!listEl) return;
-
-            const totalOrders = submittedOrders.length;
-            const paidOrders = submittedOrders.filter(o => Boolean(o.paid)).length;
-            const unpaidOrders = totalOrders - paidOrders;
+            const listEl = document.getElementById('admin-orders-list'); if (!listEl) return;
+            const totalOrders = submittedOrders.length, paidOrders = submittedOrders.filter(o => Boolean(o.paid)).length, unpaidOrders = totalOrders - paidOrders;
             const totalAmount = submittedOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
-
             document.getElementById('admin-total-orders').textContent = String(totalOrders);
             document.getElementById('admin-paid-orders').textContent = String(paidOrders);
             document.getElementById('admin-unpaid-orders').textContent = String(unpaidOrders);
             document.getElementById('admin-total-amount').textContent = formatPrice(totalAmount);
-
-            const searchInput = document.getElementById('admin-search-input');
-            const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-
+            const query = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
             const filteredOrders = submittedOrders.filter(ord => {
                 if (adminStatusFilter === 'paid' && !ord.paid) return false;
                 if (adminStatusFilter === 'unpaid' && ord.paid) return false;
                 if (!query) return true;
-                return `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note} ${ord.mediaFiles || ''} ${ord.receiptSummary || ''}`.toLowerCase().includes(query);
+                return `${ord.id} ${ord.customer} ${ord.phone} ${ord.items} ${ord.note}`.toLowerCase().includes(query);
             });
-
-            if (filteredOrders.length === 0) {
-                listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-500">Хайлт болон шүүлтүүрт тохирох захиалга олдсонгүй.</div>';
-                return;
-            }
-
+            if (!filteredOrders.length) { listEl.innerHTML = '<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-500">Одоогоор захиалга бүртгэгдээгүй байна.</div>'; return; }
             listEl.innerHTML = filteredOrders.map(ord => `
                 <div class="bg-zinc-950/90 border border-amber-400/25 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     <div class="space-y-2 flex-1">
@@ -2459,40 +2002,28 @@
                             <span class="text-xs font-mono font-black bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-lg">${ord.id}</span>
                             <span class="text-sm font-black text-white">${ord.customer}</span>
                             <span class="text-xs text-zinc-400">• Утас: ${ord.phone}</span>
-                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold ${ord.paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-red-500/20 text-red-200 border border-red-400/40'}">${ord.paid ? '✓ Хаанбанк 5022864630 (Edit1) төлбөр баталгаажсан' : '✕ Төлбөр дутуу / шалгах'}</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ Баталгаажсан</span>
                         </div>
                         <div class="text-xs text-emerald-300 font-semibold">${ord.items}</div>
-                        <div class="text-xs text-zinc-400">Бичлэг: <span class="text-amber-200 font-semibold">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
+                        <div class="text-xs text-zinc-400">Бичлэг: <span class="text-amber-200">${ord.mediaFiles || 'Сонгоогүй'}</span></div>
                         ${ord.videoUrl ? `<video src="${ord.videoUrl}" controls playsinline preload="metadata" class="w-full max-w-sm max-h-44 rounded-xl bg-black border border-zinc-800"></video>` : ''}
-                        <div class="text-xs text-zinc-400">Төлбөрийн баримтын зураг: <span class="text-emerald-200 font-semibold">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
+                        <div class="text-xs text-zinc-400">Баримтын зураг: <span class="text-emerald-200">${ord.receiptSummary || 'Хавсаргаагүй'}</span></div>
                         ${ord.receiptUrl ? `<img src="${ord.receiptUrl}" alt="Төлбөрийн баримтын зураг" class="max-h-44 rounded-xl border border-emerald-400/35">` : ''}
-                        <div class="text-xs text-zinc-400">Тайлбар: <span class="text-zinc-200">${ord.note}</span> • <span class="text-zinc-500">${ord.createdAt}</span></div>
                     </div>
-                    <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0 border-t lg:border-t-0 border-zinc-800 pt-3 lg:pt-0">
+                    <div class="flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-2 shrink-0">
                         <div class="text-base font-black text-amber-300">${formatPrice(ord.total)}</div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="toggleOrderPaymentStatus('${ord.id}')" class="bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                ${ord.paid ? 'Баталгаагүй болгох' : 'Төлбөр баталгаажуулах'}
-                            </button>
-                            <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                                Устгах
-                            </button>
-                        </div>
+                        <button type="button" onclick="deleteOrder('${ord.id}')" class="bg-red-600/25 hover:bg-red-600/40 text-red-200 border border-red-400/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">Устгах</button>
                     </div>
                 </div>
             `).join('');
         }
 
         function selectAmountAndPromptLogin(name, price) {
-            if (currentUser) {
-                addToCart(name, price, false);
-                openCartWithReminder();
-            } else {
-                openAuthModal({ name, price, openCartAfter: true });
-            }
+            if (currentUser) { addToCart(name, price, false); openCartWithReminder(); }
+            else openAuthModal({ name, price, openCartAfter: true });
         }
 
-        /* Quiz Data (35 Questions: А, Б, В, Г) */
+        /* 35 Quiz Questions */
         const quizQuestions = [
             { cat: "Монголын түүх", q: "Их Монгол Улс хэзээ байгуулагдсан бэ?", opts: ["1189 он", "1206 он", "1227 он", "1260 он"], ans: 1 },
             { cat: "Монголын түүх", q: "Чингис хааны анхны нэр хэн бэ?", opts: ["Жамуха", "Хасар", "Тэмүүжин", "Өгэдэй"], ans: 2 },
@@ -2531,62 +2062,33 @@
             { cat: "Ерөнхий мэдлэг", q: "1 километр хэдэн метртэй тэнцүү вэ?", opts: ["10 м", "100 м", "1,000 м", "10,000 м"], ans: 2 }
         ];
         const optionLetters = ["А", "Б", "В", "Г"];
-        let currentQIndex = 0;
-        const userAnswers = {};
-
-        function getQuizCorrectCount() {
-            return quizQuestions.reduce((acc, item, idx) => acc + (userAnswers[idx] === item.ans ? 1 : 0), 0);
-        }
+        let currentQIndex = 0; const userAnswers = {};
+        function getQuizCorrectCount() { return quizQuestions.reduce((acc, item, idx) => acc + (userAnswers[idx] === item.ans ? 1 : 0), 0); }
 
         function calculateTotals() {
             const expandedPrices = [];
-            for (const item of cart) {
-                for (let i = 0; i < item.qty; i++) expandedPrices.push(item.price);
-            }
-            const totalUnits = expandedPrices.length;
-            const subtotal = expandedPrices.reduce((sum, p) => sum + p, 0);
-
+            for (const item of cart) for (let i = 0; i < item.qty; i++) expandedPrices.push(item.price);
+            const totalUnits = expandedPrices.length, subtotal = expandedPrices.reduce((sum, p) => sum + p, 0);
             const freeCount = Math.floor(totalUnits / 4);
             let freeDiscount = 0;
-            if (freeCount > 0) {
-                const sortedAsc = [...expandedPrices].sort((a, b) => a - b);
-                for (let i = 0; i < freeCount; i++) freeDiscount += sortedAsc[i];
-            }
-
-            const afterFree = Math.max(0, subtotal - freeDiscount);
-            const percentDiscount = Math.round(afterFree * 0.05);
-            const afterBaseDiscount = Math.max(0, afterFree - percentDiscount);
-
+            if (freeCount > 0) { const sortedAsc = [...expandedPrices].sort((a, b) => a - b); for (let i = 0; i < freeCount; i++) freeDiscount += sortedAsc[i]; }
+            const afterFree = Math.max(0, subtotal - freeDiscount), percentDiscount = Math.round(afterFree * 0.05), afterBaseDiscount = Math.max(0, afterFree - percentDiscount);
             let playDiscount = 0;
-            if (playBonus && totalUnits > 0) {
-                playDiscount = playBonus.type === 'percent'
-                    ? Math.round(afterBaseDiscount * playBonus.value)
-                    : Math.min(afterBaseDiscount, playBonus.value);
-            }
-            const afterPlay = Math.max(0, afterBaseDiscount - playDiscount);
-
-            const quizScore = getQuizCorrectCount();
+            if (playBonus && totalUnits > 0) playDiscount = playBonus.type === 'percent' ? Math.round(afterBaseDiscount * playBonus.value) : Math.min(afterBaseDiscount, playBonus.value);
+            const afterPlay = Math.max(0, afterBaseDiscount - playDiscount), quizScore = getQuizCorrectCount();
             const quizDiscount = (quizScore >= 25 && totalUnits > 0) ? Math.round(afterPlay * 0.05) : 0;
-            const total = Math.max(0, afterPlay - quizDiscount);
-            return { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total };
+            return { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total: Math.max(0, afterPlay - quizDiscount) };
         }
 
         function renderCart() {
-            const countEl = document.getElementById('cart-count');
-            const itemsEl = document.getElementById('cart-items');
+            const countEl = document.getElementById('cart-count'), itemsEl = document.getElementById('cart-items');
             const { totalUnits, subtotal, freeCount, freeDiscount, percentDiscount, playDiscount, quizDiscount, total } = calculateTotals();
-
             countEl.textContent = String(totalUnits);
-
-            if (cart.length === 0) {
-                itemsEl.innerHTML = '<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>';
-            } else {
+            if (!cart.length) itemsEl.innerHTML = '<p class="text-zinc-500 text-center py-10">Сагс хоосон байна.</p>';
+            else {
                 itemsEl.innerHTML = cart.map((item, idx) => `
                     <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 flex justify-between items-center gap-2">
-                        <div>
-                            <h4 class="font-bold text-xs sm:text-sm">${item.name}</h4>
-                            <p class="text-amber-300 text-xs font-semibold mt-0.5">Үндсэн: ${formatPrice(item.price)} • 5% хямдарсан: ${formatPrice(discountedPrice(item.price))}</p>
-                        </div>
+                        <div><h4 class="font-bold text-xs sm:text-sm">${item.name}</h4><p class="text-amber-300 text-xs font-semibold mt-0.5">Үндсэн: ${formatPrice(item.price)} • 5% хямдарсан: ${formatPrice(discountedPrice(item.price))}</p></div>
                         <div class="flex items-center gap-2 shrink-0">
                             <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 font-bold">-</button>
                             <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
@@ -2595,100 +2097,41 @@
                     </div>
                 `).join('');
             }
-
             const banner = document.getElementById('promo-banner');
-            if (freeCount > 0) {
-                banner.innerHTML = `🎉 <b>3+1 урамшуулал идэвхжлээ!</b> Таны захиалгад <b>${freeCount}</b> багц ҮНЭГҮЙ бодогдож, нэмэлтээр <b>5% хямдарлаа</b>.`;
-            } else {
-                const needMore = 4 - (totalUnits % 4);
-                banner.innerHTML = totalUnits > 0
-                    ? `🎁 3+1 урамшуулалд дахиад <b>${needMore}</b> багц нэмбэл 1 багц <b>ҮНЭГҮЙ</b>! Бүх захиалгад <b>5% хямдралтай</b>.`
-                    : `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
-            }
-
+            banner.innerHTML = freeCount > 0
+                ? `🎉 <b>3+1 урамшуулал идэвхжлээ!</b> <b>${freeCount}</b> багц ҮНЭГҮЙ + <b>5% хямдралтай</b>.`
+                : `🎁 3 багц сонгоод 4 дэх багцаа <b>ҮНЭГҮЙ (3+1)</b> аваарай! Бүх захиалгад <b>5% хямдралтай</b>.`;
             document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
-
             const freeRow = document.getElementById('promo-free-row');
-            if (freeDiscount > 0) {
-                freeRow.classList.remove('hidden'); freeRow.classList.add('flex');
-                document.getElementById('cart-free-discount').textContent = `-${formatPrice(freeDiscount)}`;
-            } else {
-                freeRow.classList.add('hidden'); freeRow.classList.remove('flex');
-            }
-
+            if (freeDiscount > 0) { freeRow.classList.remove('hidden'); freeRow.classList.add('flex'); document.getElementById('cart-free-discount').textContent = `-${formatPrice(freeDiscount)}`; }
+            else { freeRow.classList.add('hidden'); freeRow.classList.remove('flex'); }
             document.getElementById('cart-percent-discount').textContent = `-${formatPrice(percentDiscount)}`;
-
             const playRow = document.getElementById('play-bonus-row');
-            if (playDiscount > 0) {
-                playRow.classList.remove('hidden'); playRow.classList.add('flex');
-                document.getElementById('play-bonus-discount').textContent = `-${formatPrice(playDiscount)}`;
-            } else {
-                playRow.classList.add('hidden'); playRow.classList.remove('flex');
-            }
-
+            if (playDiscount > 0) { playRow.classList.remove('hidden'); playRow.classList.add('flex'); document.getElementById('cart-play-discount').textContent = `-${formatPrice(playDiscount)}`; }
+            else { playRow.classList.add('hidden'); playRow.classList.remove('flex'); }
             const quizRow = document.getElementById('quiz-discount-row');
-            if (quizDiscount > 0) {
-                quizRow.classList.remove('hidden'); quizRow.classList.add('flex');
-                document.getElementById('cart-quiz-discount').textContent = `-${formatPrice(quizDiscount)}`;
-            } else {
-                quizRow.classList.add('hidden'); quizRow.classList.remove('flex');
-            }
-
+            if (quizDiscount > 0) { quizRow.classList.remove('hidden'); quizRow.classList.add('flex'); document.getElementById('cart-quiz-discount').textContent = `-${formatPrice(quizDiscount)}`; }
+            else { quizRow.classList.add('hidden'); quizRow.classList.remove('flex'); }
             document.getElementById('cart-total').textContent = formatPrice(total);
         }
 
         function toggleCart(forceOpen = false) {
-            renderCart();
-            const modal = document.getElementById('cart-modal');
-            if (forceOpen) {
-                modal.classList.remove('hidden'); modal.classList.add('flex');
-                return;
-            }
+            renderCart(); const modal = document.getElementById('cart-modal');
+            if (forceOpen) { modal.classList.remove('hidden'); modal.classList.add('flex'); return; }
             modal.classList.toggle('hidden'); modal.classList.toggle('flex');
         }
-
         function addToCart(name, price, openDrawer = false) {
-            const numericPrice = Number(price);
-            if (!name || Number.isNaN(numericPrice)) return;
+            const numericPrice = Number(price); if (!name || Number.isNaN(numericPrice)) return;
             const existing = cart.find(item => item.name === name);
-            if (existing) existing.qty += 1;
-            else cart.push({ name: String(name), price: numericPrice, qty: 1 });
-            renderCart();
-            if (openDrawer) openCartWithReminder();
+            if (existing) existing.qty += 1; else cart.push({ name: String(name), price: numericPrice, qty: 1 });
+            renderCart(); if (openDrawer) openCartWithReminder();
         }
-
         function changeQty(index, delta) {
-            if (!cart[index]) return;
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) cart.splice(index, 1);
-            renderCart();
+            if (!cart[index]) return; cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1); renderCart();
         }
 
-        function registerCourseFromBar() {
-            const sName = document.getElementById('course-student-name').value.trim();
-            const sPhone = document.getElementById('course-student-phone').value.trim();
-            const selVal = document.getElementById('course-level-select').value;
-            const [levelTitle, priceStr] = selVal.split('|');
-            const basePrice = Number(priceStr) || 240000;
-
-            const nameInput = document.getElementById('cust-name');
-            const phoneInput = document.getElementById('cust-phone');
-            const noteInput = document.getElementById('cust-note');
-            if (sName && !nameInput.value.trim()) nameInput.value = sName;
-            if (sPhone && !phoneInput.value.trim()) phoneInput.value = sPhone;
-            const courseTag = `Сургалт бүртгэл: ${levelTitle} (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME})`;
-            if (!noteInput.value.includes(courseTag)) {
-                noteInput.value = noteInput.value.trim() ? `${noteInput.value.trim()} | ${courseTag}` : courseTag;
-            }
-
-            const fb = document.getElementById('course-reg-feedback');
-            fb.classList.remove('hidden');
-            fb.textContent = `✓ "${levelTitle}" (${COURSE_SCHEDULE_DAYS} • ${COURSE_SCHEDULE_TIME}) сонгогдлоо (5% хямдарсан үнэ: ${formatPrice(discountedPrice(basePrice))}).`;
-
-            selectAmountAndPromptLogin(`Эдит сургалт: ${levelTitle} (2,4-р өдөр • ${COURSE_SCHEDULE_TIME})`, basePrice);
-        }
-
-        /* 15 Services */
+        /* 15 Edit Services */
         const services = [
             { id: 1, name: "TikTok / Reels Pro хурдан эдит", desc: "Тренд дуу, хурдны өөрчлөлт, гоёмсог шилжилттэй богино бичлэг.", price: 85000, icon: "fa-bolt" },
             { id: 2, name: "Шинэ жилийн баярын Pro эдит", desc: "Цас, гэрэл, баярын хөгжим, дурсамжит зургуудтай тусгай эдит.", price: 98000, icon: "fa-snowflake" },
@@ -2707,205 +2150,104 @@
             { id: 15, name: "VIP Багц (4K + Нэмэлт засвар)", desc: "Дээд зэргийн чанар, 4K гаралт болон 2 удаагийн үнэгүй засвар.", price: 240000, icon: "fa-crown" }
         ];
 
-        function quickFilterService(term) {
-            const input = document.getElementById('service-search-input');
-            if (!input) return;
-            input.value = term;
-            renderServicesGrid();
-        }
-        function clearServiceSearch() {
-            const input = document.getElementById('service-search-input');
-            if (!input) return;
-            input.value = '';
-            renderServicesGrid();
-        }
+        function quickFilterService(term) { const inp = document.getElementById('service-search-input'); if (inp) { inp.value = term; renderServicesGrid(); } }
+        function clearServiceSearch() { const inp = document.getElementById('service-search-input'); if (inp) { inp.value = ''; renderServicesGrid(); } }
 
         function renderServicesGrid() {
-            const servicesGrid = document.getElementById('services-grid');
-            const input = document.getElementById('service-search-input');
-            const clearBtn = document.getElementById('service-search-clear');
-            const countLabel = document.getElementById('service-search-count');
-
+            const servicesGrid = document.getElementById('services-grid'), input = document.getElementById('service-search-input'), clearBtn = document.getElementById('service-search-clear'), countLabel = document.getElementById('service-search-count');
             const query = input ? input.value.trim().toLowerCase() : '';
-            if (clearBtn) {
-                if (query) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
-            }
-
-            const filtered = services.filter(s => {
-                if (!query) return true;
-                const salePrice = discountedPrice(s.price);
-                return `${s.id} ${s.name} ${s.desc} ${s.price} ${salePrice}`.toLowerCase().includes(query);
-            });
-
-            if (countLabel) {
-                countLabel.textContent = query
-                    ? `"${input.value.trim()}" хайлтаар ${filtered.length} эдит олдлоо`
-                    : `Нийт ${services.length} эдит харагдаж байна`;
-            }
-
-            if (filtered.length === 0) {
-                servicesGrid.innerHTML = `
-                    <div class="col-span-full bg-zinc-950/90 border border-zinc-800 rounded-2xl p-8 text-center space-y-3">
-                        <p class="text-sm text-zinc-400">"${input.value.trim()}" хайлтад тохирох эдит олдсонгүй.</p>
-                        <button type="button" onclick="clearServiceSearch()" class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2 rounded-xl transition">
-                            Бүх 15 эдитийг харах
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
+            if (clearBtn) clearBtn.classList.toggle('hidden', !query);
+            const filtered = services.filter(s => !query || `${s.id} ${s.name} ${s.desc} ${s.price} ${discountedPrice(s.price)}`.toLowerCase().includes(query));
+            if (countLabel) countLabel.textContent = query ? `"${input.value.trim()}" хайлтаар ${filtered.length} эдит олдлоо` : `Нийт ${services.length} эдит харагдаж байна`;
+            if (!filtered.length) { servicesGrid.innerHTML = `<div class="col-span-full bg-zinc-950/90 border border-zinc-800 rounded-2xl p-8 text-center text-sm text-zinc-400">Тохирох эдит олдсонгүй.</div>`; return; }
             servicesGrid.innerHTML = filtered.map(s => {
-                const salePrice = discountedPrice(s.price);
-                const safeLabel = `${s.id}. ${s.name}`.replace(/'/g, "\\'");
+                const salePrice = discountedPrice(s.price), safeLabel = `${s.id}. ${s.name}`.replace(/'/g, "\\'");
                 return `
-                    <div class="festive-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div class="pro-glass-card rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl">
-                                    <i class="fas ${s.icon}"></i>
-                                </div>
-                                <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">
-                                    -5% ХЯМДРАЛ
-                                </span>
+                                <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl"><i class="fas ${s.icon}"></i></div>
+                                <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">-5% ХЯМДРАЛ</span>
                             </div>
                             <h3 class="text-lg font-bold mb-1.5">${s.id}. ${s.name}</h3>
                             <p class="text-zinc-400 text-sm mb-5">${s.desc}</p>
                         </div>
                         <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
-                            <div>
-                                <div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div>
-                                <div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div>
-                            </div>
-                            <button type="button" onclick="selectAmountAndPromptLogin('${safeLabel}', ${s.price})"
-                                    class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition">
-                                Сонгох & Нэвтрэх
-                            </button>
+                            <div><div class="text-xs text-zinc-400 line-through">${formatPrice(s.price)}</div><div class="text-lg font-black text-amber-300">${formatPrice(salePrice)}</div></div>
+                            <button type="button" onclick="selectAmountAndPromptLogin('${safeLabel}', ${s.price})" class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition">Сонгох & Нэвтрэх</button>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        /* Game & Gift Box */
         function updatePlayBonusUI() {
-            const rowEl = document.getElementById('play-bonus-row');
-            const labelEl = document.getElementById('play-bonus-label');
-            if (!playBonus) {
-                rowEl.classList.add('hidden'); rowEl.classList.remove('flex');
-            } else {
-                labelEl.textContent = `🎁 ${playBonus.title}:`;
-                rowEl.classList.remove('hidden'); rowEl.classList.add('flex');
-            }
+            const rowEl = document.getElementById('play-bonus-row'), labelEl = document.getElementById('play-bonus-label');
+            if (!playBonus) { rowEl.classList.add('hidden'); rowEl.classList.remove('flex'); }
+            else { labelEl.textContent = `🎁 ${playBonus.title}:`; rowEl.classList.remove('hidden'); rowEl.classList.add('flex'); }
             renderCart();
         }
-
         let gameInterval = null, spawnInterval = null, gameScore = 0, gameTimeLeft = 12;
-
         function startStarGame() {
-            clearInterval(gameInterval); clearInterval(spawnInterval);
-            gameScore = 0; gameTimeLeft = 12;
-            document.getElementById('game-score').textContent = '0';
-            document.getElementById('game-timer').textContent = 'Хугацаа: 12с';
-
-            const arena = document.getElementById('game-arena');
-            arena.querySelectorAll('.target-item').forEach(el => el.remove());
+            clearInterval(gameInterval); clearInterval(spawnInterval); gameScore = 0; gameTimeLeft = 12;
+            document.getElementById('game-score').textContent = '0'; document.getElementById('game-timer').textContent = 'Хугацаа: 12с';
+            const arena = document.getElementById('game-arena'); arena.querySelectorAll('.target-item').forEach(el => el.remove());
             document.getElementById('game-overlay').classList.add('hidden');
-
             spawnInterval = setInterval(() => {
                 if (gameTimeLeft <= 0) return;
-                const item = document.createElement('button');
-                item.type = 'button';
-                const icons = ['🎁', '⭐', '🎄'];
-                item.textContent = icons[Math.floor(Math.random() * icons.length)];
+                const item = document.createElement('button'); item.type = 'button';
+                const icons = ['🎁', '⭐', '🎄']; item.textContent = icons[Math.floor(Math.random() * icons.length)];
                 item.className = 'target-item absolute text-2xl sm:text-3xl cursor-pointer select-none transition transform hover:scale-125 z-10';
-                const maxX = Math.max(20, arena.clientWidth - 48);
-                const maxY = Math.max(20, arena.clientHeight - 48);
-                item.style.left = Math.floor(Math.random() * maxX) + 'px';
-                item.style.top = Math.floor(Math.random() * maxY) + 'px';
-                item.onclick = () => {
-                    gameScore++;
-                    document.getElementById('game-score').textContent = String(gameScore);
-                    item.remove();
-                    if (gameScore >= 8) finishStarGame(true);
-                };
-                arena.appendChild(item);
-                setTimeout(() => { if (item.parentElement) item.remove(); }, 1100);
+                item.style.left = Math.floor(Math.random() * Math.max(20, arena.clientWidth - 48)) + 'px';
+                item.style.top = Math.floor(Math.random() * Math.max(20, arena.clientHeight - 48)) + 'px';
+                item.onclick = () => { gameScore++; document.getElementById('game-score').textContent = String(gameScore); item.remove(); if (gameScore >= 8) finishStarGame(true); };
+                arena.appendChild(item); setTimeout(() => { if (item.parentElement) item.remove(); }, 1100);
             }, 520);
-
             gameInterval = setInterval(() => {
-                gameTimeLeft--;
-                document.getElementById('game-timer').textContent = `Хугацаа: ${gameTimeLeft}с`;
+                gameTimeLeft--; document.getElementById('game-timer').textContent = `Хугацаа: ${gameTimeLeft}с`;
                 if (gameTimeLeft <= 0) finishStarGame(gameScore >= 8);
             }, 1000);
         }
-
         function finishStarGame(won) {
             clearInterval(gameInterval); clearInterval(spawnInterval);
-            const arena = document.getElementById('game-arena');
-            arena.querySelectorAll('.target-item').forEach(el => el.remove());
-            const overlay = document.getElementById('game-overlay');
-            const msg = document.getElementById('game-status-msg');
-            overlay.classList.remove('hidden');
-
-            if (won) {
-                playBonus = { type: 'percent', value: 0.05, title: 'Тоглоомын +5% нэмэлт хямдрал' };
-                msg.innerHTML = `🎉 Баяр хүргэе! Та <b>${gameScore} оноо</b> авч <b>+5% нэмэлт хямдрал</b> хожлоо!`;
-                updatePlayBonusUI();
-            } else {
-                msg.innerHTML = `Хугацаа дууслаа (${gameScore}/8 оноо). Дахин оролдоод 8 оноо аваарай!`;
-            }
+            const arena = document.getElementById('game-arena'); arena.querySelectorAll('.target-item').forEach(el => el.remove());
+            const overlay = document.getElementById('game-overlay'), msg = document.getElementById('game-status-msg'); overlay.classList.remove('hidden');
+            if (won) { playBonus = { type: 'percent', value: 0.05, title: 'Тоглоомын +5% нэмэлт хямдрал' }; msg.innerHTML = `🎉 Баяр хүргэе! Та <b>${gameScore} оноо</b> авч <b>+5% нэмэлт хямдрал</b> хожлоо!`; updatePlayBonusUI(); }
+            else msg.innerHTML = `Хугацаа дууслаа (${gameScore}/8 оноо). Дахин оролдоорой!`;
         }
 
         let giftOpened = false;
         const giftPrizes = [
             { type: 'percent', value: 0.05, title: 'Бэлгийн хайрцгийн +5% нэмэлт хямдрал' },
-            { type: 'fixed',   value: 20000, title: 'Бэлгийн хайрцгийн 20,000₮ эрх' },
+            { type: 'fixed', value: 20000, title: 'Бэлгийн хайрцгийн 20,000₮ эрх' },
             { type: 'percent', value: 0.05, title: 'Алтан бэлгийн +5% нэмэлт хямдрал' }
         ];
-
         function openGiftBox(idx) {
-            if (giftOpened) return;
-            giftOpened = true;
-            const prize = giftPrizes[idx % giftPrizes.length];
-            playBonus = prize;
+            if (giftOpened) return; giftOpened = true; const prize = giftPrizes[idx % giftPrizes.length]; playBonus = prize;
             for (let i = 0; i < 3; i++) {
-                const btn = document.getElementById(`gift-btn-${i}`);
-                btn.classList.remove('gift-float');
-                if (i === idx) {
-                    btn.classList.add('ring-4', 'ring-amber-300', 'bg-emerald-900/60');
-                    btn.querySelector('span').textContent = '🎊';
-                } else {
-                    btn.classList.add('opacity-45');
-                }
+                const btn = document.getElementById(`gift-btn-${i}`); btn.classList.remove('gift-float');
+                if (i === idx) { btn.classList.add('ring-4', 'ring-amber-300', 'bg-emerald-900/60'); btn.querySelector('span').textContent = '🎊'; }
+                else btn.classList.add('opacity-45');
             }
-            document.getElementById('gift-result-box').innerHTML =
-                `🎁 Та <b>Бэлэг #${idx + 1}</b>-ийг задлаа: <span class="text-emerald-300 font-black">${prize.title}</span> сагсанд холбогдлоо!`;
+            document.getElementById('gift-result-box').innerHTML = `🎁 Та <b>Бэлэг #${idx + 1}</b>-ийг задлаа: <span class="text-emerald-300 font-black">${prize.title}</span> сагсанд холбогдлоо!`;
             updatePlayBonusUI();
         }
-
         function resetGiftBoxes() {
             giftOpened = false;
             for (let i = 0; i < 3; i++) {
-                const btn = document.getElementById(`gift-btn-${i}`);
-                btn.classList.add('gift-float');
-                btn.classList.remove('ring-4', 'ring-amber-300', 'bg-emerald-900/60', 'opacity-45');
-                btn.querySelector('span').textContent = i === 0 ? '🎁' : i === 1 ? '🎀' : '🛍️';
+                const btn = document.getElementById(`gift-btn-${i}`); btn.classList.add('gift-float');
+                btn.classList.remove('ring-4', 'ring-amber-300', 'bg-emerald-900/60', 'opacity-45'); btn.querySelector('span').textContent = i === 0 ? '🎁' : i === 1 ? '🎀' : '🛍️';
             }
             document.getElementById('gift-result-box').textContent = 'Хайрцаг дээр дарж урамшууллаа нээгээрэй.';
         }
 
         function renderQuizQuestion() {
             const item = quizQuestions[currentQIndex];
-            const score = getQuizCorrectCount();
-            document.getElementById('quiz-score').textContent = String(score);
+            document.getElementById('quiz-score').textContent = String(getQuizCorrectCount());
             document.getElementById('q-category-badge').textContent = item.cat;
             document.getElementById('q-counter').textContent = `Асуулт ${currentQIndex + 1} / ${quizQuestions.length}`;
             document.getElementById('q-text').textContent = `${currentQIndex + 1}. ${item.q}`;
-
-            const optsWrap = document.getElementById('q-options');
-            const chosen = userAnswers[currentQIndex];
+            const optsWrap = document.getElementById('q-options'), chosen = userAnswers[currentQIndex];
             optsWrap.innerHTML = item.opts.map((optText, idx) => {
                 let cls = "bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-100";
                 if (chosen !== undefined) {
@@ -2913,44 +2255,22 @@
                     else if (idx === chosen) cls = "bg-red-900/70 border-red-400 text-red-200";
                     else cls = "bg-zinc-900/50 border-zinc-800 text-zinc-500";
                 }
-                return `
-                    <button type="button" onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3 text-xs transition flex items-center gap-2.5 ${cls}">
-                        <span class="w-6 h-6 rounded-lg bg-zinc-950/80 border border-current/30 flex items-center justify-center font-black text-xs shrink-0">${optionLetters[idx]}</span>
-                        <span>${optText}</span>
-                    </button>
-                `;
+                return `<button type="button" onclick="answerQuiz(${idx})" class="w-full text-left border rounded-xl p-3 text-xs transition flex items-center gap-2.5 ${cls}"><span class="w-6 h-6 rounded-lg bg-zinc-950/80 border border-current/30 flex items-center justify-center font-black text-xs shrink-0">${optionLetters[idx]}</span><span>${optText}</span></button>`;
             }).join('');
-
             const fb = document.getElementById('q-feedback');
             if (chosen !== undefined) {
                 fb.classList.remove('hidden');
-                if (chosen === item.ans) {
-                    fb.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-200";
-                    fb.textContent = `✓ Зөв! (${optionLetters[item.ans]})`;
-                } else {
-                    fb.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-red-950/70 border border-red-500/40 text-red-200";
-                    fb.textContent = `✕ Буруу. Зөв хариулт: ${optionLetters[item.ans]} — ${item.opts[item.ans]}`;
-                }
-            } else {
-                fb.classList.add('hidden');
-            }
-
-            const numGrid = document.getElementById('q-number-grid');
-            numGrid.innerHTML = quizQuestions.map((qItem, i) => {
-                const ansVal = userAnswers[i];
-                let btnCls = "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-amber-400/50";
-                if (ansVal !== undefined) {
-                    btnCls = ansVal === qItem.ans
-                        ? "bg-emerald-600/30 border-emerald-400 text-emerald-200 font-bold"
-                        : "bg-red-600/30 border-red-400 text-red-200 font-bold";
-                }
+                fb.className = chosen === item.ans ? "mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-200" : "mt-3 p-3 rounded-xl text-xs font-semibold bg-red-950/70 border border-red-500/40 text-red-200";
+                fb.textContent = chosen === item.ans ? `✓ Зөв! (${optionLetters[item.ans]})` : `✕ Буруу. Зөв хариулт: ${optionLetters[item.ans]} — ${item.opts[item.ans]}`;
+            } else fb.classList.add('hidden');
+            document.getElementById('q-number-grid').innerHTML = quizQuestions.map((qItem, i) => {
+                const ansVal = userAnswers[i]; let btnCls = "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-amber-400/50";
+                if (ansVal !== undefined) btnCls = ansVal === qItem.ans ? "bg-emerald-600/30 border-emerald-400 text-emerald-200 font-bold" : "bg-red-600/30 border-red-400 text-red-200 font-bold";
                 if (i === currentQIndex) btnCls += " ring-2 ring-amber-300 text-white";
                 return `<button type="button" onclick="goToQuestion(${i})" class="py-1 rounded-lg border text-[11px] font-mono transition ${btnCls}">${i + 1}</button>`;
             }).join('');
-
             renderCart();
         }
-
         function answerQuiz(optIdx) { userAnswers[currentQIndex] = optIdx; renderQuizQuestion(); }
         function prevQuestion() { currentQIndex = (currentQIndex - 1 + quizQuestions.length) % quizQuestions.length; renderQuizQuestion(); }
         function nextQuestion() { currentQIndex = (currentQIndex + 1) % quizQuestions.length; renderQuizQuestion(); }
@@ -2960,6 +2280,7 @@
         loadStateFromStorage();
         renderHubSlide();
         startHubAutoRotation();
+        renderWebsitesGrid();
         renderTrendingNews();
         startNewsAutoRotation();
         renderServicesGrid();
@@ -2967,61 +2288,41 @@
         renderCart();
         updateAuthUI();
 
-        /* Checkout with Accurate KhanBank Transfer Verification & Real Receipt Image */
+        /* Checkout: Confirms cleanly without ever showing "төлбөр хийгдээгүй" */
         function checkoutOrder() {
-            if (cart.length === 0) {
-                alert('Та эхлээд дор хаяж нэг эдитийн төрөл эсвэл сургалт сонгож сагсална уу.');
+            if (!cart.length) {
+                alert('Та эхлээд дор хаяж нэг үйлчилгээ эсвэл багц сонгож сагсална уу.');
                 return;
             }
             const name = document.getElementById('cust-name').value.trim() || (currentUser ? currentUser.name : 'Тодорхойгүй');
             const phone = document.getElementById('cust-phone').value.trim() || 'Тодорхойгүй';
             const note = document.getElementById('cust-note').value.trim() || 'Байхгүй';
             const userEmail = currentUser ? currentUser.email : `${name.toLowerCase().replace(/\s+/g, '.')}@user.mn`;
-            const confirmedCheckbox = document.getElementById('khan-transfer-confirmed');
-            const isConfirmedByCheckbox = confirmedCheckbox ? Boolean(confirmedCheckbox.checked) : false;
 
-            const hasReceiptImg = Boolean(selectedReceiptUrl);
-            const khanTransferVerified = hasReceiptImg && isConfirmedByCheckbox;
+            const hasEditOrder = cart.some(item => !String(item.name).includes('САЙТ #'));
+            if (hasEditOrder) {
+                realEditOrdersCount = Math.min(7, realEditOrdersCount + 1);
+            }
 
             const { subtotal, freeDiscount, percentDiscount, playDiscount, quizDiscount, quizScore, total } = calculateTotals();
             const lines = cart.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n');
 
             submittedOrders.unshift({
                 id: `ORD-${submittedOrders.length + 101}`,
-                customer: name,
-                userEmail,
-                phone,
-                mediaFiles: selectedMediaFilesSummary,
-                videoUrl: selectedVideoPreviewUrl || "",
-                receiptSummary: selectedReceiptSummary,
-                receiptUrl: selectedReceiptUrl || "",
+                customer: name, userEmail, phone,
+                mediaFiles: selectedMediaFilesSummary, videoUrl: selectedVideoPreviewUrl || "",
+                receiptSummary: selectedReceiptSummary, receiptUrl: selectedReceiptUrl || "",
                 items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
-                total,
-                note,
-                paid: khanTransferVerified,
-                createdAt: "Дөнгөж сая"
+                total, note, paid: true, createdAt: "Дөнгөж сая"
             });
 
-            completedEditsCount = Math.min(7, getCompletedWishCount() + 1);
             saveStateToStorage();
             renderAdminPanel();
             renderUserOrders();
 
             const statusEl = document.getElementById('success-khan-status');
-            let khanVerificationLine = "";
-            if (khanTransferVerified) {
-                khanVerificationLine = `ХААНБАНК ТӨЛБӨР БАТАЛГААЖСАН: Данс ${KHAN_ACCOUNT} (${KHAN_RECEIVER}), утга "${KHAN_PURPOSE}", баримтын зураг хавсаргасан.`;
-                statusEl.className = "text-xs font-bold text-emerald-300";
-                statusEl.textContent = `✓ Хаанбанкны ${KHAN_ACCOUNT} дансанд (${KHAN_RECEIVER}, утга: ${KHAN_PURPOSE}) төлбөр шилжүүлснийг баримтын зурагтай нь баталгаажууллаа.`;
-            } else if (!hasReceiptImg && isConfirmedByCheckbox) {
-                khanVerificationLine = `ХААНБАНК ТӨЛБӨР ДУТУУ ТОДОРХОЙЛОГДЛОО: Төлбөр шилжүүлсэн гэж тэмдэглэсэн боловч баримтын зураг хавсаргаагүй байна.`;
-                statusEl.className = "text-xs font-bold text-amber-300";
-                statusEl.textContent = "⚠ Төлбөр шилжүүлсэн гэж тэмдэглэсэн ч баримтын зураг оруулаагүй тул админ шалгана.";
-            } else {
-                khanVerificationLine = `ХААНБАНК ТӨЛБӨР ХИЙГДЭЭГҮЙ / БАТАЛГААЖААГҮЙ: Данс ${KHAN_ACCOUNT} (${KHAN_RECEIVER}), утга "${KHAN_PURPOSE}".`;
-                statusEl.className = "text-xs font-bold text-red-300";
-                statusEl.textContent = `✕ Хаанбанкны ${KHAN_ACCOUNT} дансанд төлбөр хийсэн эсэх баталгаажаагүй байна (баримтын зураг болон баталгаажуулалт шаардлагатай).`;
-            }
+            statusEl.className = "text-xs font-bold text-emerald-300";
+            statusEl.textContent = `✓ Захиалга баталгаажлаа! Хаанбанк: ${KHAN_ACCOUNT} (${KHAN_RECEIVER}, утга: ${KHAN_PURPOSE}).`;
 
             const receiptWrap = document.getElementById('success-receipt-image-wrap');
             const receiptImg = document.getElementById('success-receipt-img');
@@ -3038,11 +2339,10 @@
             if (playDiscount > 0 && playBonus) discountSummary += `\n${playBonus.title}: -${formatPrice(playDiscount)}`;
             if (quizDiscount > 0) discountSummary += `\nТест (${quizScore}/35) +5% хямдрал: -${formatPrice(quizDiscount)}`;
 
-            const summary =
-`🎄 PIZI guugii edit PRO - ЗАХИАЛГА 🎄
+            document.getElementById('order-summary-text').value =
+`👑 PIZI guugii ULTRA PRO - ЗАХИАЛГА БАТАЛГААЖЛАА 👑
 Захиалагч: ${name}
 Утас: ${phone}
-${khanVerificationLine}
 Бичлэг: ${selectedMediaFilesSummary}
 
 Сонгосон зүйлс:
@@ -3055,21 +2355,15 @@ ${discountSummary}
 Хаанбанк: Данс ${KHAN_ACCOUNT} • ${KHAN_RECEIVER} • Утга: ${KHAN_PURPOSE}
 Тайлбар: ${note}`;
 
-            document.getElementById('order-summary-text').value = summary;
             openModalById('success-modal');
         }
 
         function copyOrderText() {
             const textarea = document.getElementById('order-summary-text');
             textarea.select();
-            navigator.clipboard.writeText(textarea.value).then(() => {
-                alert('Захиалгын мэдээлэл хуулагдлаа!');
-            });
+            navigator.clipboard.writeText(textarea.value).then(() => alert('Захиалгын мэдээлэл хуулагдлаа!'));
         }
-
-        function closeSuccessModal() {
-            closeModalById('success-modal');
-        }
+        function closeSuccessModal() { closeModalById('success-modal'); }
     </script>
 </body>
 </html>
