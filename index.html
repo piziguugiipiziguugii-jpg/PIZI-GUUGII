@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIZI GUUGii EDIT | Studio Intro, Curtain, Laser Scan & Vault 🎄</title>
+    <title>PIZI GUUGii EDIT | Studio Video, Curtain, Scan & Vault 🎄</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -41,97 +41,31 @@
         }
         .studio-hero-box {
             background:
-                linear-gradient(90deg, rgba(8, 8, 12, 0.92) 0%, rgba(12, 12, 18, 0.72) 52%, rgba(8, 8, 12, 0.9) 100%),
-                radial-gradient(circle at 68% 42%, rgba(225, 29, 72, 0.28), transparent 42%),
-                radial-gradient(circle at 22% 55%, rgba(16, 185, 129, 0.18), transparent 36%),
+                linear-gradient(90deg, rgba(8, 8, 12, 0.88) 0%, rgba(12, 12, 18, 0.55) 55%, rgba(8, 8, 12, 0.88) 100%),
                 linear-gradient(135deg, #0d0d12 0%, #170d16 50%, #0a1411 100%);
             border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
         }
-        /* Two-sided Curtain Reveal for 15 Edit Types */
-        .curtain-stage {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            min-height: 220px;
-        }
-        .curtain-panel-left,
-        .curtain-panel-right {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 50.5%;
-            z-index: 15;
-            background: repeating-linear-gradient(
-                90deg,
-                #7f1d1d 0px,
-                #991b1b 16px,
-                #450a0a 28px,
-                #b91c1c 40px
-            );
-            border-bottom: 4px solid #facc15;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
-            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .curtain-panel-left {
-            left: 0;
-            border-right: 2px solid rgba(250, 204, 21, 0.65);
-            transform: translateX(0%);
-        }
-        .curtain-panel-right {
-            right: 0;
-            border-left: 2px solid rgba(250, 204, 21, 0.65);
-            transform: translateX(0%);
-        }
-        .curtain-stage.curtain-open .curtain-panel-left {
-            transform: translateX(-102%);
-            pointer-events: none;
-        }
-        .curtain-stage.curtain-open .curtain-panel-right {
-            transform: translateX(102%);
-            pointer-events: none;
-        }
 
-        /* Laser Scanner Effect for Edit Course */
-        .scanner-box {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(145deg, rgba(16, 22, 34, 0.96), rgba(9, 13, 22, 0.98));
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
+        /* Intro Overlay Animations matching user's 3 reference images */
+        @keyframes introCurtainPart {
+            0% { opacity: 1; transform: scale(1.06); }
+            65% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.12); pointer-events: none; }
         }
-        .laser-beam {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, #22d3ee, #38bdf8, #a5f3fc, transparent);
-            box-shadow: 0 0 18px #22d3ee, 0 0 36px #0284c7;
-            animation: laserScanMove 2.2s linear infinite;
-            z-index: 20;
-            pointer-events: none;
+        @keyframes introScanFlash {
+            0% { opacity: 1; filter: brightness(1.2); }
+            70% { opacity: 1; filter: brightness(1); }
+            100% { opacity: 0; filter: brightness(1.4); pointer-events: none; }
         }
-        @keyframes laserScanMove {
-            0% { top: 0%; opacity: 0.95; }
-            50% { top: 96%; opacity: 1; }
-            100% { top: 0%; opacity: 0.95; }
+        @keyframes introVaultSwing {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            65% { opacity: 1; transform: scale(1.03) rotate(1deg); }
+            100% { opacity: 0; transform: scale(1.18) rotate(-2deg); pointer-events: none; }
         }
-
-        /* High-Security Vault Door for 5 Website Packages */
-        .vault-door-card {
-            background: linear-gradient(135deg, rgba(27, 25, 32, 0.96), rgba(14, 13, 18, 0.98));
-            border: 1.5px solid rgba(239, 68, 68, 0.45);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 0 26px rgba(239, 68, 68, 0.14);
-        }
-        .vault-lock-pulse {
-            animation: vaultPulse 1.8s infinite ease-in-out;
-        }
-        @keyframes vaultPulse {
-            0%, 100% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.45); }
-            50% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.75); }
-        }
+        .intro-anim-curtain { animation: introCurtainPart 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .intro-anim-scan { animation: introScanFlash 1.35s ease-out forwards; }
+        .intro-anim-vault { animation: introVaultSwing 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         .msgr-shell {
             background: linear-gradient(180deg, #1b1730 0%, #141224 55%, #19162b 100%);
@@ -221,6 +155,8 @@
 
     <script>
         const FACEBOOK_URL = "https://www.facebook.com/share/19BPyiT74g/?mibextid=wwXIfr";
+        const HERO_YT_VIDEO_ID = "ZFZv0sBROBI";
+        const HERO_YT_EMBED_URL = `https://www.youtube.com/embed/${HERO_YT_VIDEO_ID}?autoplay=1&mute=0&loop=1&playlist=${HERO_YT_VIDEO_ID}&playsinline=1&rel=0`;
         const KHAN_BANK_URL = "https://www.khanbank.com/";
         const KHAN_ACCOUNT = "5022864630";
         const KHAN_RECEIVER = "Лхавгасүрэн Уянга";
@@ -229,7 +165,7 @@
         const COURSE_SCHEDULE_TIME = "20:00 PM";
         const ADMIN_EMAIL = "piziguugiipiziguugii@gmail.com";
         const ADMIN_PASSWORD = "Gunchin1234@";
-        const STORAGE_KEY = "PIZI_GUUGII_STUDIO_CURTAIN_SCAN_VAULT_V1";
+        const STORAGE_KEY = "PIZI_GUUGII_STUDIO_V3_FINAL";
     </script>
 
     <!-- Snowfall Canvas -->
@@ -243,7 +179,7 @@
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     </div>
 
-    <!-- Top Navigation Bar (Matching Studio Image Style) -->
+    <!-- Top Navigation Bar -->
     <nav class="fixed w-full z-40 bg-zinc-950/92 backdrop-blur-md border-b border-white/10 shadow-xl">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
             <a href="#" class="flex items-center gap-2.5 shrink-0">
@@ -258,9 +194,9 @@
 
             <div class="hidden md:flex items-center gap-5 text-xs font-bold text-zinc-200">
                 <a href="#" class="text-white border-b-2 border-red-500 pb-1">Нүүр</a>
-                <a href="#services" class="hover:text-red-400 transition">Үйлчилгээ (15)</a>
-                <a href="#course-section" class="hover:text-cyan-300 transition">Сургалт</a>
-                <a href="#website-creation-section" class="hover:text-amber-300 transition">5 Сайт</a>
+                <a href="#services" onclick="openSectionWithIntro('curtain', 'services')" class="hover:text-red-400 transition">15 Эдит</a>
+                <a href="#course-section" onclick="openSectionWithIntro('scan', 'course-section')" class="hover:text-cyan-300 transition">Сургалт</a>
+                <a href="#website-creation-section" onclick="openSectionWithIntro('vault', 'website-creation-section')" class="hover:text-amber-300 transition">5 Сайт</a>
                 <a href="#trending-news-section" class="hover:text-emerald-300 transition">Мэдээ</a>
             </div>
 
@@ -286,180 +222,156 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION: Edit Intro directly on Home (No sitting child character) -->
+    <!-- HERO SECTION: Big Screen Directly Plays ZFZv0sBROBI + Overlay Video (No sitting person image) -->
     <header class="pt-28 pb-6 px-4 max-w-7xl mx-auto">
-        <div class="studio-hero-box rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span class="text-[11px] font-black tracking-widest uppercase text-zinc-300">
-                    VIDEO EDITING STUDIO — ШИНЭ ЖИЛИЙН ЭДИТ INTRO
-                </span>
-                <div class="bg-zinc-900/90 border border-white/15 rounded-xl px-3.5 py-2 text-right">
-                    <div class="text-[11px] font-black text-amber-300">🎁 Шинэ жилийн урамшуулал!</div>
-                    <div class="text-[11px] text-zinc-300">Бүх эдит & багц <b>5% хямдрал + 3+1</b></div>
-                </div>
-            </div>
+        <div class="studio-hero-box rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Left Studio Title & Quick Triggers with Image Intros -->
+                <div class="lg:col-span-4 space-y-4 z-10">
+                    <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-white/15 rounded-xl px-3 py-1.5 text-[11px] font-black text-amber-300">
+                        <span>🎁 Шинэ жилийн урамшуулал!</span>
+                        <span class="text-white">5% + 3+1</span>
+                    </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-                <div class="lg:col-span-6 space-y-4">
-                    <h1 class="text-4xl sm:text-6xl font-black leading-none tracking-tight">
+                    <h1 class="text-4xl sm:text-5xl font-black leading-none tracking-tight">
                         <span class="block text-white studio-glow-text">PIZI GUUGii</span>
-                        <span class="block studio-red-brush italic text-5xl sm:text-7xl mt-1">EDIT</span>
+                        <span class="block studio-red-brush italic text-5xl sm:text-6xl mt-1">EDIT</span>
                     </h1>
 
-                    <p class="text-base sm:text-xl font-bold text-white">
+                    <p class="text-sm sm:text-base font-bold text-white">
                         Таны төсөөллийг бодит болгоно.
                     </p>
-                    <p class="text-xs sm:text-sm text-zinc-300 max-w-xl leading-relaxed">
-                        Эдит бол урлаг. Нүүр хэсэг дээр эдит intro шууд ажиллаж, шинэ жилийн уур амьсгалаар захиалгын үйлчилгээ, сургалт болон вэб сайтын багцуудыг танилцуулна.
+                    <p class="text-xs text-zinc-300 leading-relaxed">
+                        Том дэлгэц дээр шууд бичлэг болон давхар видео зэрэг явна. Доорх цэснүүд дээр дарахад тусгай зурган intro орж нээгдэнэ.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <button type="button" onclick="replayHeroIntro()"
-                                class="bg-white hover:bg-zinc-200 text-zinc-950 font-black text-xs sm:text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2 transition shadow-lg">
-                            <span>Эхлэх</span>
-                            <i class="fas fa-play text-xs"></i>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 pt-1">
+                        <button type="button" onclick="openSectionWithIntro('curtain', 'services')"
+                                class="w-full text-left bg-zinc-900/95 hover:bg-red-950/60 border border-white/15 hover:border-red-400/60 rounded-xl px-4 py-2.5 text-xs font-black text-white flex items-center justify-between transition">
+                            <span>🎭 15 Эдит хийлгэх (Хөшиг Intro)</span>
+                            <i class="fas fa-chevron-right text-red-400"></i>
                         </button>
-                        <a href="#services"
-                           class="bg-zinc-900/90 hover:bg-zinc-800 border border-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2 transition">
-                            <span>Дэлгэрэнгүй</span>
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </a>
-                        <button type="button" onclick="toggleMiniPlayer()"
-                                class="bg-red-600/25 hover:bg-red-600/40 border border-red-400/45 text-red-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl inline-flex items-center gap-2 transition">
-                            <i class="fas fa-music"></i>
-                            <span>Шинэ жилийн дуу</span>
+                        <button type="button" onclick="openSectionWithIntro('scan', 'course-section')"
+                                class="w-full text-left bg-zinc-900/95 hover:bg-cyan-950/60 border border-white/15 hover:border-cyan-400/60 rounded-xl px-4 py-2.5 text-xs font-black text-cyan-200 flex items-center justify-between transition">
+                            <span>📡 Эдит сургалт (Сканнер Intro)</span>
+                            <i class="fas fa-chevron-right text-cyan-400"></i>
+                        </button>
+                        <button type="button" onclick="openSectionWithIntro('vault', 'website-creation-section')"
+                                class="w-full text-left bg-zinc-900/95 hover:bg-amber-950/60 border border-white/15 hover:border-amber-400/60 rounded-xl px-4 py-2.5 text-xs font-black text-amber-200 flex items-center justify-between transition">
+                            <span>🔐 5 Төрлийн вэб сайт (Хаалга Intro)</span>
+                            <i class="fas fa-chevron-right text-amber-400"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Live Edit Intro Player Box on Home -->
-                <div class="lg:col-span-6">
-                    <div class="rounded-2xl overflow-hidden border border-white/20 bg-zinc-950 shadow-2xl">
-                        <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-900/95 border-b border-white/10 text-xs">
-                            <span class="font-black text-red-400 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-                                ЭДИТ INTRO • ШИНЭ ЖИЛ
-                            </span>
-                            <button type="button" onclick="replayHeroIntro()" class="text-amber-300 hover:underline font-bold">
-                                ↻ Intro дахин тоглуулах
-                            </button>
-                        </div>
+                <!-- Right Big Screen: Main Video (ZFZv0sBROBI) + Layered Overlay Video Playing Together -->
+                <div class="lg:col-span-8">
+                    <div id="hero-video-stage" class="relative rounded-2xl overflow-hidden border border-white/20 bg-black shadow-2xl aspect-video">
+                        <!-- Main YouTube Video on Big Screen -->
+                        <iframe
+                            id="hero-main-yt-iframe"
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/ZFZv0sBROBI?autoplay=1&mute=0&loop=1&playlist=ZFZv0sBROBI&playsinline=1&rel=0"
+                            title="PIZI GUUGii Main Video"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
 
-                        <div id="hero-intro-stage" class="relative h-56 sm:h-64 flex flex-col items-center justify-center p-5 text-center overflow-hidden bg-gradient-to-br from-zinc-950 via-rose-950/50 to-emerald-950/40">
-                            <div id="hero-intro-bar" class="text-xs font-black tracking-widest uppercase text-amber-300 mb-2 transition-all duration-500">
-                                SCENE 01 • SPEED RAMP & BEAT SYNC
+                        <!-- Layered Overlay Video Playing Simultaneously on Big Screen -->
+                        <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-36 sm:w-52 rounded-xl overflow-hidden border-2 border-amber-300/80 bg-zinc-950/90 shadow-2xl z-10">
+                            <div class="px-2 py-1 bg-zinc-950/90 border-b border-white/10 flex items-center justify-between text-[10px] font-black text-amber-300">
+                                <span>🎬 ДАВХАР БИЧЛЭГ</span>
+                                <button type="button" onclick="toggleHeroOverlayVideo()" id="hero-overlay-toggle-btn" class="text-zinc-300 hover:text-white">
+                                    <i class="fas fa-eye-slash"></i>
+                                </button>
                             </div>
-                            <div id="hero-intro-headline" class="text-2xl sm:text-4xl font-black text-white studio-glow-text transition-all duration-500">
-                                PIZI GUUGii EDIT INTRO
-                            </div>
-                            <div id="hero-intro-sub" class="text-xs sm:text-sm text-zinc-200 mt-2 max-w-md transition-all duration-500">
-                                Огцом шилжилт, өнгө засал, шинэ жилийн гэрэлт эффект — Happy New Year! 🎄✨
-                            </div>
-                            <div class="mt-4 w-full max-w-xs h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                                <div id="hero-intro-progress" class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 w-1/3 transition-all duration-500"></div>
-                            </div>
+                            <video id="hero-overlay-video" autoplay loop muted playsinline class="w-full h-20 sm:h-28 object-cover">
+                                <source src="https://assets.mixkit.co/videos/preview/mixkit-christmas-tree-lights-in-dark-room-42923-large.mp4" type="video/mp4">
+                            </video>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="flex items-center justify-between mt-6 pt-3 border-t border-white/10 text-[11px] text-zinc-400">
-                <span class="flex items-center gap-1.5"><i class="fas fa-mouse text-zinc-300"></i> Scroll Down</span>
-                <span class="italic font-bold text-amber-200/90">Happy New Year 🎄</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[11px] text-zinc-300">
+                        <span>▶ Нүүр дэлгэц дээр бичлэг & давхар бичлэг зэрэг тоглож байна</span>
+                        <span class="italic font-bold text-amber-300">Happy New Year 🎄</span>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- FIRST: 15 Edit Types with Two-Sided Curtain Reveal + Benefits + Detailed Pricing -->
+    <!-- 15 EDIT TYPES SECTION (Opens with Curtain Image Intro IMG_2630.jpg) -->
     <section id="services" class="py-10 px-4 max-w-7xl mx-auto">
-        <div id="edit-curtain-stage" class="curtain-stage studio-card p-6 sm:p-8">
-            <!-- Left & Right Curtains that open from both sides -->
-            <div id="curtain-left" class="curtain-panel-left" onclick="openEditCurtain()">
-                <div class="text-center px-3">
-                    <div class="text-2xl sm:text-3xl font-black text-amber-300 drop-shadow">🎭 ХӨШИГ</div>
-                    <div class="text-[11px] font-bold text-white/90 mt-1">Зүүн тал</div>
-                </div>
-            </div>
-            <div id="curtain-right" class="curtain-panel-right" onclick="openEditCurtain()">
-                <div class="text-center px-3">
-                    <div class="text-2xl sm:text-3xl font-black text-amber-300 drop-shadow">15 ЭДИТ 🎄</div>
-                    <div class="text-[11px] font-bold text-white/90 mt-1">Баруун тал</div>
-                </div>
-            </div>
-
-            <!-- Content revealed behind the curtains -->
-            <div class="relative z-10 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                    <div>
-                        <span class="text-[11px] font-black bg-red-600/25 text-red-200 border border-red-400/40 px-3 py-1 rounded-full">
-                            🎬 ХӨШИГ НЭЭГДЭВ • 15 ТӨРЛИЙН ЭДИТИЙН АЧ ТУС & ДЭЛГЭРЭНГҮЙ ҮНЭ
-                        </span>
-                        <h2 class="text-2xl sm:text-4xl font-black mt-2">15 Эдит Хийлгэх Төрөл</h2>
-                        <p class="text-zinc-300 text-xs sm:text-sm mt-1">
-                            Эдит хийлгэсний ач тус: цаг хэмнэнэ, үзэгч татах чанар эрс өснө, бүх захиалгад <b>5% хямдрал</b> болон <b>3+1</b> урамшуулал үйлчилнэ.
-                        </p>
-                    </div>
-                    <button type="button" onclick="toggleEditCurtain()" id="curtain-toggle-btn"
-                            class="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-4 py-2.5 rounded-xl transition shadow">
-                        🎭 Хөшиг хаах / нээх
-                    </button>
-                </div>
-
-                <!-- Search & Quick Filter -->
-                <div class="max-w-2xl">
-                    <div class="bg-zinc-950/90 border border-white/15 rounded-2xl p-2 flex items-center gap-2">
-                        <i class="fas fa-search text-red-400 text-sm ml-2.5"></i>
-                        <input type="text" id="service-search-input" oninput="renderServicesGrid()"
-                               placeholder="15 эдитээс хайх (TikTok, Шинэ жил, Vlog, 4K...)"
-                               class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none px-2 py-1.5">
-                        <button type="button" id="service-search-clear" onclick="clearServiceSearch()"
-                                class="hidden text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-amber-300 px-3 py-1.5 rounded-xl shrink-0">
-                            Цэвэрлэх
-                        </button>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2 px-1 text-[11px] text-zinc-400">
-                        <span id="service-search-count">Нийт 15 эдит харагдаж байна</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="quickFilterService('Шинэ жил')" class="hover:text-amber-300 underline">Шинэ жил</button>
-                            <span>•</span>
-                            <button type="button" onclick="quickFilterService('TikTok')" class="hover:text-amber-300 underline">TikTok</button>
-                            <span>•</span>
-                            <button type="button" onclick="quickFilterService('Vlog')" class="hover:text-amber-300 underline">Vlog</button>
-                            <span>•</span>
-                            <button type="button" onclick="quickFilterService('VIP')" class="hover:text-amber-300 underline">VIP 4K</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDIT COURSE WITH LASER SCANNER -->
-    <section id="course-section" class="py-8 px-4 max-w-7xl mx-auto">
-        <div class="scanner-box rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div id="course-laser-beam" class="laser-beam"></div>
-
-            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/25 pb-4 mb-6">
+        <div class="studio-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
-                    <span class="text-[11px] font-black bg-cyan-500/20 text-cyan-200 border border-cyan-400/45 px-3 py-1 rounded-full">
-                        🔬 ЛАЗЕР СКАННЕР • ЭДИТ СУРГАЛТ
+                    <span class="text-[11px] font-black bg-red-600/25 text-red-200 border border-red-400/40 px-3 py-1 rounded-full">
+                        🎭 ХӨШИГ INTRO • 15 ТӨРЛИЙН ЭДИТИЙН АЧ ТУС & ДЭЛГЭРЭНГҮЙ ҮНЭ
                     </span>
-                    <h2 class="text-2xl sm:text-4xl font-black mt-2 text-white">Эдит Сургалт</h2>
-                    <p id="laser-scan-status" class="text-xs sm:text-sm text-cyan-200 mt-1">
-                        Лазер сканнер шалгаж байна: Сургалтын хөтөлбөр, 2, 4 дэх өдөр • 20:00 PM цагийн хуваарь баталгаажлаа.
+                    <h2 class="text-2xl sm:text-4xl font-black mt-2">15 Эдит Хийлгэх Төрөл</h2>
+                    <p class="text-zinc-300 text-xs sm:text-sm mt-1">
+                        Эдит хийлгэсний ач тус: цаг хэмнэнэ, контентын чанар болон хандалт өснө. Бүх захиалгад <b>5% хямдрал</b> ба <b>3+1</b> урамшуулалтай.
                     </p>
                 </div>
-                <button type="button" onclick="triggerLaserRescan()"
-                        class="bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-black text-xs px-4 py-2.5 rounded-xl transition">
-                    📡 Лазер дахин скан хийх
+                <button type="button" onclick="playSectionIntro('curtain')"
+                        class="bg-red-600/25 hover:bg-red-600/40 border border-red-400/45 text-red-200 font-black text-xs px-4 py-2.5 rounded-xl transition">
+                    🎭 Хөшиг Intro дахин тоглуулах
                 </button>
             </div>
 
-            <div class="relative z-10 max-w-md mx-auto mb-7">
+            <!-- Search & Quick Filter -->
+            <div class="max-w-2xl">
+                <div class="bg-zinc-950/90 border border-white/15 rounded-2xl p-2 flex items-center gap-2">
+                    <i class="fas fa-search text-red-400 text-sm ml-2.5"></i>
+                    <input type="text" id="service-search-input" oninput="renderServicesGrid()"
+                           placeholder="15 эдитээс хайх (TikTok, Шинэ жил, Vlog, 4K...)"
+                           class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none px-2 py-1.5">
+                    <button type="button" id="service-search-clear" onclick="clearServiceSearch()"
+                            class="hidden text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-amber-300 px-3 py-1.5 rounded-xl shrink-0">
+                        Цэвэрлэх
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-2 px-1 text-[11px] text-zinc-400">
+                    <span id="service-search-count">Нийт 15 эдит харагдаж байна</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="quickFilterService('Шинэ жил')" class="hover:text-amber-300 underline">Шинэ жил</button>
+                        <span>•</span>
+                        <button type="button" onclick="quickFilterService('TikTok')" class="hover:text-amber-300 underline">TikTok</button>
+                        <span>•</span>
+                        <button type="button" onclick="quickFilterService('Vlog')" class="hover:text-amber-300 underline">Vlog</button>
+                        <span>•</span>
+                        <button type="button" onclick="quickFilterService('VIP')" class="hover:text-amber-300 underline">VIP 4K</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid"></div>
+        </div>
+    </section>
+
+    <!-- EDIT COURSE SECTION (Opens with Scanner Image Intro IMG_2629.jpg) -->
+    <section id="course-section" class="py-8 px-4 max-w-7xl mx-auto">
+        <div class="studio-card rounded-3xl p-6 sm:p-8 border-cyan-400/35 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-400/20 pb-4">
+                <div>
+                    <span class="text-[11px] font-black bg-cyan-500/20 text-cyan-200 border border-cyan-400/45 px-3 py-1 rounded-full">
+                        📡 PATTERN SCAN INTRO • ЭДИТ СУРГАЛТ
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black mt-2 text-white">Эдит Сургалт</h2>
+                    <p class="text-xs sm:text-sm text-cyan-200 mt-1">
+                        Сканнераар шалгагдсан мэргэжлийн сургалт — 2, 4 дэх өдөр • 20:00 PM цагт хичээллэнэ.
+                    </p>
+                </div>
+                <button type="button" onclick="playSectionIntro('scan')"
+                        class="bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-black text-xs px-4 py-2.5 rounded-xl transition">
+                    📡 Сканнер Intro дахин тоглуулах
+                </button>
+            </div>
+
+            <div class="max-w-md mx-auto">
                 <div class="rounded-2xl bg-zinc-950/90 border border-cyan-400/40 p-5 text-center space-y-1.5">
-                    <div class="text-[11px] font-black uppercase tracking-widest text-cyan-300">ЛАЗЕР ШАЛГАСАН ХУВААРЬ</div>
+                    <div class="text-[11px] font-black uppercase tracking-widest text-cyan-300">СУРГАЛТЫН ХУВААРЬ</div>
                     <div class="text-lg sm:text-xl font-black text-white">2, 4 дэх өдөр <span class="text-amber-300">(Мягмар, Пүрэв)</span></div>
                     <div class="inline-block bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-black text-base px-4 py-1 rounded-xl">
                         🕒 20:00 PM
@@ -467,7 +379,7 @@
                 </div>
             </div>
 
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="studio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 px-2.5 py-1 rounded-full">АНХАН • 2,4-Р ӨДӨР • 20:00 PM</span>
@@ -525,41 +437,26 @@
         </div>
     </section>
 
-    <!-- 5 WEBSITE PACKAGES BEHIND HIGH-SECURITY VAULT DOOR (3,500,000₮ - 10,000,000₮) -->
+    <!-- 5 WEBSITE PACKAGES SECTION (Opens with Vault Door Image Intro IMG_2628.jpg, 3,500,000₮ - 10,000,000₮) -->
     <section id="website-creation-section" class="py-8 px-4 max-w-7xl mx-auto">
-        <div class="vault-door-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <div class="flex items-center gap-4">
-                    <div id="vault-door-icon" class="vault-lock-pulse w-14 h-14 rounded-2xl bg-red-950/90 border-2 border-red-400/70 flex items-center justify-center text-2xl text-amber-300 shrink-0">
-                        <i class="fas fa-lock"></i>
-                    </div>
-                    <div>
-                        <span class="text-[11px] font-black bg-red-600/25 text-red-200 border border-red-400/45 px-3 py-1 rounded-full">
-                            🔐 ӨНДӨР ХАМГААЛАЛТТАЙ ТУСГАЙ ХААЛГА • 5 ТӨРЛИЙН САЙТ
-                        </span>
-                        <h2 class="text-2xl sm:text-4xl font-black mt-1.5">Вэб Сайт Хийх 5 Төрлийн Багц (3,500,000₮ – 10,000,000₮)</h2>
-                        <p id="vault-door-status" class="text-xs sm:text-sm text-zinc-300 mt-1">
-                            Тусгай хамгаалалттай хаалга хаалттай байна. Хаалгыг нээж 5 төрлийн вэб сайтын дэлгэрэнгүйг үзнэ үү.
-                        </p>
-                    </div>
+        <div class="studio-card rounded-3xl p-6 sm:p-8 border-amber-400/35 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                    <span class="text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/45 px-3 py-1 rounded-full">
+                        🔐 ВАУЛТ ХААЛГА INTRO • 5 ТӨРЛИЙН ВЭБ САЙТ
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black mt-2">Вэб Сайт Хийх 5 Төрлийн Багц (3,500,000₮ – 10,000,000₮)</h2>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+                        Тусгай хамгаалалттай хаалганы intro-оор нээгдэх 5 төрлийн вэб сайтын ач тус болон дэлгэрэнгүй үнэ.
+                    </p>
                 </div>
-
-                <button type="button" onclick="toggleWebsiteVaultDoor()" id="vault-door-btn"
-                        class="bg-gradient-to-r from-red-600 to-amber-500 hover:opacity-90 text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl flex items-center gap-2 transition shadow-lg">
-                    <i class="fas fa-key"></i>
-                    <span>Хамгаалалттай хаалга нээх</span>
+                <button type="button" onclick="playSectionIntro('vault')"
+                        class="bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/50 text-amber-200 font-black text-xs px-4 py-2.5 rounded-xl transition">
+                    🔐 Хаалга Intro дахин тоглуулах
                 </button>
             </div>
 
-            <div id="vault-locked-banner" class="bg-zinc-950/90 border border-red-500/35 rounded-2xl p-6 text-center space-y-2">
-                <div class="text-3xl">🛡️🔒</div>
-                <div class="text-sm sm:text-base font-black text-amber-300">Өндөр хамгаалалттай хаалга түгжигдсэн байна</div>
-                <p class="text-xs text-zinc-400 max-w-xl mx-auto">
-                    "Хамгаалалттай хаалга нээх" товч дээр дарж 3,500,000₮–10,000,000₮ үнэтэй 5 төрлийн вэб сайтын дэлгэрэнгүй мэдээлэл болон үнийг нээнэ үү.
-                </p>
-            </div>
-
-            <div id="websites-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="websites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
@@ -779,11 +676,11 @@
         </div>
     </footer>
 
-    <!-- Mini Christmas Music Player -->
+    <!-- Mini Christmas Music Player Playing ZFZv0sBROBI Audio Together with Big Screen -->
     <div id="mini-music-box" class="fixed bottom-4 left-4 z-30 bg-zinc-950/95 border border-white/15 rounded-2xl p-2.5 shadow-2xl max-w-[265px] w-[265px]">
         <div class="flex items-center justify-between mb-1.5 px-1">
             <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 truncate">
-                <span>🎵</span> Шинэ жилийн дуу • Christmas
+                <span>🎵</span> Шинэ жилийн дуу • ZFZv0sBROBI
             </span>
             <button type="button" onclick="toggleMiniPlayerBody()" id="min-toggle-btn" class="text-[11px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
                 Жижигрүүлэх
@@ -793,8 +690,8 @@
             <iframe
                 id="yt-embed-iframe"
                 class="w-full h-[135px]"
-                src="https://www.youtube.com/embed/j8gWUp0AbQc?autoplay=1&mute=0&loop=1&playlist=j8gWUp0AbQc&playsinline=1&rel=0"
-                title="Christmas Songs Playlist"
+                src="https://www.youtube.com/embed/ZFZv0sBROBI?autoplay=1&mute=0&loop=1&playlist=ZFZv0sBROBI&playsinline=1&rel=0"
+                title="PIZI GUUGii Music Player"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen>
@@ -809,6 +706,17 @@
         <i class="fab fa-facebook"></i>
     </a>
 
+    <!-- SPECIAL IMAGE INTRO OVERLAY (Plays when clicking 15 Edits / Course / 5 Websites) -->
+    <div id="section-intro-overlay" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/95 backdrop-blur-md p-4">
+        <div id="section-intro-card" class="relative max-w-md w-full rounded-3xl overflow-hidden border-2 border-amber-300/70 shadow-2xl bg-zinc-950 text-center">
+            <img id="section-intro-img" src="" alt="Intro Visual" class="w-full max-h-[68vh] object-contain mx-auto bg-black">
+            <div class="p-4 bg-zinc-950/95 border-t border-white/10">
+                <div id="section-intro-badge" class="text-[11px] font-black uppercase tracking-widest text-amber-300">INTRO</div>
+                <div id="section-intro-title" class="text-base sm:text-lg font-black text-white mt-0.5">Нээгдэж байна...</div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL 1: Хүслийн самбар -->
     <div id="wishlist-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-zinc-900 border-2 border-amber-400/65 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
@@ -821,12 +729,10 @@
                 </div>
                 <button type="button" onclick="closeModalById('wishlist-modal')" class="text-zinc-400 hover:text-white text-xl"><i class="fas fa-times"></i></button>
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-2 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-3.5 text-xs">
                 <div>Биелсэн эдитийн даалгавар: <b id="wish-completed-count" class="text-amber-300 text-base">0</b></div>
                 <span class="text-zinc-400">Бодит эдит хийлгэж баталгаажуулахад шат асна</span>
             </div>
-
             <div id="wish-claim-banner" class="hidden rounded-2xl p-3.5 text-center text-sm font-black"></div>
             <div id="wishlist-steps-list" class="space-y-2.5"></div>
         </div>
@@ -1089,83 +995,74 @@
         function copyKhanAccount() {
             navigator.clipboard.writeText(`Данс: ${KHAN_ACCOUNT}\nХүлээн авагч: ${KHAN_RECEIVER}\nУтга: ${KHAN_PURPOSE}`).then(() => alert('Хаанбанкны мэдээлэл хуулагдлаа!'));
         }
-        function toggleMiniPlayer() { document.getElementById('mini-music-box').classList.toggle('hidden'); }
         function toggleMiniPlayerBody() {
             const wrap = document.getElementById('mini-player-frame-wrap');
             const btn = document.getElementById('min-toggle-btn');
             const isHidden = wrap.classList.toggle('hidden');
             btn.textContent = isHidden ? 'Дэлгэх' : 'Жижигрүүлэх';
         }
-
-        /* 1. Home Edit Intro Sequence */
-        const heroIntroScenes = [
-            { bar: "SCENE 01 • SPEED RAMP & BEAT SYNC", head: "PIZI GUUGii EDIT INTRO", sub: "Хөгжмийн цохилтод таарсан огцом хурд ба гэрэлт шилжилт.", prog: "33%" },
-            { bar: "SCENE 02 • COLOR GRADE & MOTION", head: "CINEMA & WINTER GLOW", sub: "Шинэ жилийн дулаан өнгө засал, неон эффект ба цэвэр монтаж.", prog: "66%" },
-            { bar: "SCENE 03 • 15 ЭДИТ • СУРГАЛТ • 5 САЙТ", head: "HAPPY NEW YEAR 🎄✨", sub: "Хөшиг нээгдэх 15 эдит, лазер скан сургалт ба хамгаалалттай 5 сайт.", prog: "100%" }
-        ];
-        let introIdx = 0;
-        function applyHeroIntroScene(i) {
-            const s = heroIntroScenes[i % heroIntroScenes.length];
-            const barEl = document.getElementById('hero-intro-bar');
-            const headEl = document.getElementById('hero-intro-headline');
-            const subEl = document.getElementById('hero-intro-sub');
-            const progEl = document.getElementById('hero-intro-progress');
-            if (barEl) barEl.textContent = s.bar;
-            if (headEl) headEl.textContent = s.head;
-            if (subEl) subEl.textContent = s.sub;
-            if (progEl) progEl.style.width = s.prog;
-        }
-        function replayHeroIntro() { introIdx = 0; applyHeroIntroScene(introIdx); }
-        setInterval(() => { introIdx = (introIdx + 1) % heroIntroScenes.length; applyHeroIntroScene(introIdx); }, 3200);
-
-        /* 2. Curtain Reveal for 15 Edit Types */
-        function openEditCurtain() {
-            const stage = document.getElementById('edit-curtain-stage');
-            if (stage) stage.classList.add('curtain-open');
-        }
-        function toggleEditCurtain() {
-            const stage = document.getElementById('edit-curtain-stage');
-            if (stage) stage.classList.toggle('curtain-open');
-        }
-        setTimeout(() => openEditCurtain(), 650);
-
-        /* 3. Laser Scanner for Edit Course */
-        function triggerLaserRescan() {
-            const st = document.getElementById('laser-scan-status');
-            if (!st) return;
-            st.textContent = "📡 Лазер сканнер шалгаж байна...";
-            setTimeout(() => {
-                st.textContent = "✓ Лазер шалгалт амжилттай: Эдит сургалт 2, 4 дэх өдөр • 20:00 PM цагт идэвхтэй.";
-            }, 900);
+        function toggleHeroOverlayVideo() {
+            const vid = document.getElementById('hero-overlay-video');
+            if (!vid) return;
+            vid.classList.toggle('hidden');
         }
 
-        /* 4. High-Security Vault Door for 5 Website Packages */
-        let vaultOpenState = false;
-        function toggleWebsiteVaultDoor() {
-            vaultOpenState = !vaultOpenState;
-            const grid = document.getElementById('websites-grid');
-            const banner = document.getElementById('vault-locked-banner');
-            const iconBox = document.getElementById('vault-door-icon');
-            const statusEl = document.getElementById('vault-door-status');
-            const btnEl = document.getElementById('vault-door-btn');
-
-            if (vaultOpenState) {
-                grid.classList.remove('hidden');
-                grid.classList.add('grid');
-                banner.classList.add('hidden');
-                iconBox.classList.remove('vault-lock-pulse');
-                iconBox.innerHTML = '<i class="fas fa-unlock-alt text-emerald-300"></i>';
-                statusEl.textContent = "🔓 Өндөр хамгаалалттай хаалга нээгдлээ — 5 төрлийн вэб сайтын дэлгэрэнгүй үнэ & багц:";
-                btnEl.innerHTML = '<i class="fas fa-lock"></i><span>Хаалга хаах</span>';
-            } else {
-                grid.classList.add('hidden');
-                grid.classList.remove('grid');
-                banner.classList.remove('hidden');
-                iconBox.classList.add('vault-lock-pulse');
-                iconBox.innerHTML = '<i class="fas fa-lock"></i>';
-                statusEl.textContent = "Тусгай хамгаалалттай хаалга хаалттай байна. Хаалгыг нээж 5 төрлийн вэб сайтын дэлгэрэнгүйг үзнэ үү.";
-                btnEl.innerHTML = '<i class="fas fa-key"></i><span>Хамгаалалттай хаалга нээх</span>';
+        /* Special Image Intro Configs matching user's 3 attached photos */
+        const sectionIntroConfigs = {
+            curtain: {
+                img: "IMG_2630.jpg",
+                badge: "ХӨШИГ INTRO • 15 ЭДИТ",
+                title: "15 Эдит Хийлгэх Төрөл Нээгдэж Байна...",
+                animClass: "intro-anim-curtain"
+            },
+            scan: {
+                img: "IMG_2629.jpg",
+                badge: "PATTERN SCAN INTRO • ЭДИТ СУРГАЛТ",
+                title: "Эдит Сургалт Сканнераар Шалгагдаж Байна...",
+                animClass: "intro-anim-scan"
+            },
+            vault: {
+                img: "IMG_2628.jpg",
+                badge: "VAULT DOOR INTRO • 5 ВЭБ САЙТ",
+                title: "Тусгай Хамгаалалттай Хаалга Онгойж Байна...",
+                animClass: "intro-anim-vault"
             }
+        };
+
+        let introHideTimer = null;
+        function playSectionIntro(type) {
+            const cfg = sectionIntroConfigs[type];
+            if (!cfg) return;
+            const overlay = document.getElementById('section-intro-overlay');
+            const card = document.getElementById('section-intro-card');
+            const img = document.getElementById('section-intro-img');
+            const badge = document.getElementById('section-intro-badge');
+            const title = document.getElementById('section-intro-title');
+
+            clearTimeout(introHideTimer);
+            img.src = cfg.img;
+            badge.textContent = cfg.badge;
+            title.textContent = cfg.title;
+
+            card.classList.remove('intro-anim-curtain', 'intro-anim-scan', 'intro-anim-vault');
+            void card.offsetWidth;
+            card.classList.add(cfg.animClass);
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            introHideTimer = setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }, 1350);
+        }
+
+        function openSectionWithIntro(type, targetId) {
+            playSectionIntro(type);
+            setTimeout(() => {
+                const sec = document.getElementById(targetId);
+                if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }, 450);
         }
 
         /* 5 Website Packages (3,500,000₮ - 10,000,000₮) */
@@ -1857,7 +1754,6 @@
         function jumpToRandomQuestion() { currentQIndex = Math.floor(Math.random() * quizQuestions.length); renderQuizQuestion(); }
 
         loadStateFromStorage();
-        applyHeroIntroScene(0);
         renderHubSlide();
         startHubAutoRotation();
         renderWebsitesGrid();
